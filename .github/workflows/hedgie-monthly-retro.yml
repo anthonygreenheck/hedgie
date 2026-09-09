@@ -1,0 +1,32 @@
+name: Hedgie – Monthly Retro & Roadmap
+on:
+  schedule:
+    - cron: "0 15 1 * *"   # 1st of each month, 8am Pacific (15:00 UTC / PDT)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: read
+  pull-requests: read
+  id-token: write
+concurrency:
+  group: hedgie-monthly-retro
+  cancel-in-progress: false
+jobs:
+  retro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with: { fetch-depth: 1 }
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: |
+            --max-turns 20
+            --allowedTools "Bash,Edit,Write,Read,Glob,Grep"
+          prompt: |
+            RUN MODE: Monthly Retro & Roadmap. Follow CLAUDE.md for the team, mission, and constraints.
+            Review what shipped this past month against the roadmap, check /status and Gemini usage trend,
+            re-rank the backlog for next month, and flag anything needing Anthony's explicit decision
+            (a stack-constraint change, new dependency, or bigger pivot) rather than deciding it
+            unilaterally. Rewrite the top of /docs/roadmap.md with updated priorities (commit directly to
+            main) and end with a concise retro summary.

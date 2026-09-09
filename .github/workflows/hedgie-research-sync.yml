@@ -1,0 +1,31 @@
+name: Hedgie – Weekly Research Sync
+on:
+  schedule:
+    - cron: "0 15 * * 1"   # Monday, 8am Pacific (15:00 UTC / PDT)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+concurrency:
+  group: hedgie-research-sync
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with: { fetch-depth: 1 }
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: |
+            --max-turns 25
+            --allowedTools "Bash,Edit,Write,Read,Glob,Grep,WebSearch,WebFetch"
+          prompt: |
+            RUN MODE: Weekly Research Sync. Follow CLAUDE.md for the team, mission, and constraints.
+            Scout only this run, in each role: new data/reference sources, UI patterns, fetch reliability,
+            Gemini free-tier usage trend, visual/brand trends. Log findings to /docs/research-log.md
+            (dated, role byline) and open/update GitHub issues for anything actionable. Do NOT ship code
+            changes. Commit and push /docs/research-log.md directly to main. End with a short summary.

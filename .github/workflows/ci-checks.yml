@@ -1,0 +1,15 @@
+name: CI Checks
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate JSON files
+        run: |
+          set -e
+          find . -name "*.json" -not -path "./node_modules/*" -print0 | \
+            xargs -0 -I{} python3 -c "import json,sys; json.load(open('{}'))" || \
+            (echo "Invalid JSON found" && exit 1)

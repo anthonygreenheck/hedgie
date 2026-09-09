@@ -1,0 +1,36 @@
+name: Hedgie – Biweekly Build Sprint
+on:
+  schedule:
+    - cron: "0 15 1,15 * *"   # 1st and 15th of each month, 8am Pacific (15:00 UTC / PDT)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+  actions: read
+concurrency:
+  group: hedgie-build-sprint
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with: { fetch-depth: 1 }
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: |
+            --max-turns 60
+            --allowedTools "Bash,Edit,Write,Read,Glob,Grep"
+          prompt: |
+            RUN MODE: Biweekly Build Sprint. Follow CLAUDE.md for the team, mission, and constraints.
+            As PM, triage open issues and pick the highest-value well-scoped items (small shippable wins
+            over rewrites, one PR per logical change). Implement each in the right role. For each: branch,
+            commit, push, `gh pr create` describing what/why, and close the issue(s) it resolves. Check
+            `gh pr checks <number>` — if CI passes and the change looks correct on self-review, merge with
+            `gh pr merge --squash --auto`. Do NOT auto-merge (leave a comment explaining why instead) any PR
+            that touches a CLAUDE.md stack constraint, adds a dependency, or fails CI. Update
+            /docs/roadmap.md with what shipped (commit directly to main) and end with a short summary of
+            merged vs. left-for-review items.
