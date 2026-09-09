@@ -20,7 +20,6 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          show_full_output: true
           claude_args: |
             --max-turns 25
             --allowedTools "Bash,Edit,Write,Read,Glob,Grep,WebSearch,WebFetch"

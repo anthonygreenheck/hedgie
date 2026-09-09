@@ -4,84 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hedgie</title>
-<script>
-  // Applied before first paint (and before the stylesheet below) so a
-  // saved preference never flashes the wrong theme on load.
-  (function () {
-    try {
-      const saved = localStorage.getItem('hedgie-theme');
-      if (saved === 'light' || saved === 'dark') {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    } catch {}
-  })();
-</script>
 <style>
-  :root {
-    color-scheme: dark light;
-    --bg: #16181c;
-    --text: #e6e6e6;
-    --text-muted: #999;
-    --border: #333;
-    --link: #6cb2ff;
-    --free: #4fd167;
-    --facts-text: #b0b0b0;
-    --panel-bg: #23262b;
-    --forecast-label: #ddd;
-    --forecast-lo: #999;
-    --mood-outdoor-bg: #4a3c00;
-    --mood-outdoor-fg: #ffe27a;
-    --mood-indoor-bg: #1f3a52;
-    --mood-indoor-fg: #9cc6f0;
-    --toggle-bg: #23262b;
-    --toggle-fg: #e6e6e6;
-  }
-  :root[data-theme="light"] {
-    --bg: #fff;
-    --text: #222;
-    --text-muted: #666;
-    --border: #ddd;
-    --link: #06c;
-    --free: #080;
-    --facts-text: #444;
-    --panel-bg: #f4f7fa;
-    --forecast-label: #333;
-    --forecast-lo: #777;
-    --mood-outdoor-bg: #fff3cd;
-    --mood-outdoor-fg: #7a5c00;
-    --mood-indoor-bg: #e3edf7;
-    --mood-indoor-fg: #2c5282;
-    --toggle-bg: #f4f7fa;
-    --toggle-fg: #222;
-  }
   body {
     margin: 0;
     padding: 1rem;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    color: var(--text);
-    background: var(--bg);
+    color: #222;
+    background: #fff;
     max-width: 40rem;
     margin: 0 auto;
   }
   h1 {
     font-size: 1.4rem;
     margin: 0.5rem 0 0.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  #theme-toggle {
-    font-size: 1rem;
-    line-height: 1;
-    padding: 0.35rem 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: 0.4rem;
-    background: var(--toggle-bg);
-    color: var(--toggle-fg);
-    cursor: pointer;
   }
   #meta {
-    color: var(--text-muted);
+    color: #666;
     font-size: 0.85rem;
     margin-bottom: 1rem;
   }
@@ -92,22 +30,22 @@
   }
   li {
     padding: 0.75rem 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #ddd;
   }
   .name {
     font-weight: bold;
     text-decoration: none;
-    color: var(--link);
+    color: #06c;
   }
   .free {
-    color: var(--free);
+    color: #080;
     font-weight: bold;
     font-size: 0.8rem;
     margin-left: 0.4rem;
   }
   .facts {
     font-size: 0.85rem;
-    color: var(--facts-text);
+    color: #444;
     margin: 0.2rem 0;
   }
   .description {
@@ -123,9 +61,6 @@
   select {
     font-size: 1rem;
     padding: 0.3rem;
-    color: var(--text);
-    background: var(--bg);
-    border: 1px solid var(--border);
   }
   .controls label {
     font-size: 0.95rem;
@@ -136,7 +71,7 @@
     gap: 0.75rem;
     padding: 0.6rem 0.8rem;
     margin-bottom: 1rem;
-    background: var(--panel-bg);
+    background: #f4f7fa;
     border-radius: 0.5rem;
   }
   #weather.loaded {
@@ -152,7 +87,7 @@
   }
   #weather .details {
     font-size: 0.8rem;
-    color: var(--text-muted);
+    color: #555;
   }
   #weather .aqi {
     font-size: 0.75rem;
@@ -176,13 +111,13 @@
     width: 4.2rem;
     text-align: center;
     padding: 0.4rem 0.2rem;
-    background: var(--panel-bg);
+    background: #f4f7fa;
     border-radius: 0.5rem;
     font-size: 0.75rem;
   }
   #forecast .day .label {
     font-weight: bold;
-    color: var(--forecast-label);
+    color: #333;
   }
   #forecast .day .icon {
     font-size: 1.4rem;
@@ -192,7 +127,7 @@
     font-weight: bold;
   }
   #forecast .day .lo {
-    color: var(--forecast-lo);
+    color: #777;
   }
   #mood-label {
     display: none;
@@ -206,17 +141,17 @@
     display: block;
   }
   #mood-label.outdoor {
-    background: var(--mood-outdoor-bg);
-    color: var(--mood-outdoor-fg);
+    background: #fff3cd;
+    color: #7a5c00;
   }
   #mood-label.indoor {
-    background: var(--mood-indoor-bg);
-    color: var(--mood-indoor-fg);
+    background: #e3edf7;
+    color: #2c5282;
   }
 </style>
 </head>
 <body>
-  <h1>Hedgie <button id="theme-toggle" type="button" aria-label="Toggle dark mode"></button></h1>
+  <h1>Hedgie</h1>
   <div id="mood-label"></div>
   <div id="weather">
     <span class="icon"></span>
@@ -233,7 +168,6 @@
     </select>
     <select id="date-filter">
       <option value="today" selected>Today</option>
-      <option value="tomorrow">Tomorrow</option>
       <option value="week">This week</option>
       <option value="">This month</option>
     </select>
@@ -397,8 +331,6 @@ async function main() {
   const dateFilter = document.getElementById('date-filter');
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const tomorrow = new Date(today);
-  tomorrow.setDate(today.getDate() + 1);
   // "This week" = today through the coming Saturday (weeks run Sun–Sat),
   // i.e. the rest of the current calendar week, not days already past.
   const endOfWeek = new Date(today);
@@ -456,8 +388,6 @@ async function main() {
     if (filter.value) events = events.filter(e => e.category === filter.value);
     if (dateFilter.value === 'today') {
       events = events.filter(e => isEventInWindow(e.date_text, today, today));
-    } else if (dateFilter.value === 'tomorrow') {
-      events = events.filter(e => isEventInWindow(e.date_text, tomorrow, tomorrow));
     } else if (dateFilter.value === 'week') {
       events = events.filter(e => isEventInWindow(e.date_text, today, endOfWeek));
     }
@@ -470,34 +400,6 @@ async function main() {
   dateFilter.addEventListener('change', applyFilters);
 }
 
-function initThemeToggle() {
-  const button = document.getElementById('theme-toggle');
-
-  // Dark is the default look; only an explicit "light" attribute (set by
-  // the toggle, restored from localStorage) switches it.
-  function currentTheme() {
-    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-  }
-
-  function render() {
-    button.textContent = currentTheme() === 'dark' ? '☀️' : '🌙';
-  }
-
-  button.addEventListener('click', () => {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try {
-      localStorage.setItem('hedgie-theme', next);
-    } catch {
-      // No storage access — the choice just won't persist across reloads.
-    }
-    render();
-  });
-
-  render();
-}
-
-initThemeToggle();
 loadWeather();
 main().catch(err => {
   document.getElementById('meta').textContent = 'Failed to load events: ' + err.message;
