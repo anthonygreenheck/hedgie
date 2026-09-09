@@ -1,7 +1,7 @@
 name: Hedgie – Biweekly Build Sprint
 on:
   schedule:
-    - cron: "0 15 1,15 * *"   # 1st and 15th of each month, 8am Pacific (15:00 UTC / PDT)
+    - cron: "0 10 1,15 * *"   # 1st and 15th, 3am Pacific (10:00 UTC / PDT)
   workflow_dispatch: {}
 permissions:
   contents: write
