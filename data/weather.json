@@ -1,38 +1,27 @@
 {
-  "generated_at": "2026-09-13T17:11:17.582Z",
+  "generated_at": "2026-09-14T18:59:14.328Z",
   "source": "Open-Meteo forecast for Seattle, WA (47.6062, -122.3321)",
   "status": "ok",
   "items": [
     {
-      "date": "2026-09-13",
-      "temp_f": 53.2,
-      "condition": "Slight rain",
-      "icon": "🌧️",
-      "high_f": 60.5,
-      "low_f": 52.2,
-      "precipitation_probability_max": 99,
-      "aqi": 58,
-      "aqi_category": "Moderate"
-    },
-    {
       "date": "2026-09-14",
-      "temp_f": null,
+      "temp_f": 61.2,
       "condition": "Overcast",
       "icon": "☁️",
-      "high_f": 63.9,
-      "low_f": 53.6,
-      "precipitation_probability_max": 4,
-      "aqi": null,
-      "aqi_category": null
+      "high_f": 65.4,
+      "low_f": 55.8,
+      "precipitation_probability_max": 2,
+      "aqi": 26,
+      "aqi_category": "Good"
     },
     {
       "date": "2026-09-15",
       "temp_f": null,
       "condition": "Overcast",
       "icon": "☁️",
-      "high_f": 65.9,
-      "low_f": 51.2,
-      "precipitation_probability_max": 10,
+      "high_f": 64.1,
+      "low_f": 52.8,
+      "precipitation_probability_max": 23,
       "aqi": null,
       "aqi_category": null
     },
@@ -41,8 +30,8 @@
       "temp_f": null,
       "condition": "Clear sky",
       "icon": "☀️",
-      "high_f": 74,
-      "low_f": 51,
+      "high_f": 72.8,
+      "low_f": 50.5,
       "precipitation_probability_max": 0,
       "aqi": null,
       "aqi_category": null
@@ -53,7 +42,7 @@
       "condition": "Clear sky",
       "icon": "☀️",
       "high_f": 74.2,
-      "low_f": 52.4,
+      "low_f": 51.7,
       "precipitation_probability_max": 0,
       "aqi": null,
       "aqi_category": null
@@ -63,9 +52,9 @@
       "temp_f": null,
       "condition": "Clear sky",
       "icon": "☀️",
-      "high_f": 79.4,
-      "low_f": 53.9,
-      "precipitation_probability_max": 1,
+      "high_f": 74.9,
+      "low_f": 52.3,
+      "precipitation_probability_max": 0,
       "aqi": null,
       "aqi_category": null
     },
@@ -74,9 +63,20 @@
       "temp_f": null,
       "condition": "Overcast",
       "icon": "☁️",
-      "high_f": 76.7,
-      "low_f": 53.1,
+      "high_f": 73.7,
+      "low_f": 52.9,
       "precipitation_probability_max": 2,
+      "aqi": null,
+      "aqi_category": null
+    },
+    {
+      "date": "2026-09-20",
+      "temp_f": null,
+      "condition": "Overcast",
+      "icon": "☁️",
+      "high_f": 73.3,
+      "low_f": 50.6,
+      "precipitation_probability_max": 3,
       "aqi": null,
       "aqi_category": null
     }
