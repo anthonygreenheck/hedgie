@@ -1,0 +1,703 @@
+{
+  "generated_at": "2026-11-30T23:51:15.106410Z",
+  "source": "curated",
+  "status": "ok",
+  "items": [
+    {
+      "id": "seattle-central-library",
+      "name": "Seattle Central Library",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.2 miles",
+      "miles": 0.2,
+      "is_free": true,
+      "indoor": true,
+      "ages": [
+        0,
+        12
+      ],
+      "category": "library",
+      "conditions": {},
+      "maps_query": "Seattle Central Library, Seattle WA",
+      "description": "Huge kids' floor, free restrooms, warm on a wet day."
+    },
+    {
+      "id": "ballard-library",
+      "name": "Ballard Library",
+      "neighborhood": "Ballard",
+      "distance_from_downtown": "5.5 miles",
+      "miles": 5.5,
+      "is_free": true,
+      "indoor": true,
+      "ages": [
+        0,
+        10
+      ],
+      "category": "library",
+      "conditions": {},
+      "maps_query": "Ballard Library, Seattle WA",
+      "description": "Small, calm, good story-time corner."
+    },
+    {
+      "id": "green-lake-library",
+      "name": "Green Lake Library",
+      "neighborhood": "Green Lake",
+      "distance_from_downtown": "5.0 miles",
+      "miles": 5.0,
+      "is_free": true,
+      "indoor": true,
+      "ages": [
+        0,
+        10
+      ],
+      "category": "library",
+      "conditions": {},
+      "maps_query": "Green Lake Library, Seattle WA",
+      "description": "Pair it with a loop around the lake if it clears up."
+    },
+    {
+      "id": "pacific-science-center",
+      "name": "Pacific Science Center",
+      "neighborhood": "Seattle Center",
+      "distance_from_downtown": "1.0 miles",
+      "miles": 1.0,
+      "is_free": false,
+      "indoor": true,
+      "ages": [
+        2,
+        12
+      ],
+      "category": "museum",
+      "conditions": {},
+      "maps_query": "Pacific Science Center, Seattle WA",
+      "description": "Butterfly house and tide pools. Plan on 2-3 hours."
+    },
+    {
+      "id": "seattle-children-s-museum",
+      "name": "Seattle Children's Museum",
+      "neighborhood": "Seattle Center",
+      "distance_from_downtown": "1.0 miles",
+      "miles": 1.0,
+      "is_free": false,
+      "indoor": true,
+      "ages": [
+        0,
+        8
+      ],
+      "category": "museum",
+      "conditions": {},
+      "maps_query": "Seattle Children's Museum, Seattle WA",
+      "description": "Best for under 6. Inside Seattle Center Armory food court."
+    },
+    {
+      "id": "mopop",
+      "name": "MoPOP",
+      "neighborhood": "Seattle Center",
+      "distance_from_downtown": "1.0 miles",
+      "miles": 1.0,
+      "is_free": false,
+      "indoor": true,
+      "ages": [
+        5,
+        12
+      ],
+      "category": "museum",
+      "conditions": {},
+      "maps_query": "MoPOP, Seattle WA",
+      "description": "Sound Lab is the draw for older kids."
+    },
+    {
+      "id": "seattle-aquarium",
+      "name": "Seattle Aquarium",
+      "neighborhood": "Waterfront",
+      "distance_from_downtown": "0.7 miles",
+      "miles": 0.7,
+      "is_free": false,
+      "indoor": true,
+      "ages": [
+        0,
+        12
+      ],
+      "category": "aquarium",
+      "conditions": {},
+      "maps_query": "Seattle Aquarium, Seattle WA",
+      "description": "Touch pools near the entrance. Busy midday on weekends."
+    },
+    {
+      "id": "burke-museum",
+      "name": "Burke Museum",
+      "neighborhood": "University District",
+      "distance_from_downtown": "4.5 miles",
+      "miles": 4.5,
+      "is_free": false,
+      "indoor": true,
+      "ages": [
+        4,
+        12
+      ],
+      "category": "museum",
+      "conditions": {},
+      "maps_query": "Burke Museum, Seattle WA",
+      "description": "Dinosaurs and a visible working lab."
+    },
+    {
+      "id": "museum-of-flight",
+      "name": "Museum of Flight",
+      "neighborhood": "Tukwila",
+      "distance_from_downtown": "10.0 miles",
+      "miles": 10.0,
+      "is_free": false,
+      "indoor": true,
+      "ages": [
+        3,
+        12
+      ],
+      "category": "museum",
+      "conditions": {},
+      "maps_query": "Museum of Flight, Seattle WA",
+      "description": "Walk-through jets outside; big indoor gallery."
+    },
+    {
+      "id": "seattle-bouldering-project",
+      "name": "Seattle Bouldering Project",
+      "neighborhood": "SoDo",
+      "distance_from_downtown": "2.5 miles",
+      "miles": 2.5,
+      "is_free": false,
+      "indoor": true,
+      "ages": [
+        5,
+        12
+      ],
+      "category": "indoor play",
+      "conditions": {},
+      "maps_query": "Seattle Bouldering Project, Seattle WA",
+      "description": "Kids' area with its own low walls."
+    },
+    {
+      "id": "arena-sports-magnuson",
+      "name": "Arena Sports Magnuson",
+      "neighborhood": "Sand Point",
+      "distance_from_downtown": "7.0 miles",
+      "miles": 7.0,
+      "is_free": false,
+      "indoor": true,
+      "ages": [
+        1,
+        10
+      ],
+      "category": "indoor play",
+      "conditions": {},
+      "maps_query": "Arena Sports Magnuson, Seattle WA",
+      "description": "Inflatables and open gym. Loud but reliable in rain."
+    },
+    {
+      "id": "northgate-community-center",
+      "name": "Northgate Community Center",
+      "neighborhood": "Northgate",
+      "distance_from_downtown": "7.0 miles",
+      "miles": 7.0,
+      "is_free": true,
+      "indoor": true,
+      "ages": [
+        0,
+        12
+      ],
+      "category": "community center",
+      "conditions": {},
+      "maps_query": "Northgate Community Center, Seattle WA",
+      "description": "Free drop-in gym hours most weekday mornings."
+    },
+    {
+      "id": "volunteer-park-conservatory",
+      "name": "Volunteer Park Conservatory",
+      "neighborhood": "Capitol Hill",
+      "distance_from_downtown": "2.2 miles",
+      "miles": 2.2,
+      "is_free": false,
+      "indoor": true,
+      "ages": [
+        2,
+        10
+      ],
+      "category": "garden",
+      "conditions": {},
+      "maps_query": "Volunteer Park Conservatory, Seattle WA",
+      "description": "Warm, humid, and tiny \u2014 a 30-minute stop."
+    },
+    {
+      "id": "pike-place-market",
+      "name": "Pike Place Market",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.5 miles",
+      "miles": 0.5,
+      "is_free": true,
+      "indoor": true,
+      "ages": [
+        3,
+        12
+      ],
+      "category": "market",
+      "conditions": {},
+      "maps_query": "Pike Place Market, Seattle WA",
+      "description": "Mostly covered. Go early to avoid the crush."
+    },
+    {
+      "id": "woodland-park-zoo",
+      "name": "Woodland Park Zoo",
+      "neighborhood": "Phinney Ridge",
+      "distance_from_downtown": "4.5 miles",
+      "miles": 4.5,
+      "is_free": false,
+      "indoor": false,
+      "ages": [
+        0,
+        12
+      ],
+      "category": "zoo",
+      "conditions": {
+        "min_temp_f": 42,
+        "max_rain_chance": 70
+      },
+      "maps_query": "Woodland Park Zoo, Seattle WA",
+      "description": "Open year-round; much of it is sheltered."
+    },
+    {
+      "id": "discovery-park",
+      "name": "Discovery Park",
+      "neighborhood": "Magnolia",
+      "distance_from_downtown": "6.0 miles",
+      "miles": 6.0,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        4,
+        12
+      ],
+      "category": "park",
+      "conditions": {
+        "min_temp_f": 45,
+        "max_rain_chance": 55
+      },
+      "maps_query": "Discovery Park, Seattle WA",
+      "description": "Real hiking. Loop trail is about 3 miles."
+    },
+    {
+      "id": "green-lake-park",
+      "name": "Green Lake Park",
+      "neighborhood": "Green Lake",
+      "distance_from_downtown": "5.0 miles",
+      "miles": 5.0,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        0,
+        12
+      ],
+      "category": "park",
+      "conditions": {
+        "min_temp_f": 45,
+        "max_rain_chance": 55
+      },
+      "maps_query": "Green Lake Park, Seattle WA",
+      "description": "Flat 2.8-mile paved loop \u2014 good for scooters and strollers."
+    },
+    {
+      "id": "gas-works-park",
+      "name": "Gas Works Park",
+      "neighborhood": "Wallingford",
+      "distance_from_downtown": "3.5 miles",
+      "miles": 3.5,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        3,
+        12
+      ],
+      "category": "park",
+      "conditions": {
+        "min_temp_f": 48,
+        "max_rain_chance": 45
+      },
+      "maps_query": "Gas Works Park, Seattle WA",
+      "description": "The hill is the whole point. Great kite spot."
+    },
+    {
+      "id": "magnuson-park",
+      "name": "Magnuson Park",
+      "neighborhood": "Sand Point",
+      "distance_from_downtown": "7.0 miles",
+      "miles": 7.0,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        1,
+        12
+      ],
+      "category": "park",
+      "conditions": {
+        "min_temp_f": 45,
+        "max_rain_chance": 55
+      },
+      "maps_query": "Magnuson Park, Seattle WA",
+      "description": "Big playground plus a fenced off-leash area."
+    },
+    {
+      "id": "carkeek-park",
+      "name": "Carkeek Park",
+      "neighborhood": "Broadview",
+      "distance_from_downtown": "8.0 miles",
+      "miles": 8.0,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        2,
+        12
+      ],
+      "category": "park",
+      "conditions": {
+        "min_temp_f": 45,
+        "max_rain_chance": 50
+      },
+      "maps_query": "Carkeek Park, Seattle WA",
+      "description": "The salmon slide is worth the drive."
+    },
+    {
+      "id": "seward-park",
+      "name": "Seward Park",
+      "neighborhood": "Seward Park",
+      "distance_from_downtown": "7.0 miles",
+      "miles": 7.0,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        2,
+        12
+      ],
+      "category": "park",
+      "conditions": {
+        "min_temp_f": 45,
+        "max_rain_chance": 55
+      },
+      "maps_query": "Seward Park, Seattle WA",
+      "description": "Old-growth loop with water on three sides."
+    },
+    {
+      "id": "washington-park-arboretum",
+      "name": "Washington Park Arboretum",
+      "neighborhood": "Madison Park",
+      "distance_from_downtown": "4.0 miles",
+      "miles": 4.0,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        0,
+        12
+      ],
+      "category": "garden",
+      "conditions": {
+        "min_temp_f": 45,
+        "max_rain_chance": 55
+      },
+      "maps_query": "Washington Park Arboretum, Seattle WA",
+      "description": "Stroller-friendly paths; quiet on weekdays."
+    },
+    {
+      "id": "kubota-garden",
+      "name": "Kubota Garden",
+      "neighborhood": "Rainier Beach",
+      "distance_from_downtown": "9.0 miles",
+      "miles": 9.0,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        3,
+        12
+      ],
+      "category": "garden",
+      "conditions": {
+        "min_temp_f": 45,
+        "max_rain_chance": 50
+      },
+      "maps_query": "Kubota Garden, Seattle WA",
+      "description": "Bridges and koi ponds. Small enough for short legs."
+    },
+    {
+      "id": "volunteer-park",
+      "name": "Volunteer Park",
+      "neighborhood": "Capitol Hill",
+      "distance_from_downtown": "2.2 miles",
+      "miles": 2.2,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        0,
+        12
+      ],
+      "category": "park",
+      "conditions": {
+        "min_temp_f": 45,
+        "max_rain_chance": 50
+      },
+      "maps_query": "Volunteer Park, Seattle WA",
+      "description": "Water tower views and a big open lawn."
+    },
+    {
+      "id": "cal-anderson-park",
+      "name": "Cal Anderson Park",
+      "neighborhood": "Capitol Hill",
+      "distance_from_downtown": "1.3 miles",
+      "miles": 1.3,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        2,
+        10
+      ],
+      "category": "park",
+      "conditions": {
+        "min_temp_f": 48,
+        "max_rain_chance": 45
+      },
+      "maps_query": "Cal Anderson Park, Seattle WA",
+      "description": "Central and quick \u2014 good for burning 45 minutes."
+    },
+    {
+      "id": "jefferson-park",
+      "name": "Jefferson Park",
+      "neighborhood": "Beacon Hill",
+      "distance_from_downtown": "4.0 miles",
+      "miles": 4.0,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        2,
+        12
+      ],
+      "category": "park",
+      "conditions": {
+        "min_temp_f": 48,
+        "max_rain_chance": 45
+      },
+      "maps_query": "Jefferson Park, Seattle WA",
+      "description": "Skyline views and a huge play structure."
+    },
+    {
+      "id": "olympic-sculpture-park",
+      "name": "Olympic Sculpture Park",
+      "neighborhood": "Belltown",
+      "distance_from_downtown": "1.0 miles",
+      "miles": 1.0,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        4,
+        12
+      ],
+      "category": "park",
+      "conditions": {
+        "min_temp_f": 48,
+        "max_rain_chance": 45
+      },
+      "maps_query": "Olympic Sculpture Park, Seattle WA",
+      "description": "Free, open-air, and right on the water."
+    },
+    {
+      "id": "artists-at-play-playground",
+      "name": "Artists at Play Playground",
+      "neighborhood": "Seattle Center",
+      "distance_from_downtown": "1.0 miles",
+      "miles": 1.0,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        2,
+        12
+      ],
+      "category": "playground",
+      "conditions": {
+        "min_temp_f": 48,
+        "max_rain_chance": 50
+      },
+      "maps_query": "Artists at Play Playground, Seattle WA",
+      "description": "Climbing tower and a very fast slide."
+    },
+    {
+      "id": "alki-beach",
+      "name": "Alki Beach",
+      "neighborhood": "West Seattle",
+      "distance_from_downtown": "6.0 miles",
+      "miles": 6.0,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        0,
+        12
+      ],
+      "category": "beach",
+      "conditions": {
+        "min_temp_f": 60,
+        "max_rain_chance": 35,
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "maps_query": "Alki Beach, Seattle WA",
+      "description": "Sand, skyline, and plenty of food nearby."
+    },
+    {
+      "id": "golden-gardens-beach",
+      "name": "Golden Gardens Beach",
+      "neighborhood": "Ballard",
+      "distance_from_downtown": "7.5 miles",
+      "miles": 7.5,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        0,
+        12
+      ],
+      "category": "beach",
+      "conditions": {
+        "min_temp_f": 60,
+        "max_rain_chance": 35,
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "maps_query": "Golden Gardens Beach, Seattle WA",
+      "description": "Fire pits fill up fast on warm evenings."
+    },
+    {
+      "id": "lincoln-park",
+      "name": "Lincoln Park",
+      "neighborhood": "West Seattle",
+      "distance_from_downtown": "8.5 miles",
+      "miles": 8.5,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        2,
+        12
+      ],
+      "category": "park",
+      "conditions": {
+        "min_temp_f": 50,
+        "max_rain_chance": 45
+      },
+      "maps_query": "Lincoln Park, Seattle WA",
+      "description": "Beach walk below, forest trails above."
+    },
+    {
+      "id": "colman-pool",
+      "name": "Colman Pool",
+      "neighborhood": "West Seattle",
+      "distance_from_downtown": "8.5 miles",
+      "miles": 8.5,
+      "is_free": false,
+      "indoor": false,
+      "ages": [
+        3,
+        12
+      ],
+      "category": "pool",
+      "conditions": {
+        "min_temp_f": 65,
+        "max_rain_chance": 35,
+        "months": [
+          6,
+          7,
+          8
+        ]
+      },
+      "maps_query": "Colman Pool, Seattle WA",
+      "description": "Heated saltwater pool right on the Sound."
+    },
+    {
+      "id": "green-lake-wading-pool",
+      "name": "Green Lake Wading Pool",
+      "neighborhood": "Green Lake",
+      "distance_from_downtown": "5.0 miles",
+      "miles": 5.0,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        1,
+        8
+      ],
+      "category": "wading pool",
+      "conditions": {
+        "min_temp_f": 70,
+        "max_rain_chance": 25,
+        "months": [
+          6,
+          7,
+          8
+        ]
+      },
+      "maps_query": "Green Lake Wading Pool, Seattle WA",
+      "description": "Only fills on hot days \u2014 check before you go."
+    },
+    {
+      "id": "volunteer-park-wading-pool",
+      "name": "Volunteer Park Wading Pool",
+      "neighborhood": "Capitol Hill",
+      "distance_from_downtown": "2.2 miles",
+      "miles": 2.2,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        1,
+        8
+      ],
+      "category": "wading pool",
+      "conditions": {
+        "min_temp_f": 70,
+        "max_rain_chance": 25,
+        "months": [
+          6,
+          7,
+          8
+        ]
+      },
+      "maps_query": "Volunteer Park Wading Pool, Seattle WA",
+      "description": "Shady edges for a picnic blanket."
+    },
+    {
+      "id": "international-fountain",
+      "name": "International Fountain",
+      "neighborhood": "Seattle Center",
+      "distance_from_downtown": "1.0 miles",
+      "miles": 1.0,
+      "is_free": true,
+      "indoor": false,
+      "ages": [
+        2,
+        10
+      ],
+      "category": "splash",
+      "conditions": {
+        "min_temp_f": 68,
+        "max_rain_chance": 30,
+        "months": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "maps_query": "International Fountain, Seattle WA",
+      "description": "Bring a towel \u2014 they will get soaked."
+    }
+  ]
+}
