@@ -4,22 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hedgie</title>
+<script>
+  // Applied before first paint (and before the stylesheet below) so a
+  // saved preference never flashes the wrong theme on load.
+  (function () {
+    try {
+      const saved = localStorage.getItem('hedgie-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch {}
+  })();
+</script>
 <style>
+  :root {
+    color-scheme: dark light;
+    --bg: #16181c;
+    --text: #e6e6e6;
+    --text-muted: #999;
+    --border: #333;
+    --link: #6cb2ff;
+    --free: #4fd167;
+    --facts-text: #b0b0b0;
+    --panel-bg: #23262b;
+    --forecast-label: #ddd;
+    --forecast-lo: #999;
+    --mood-outdoor-bg: #4a3c00;
+    --mood-outdoor-fg: #ffe27a;
+    --mood-indoor-bg: #1f3a52;
+    --mood-indoor-fg: #9cc6f0;
+    --toggle-bg: #23262b;
+    --toggle-fg: #e6e6e6;
+  }
+  :root[data-theme="light"] {
+    --bg: #fff;
+    --text: #222;
+    --text-muted: #666;
+    --border: #ddd;
+    --link: #06c;
+    --free: #080;
+    --facts-text: #444;
+    --panel-bg: #f4f7fa;
+    --forecast-label: #333;
+    --forecast-lo: #777;
+    --mood-outdoor-bg: #fff3cd;
+    --mood-outdoor-fg: #7a5c00;
+    --mood-indoor-bg: #e3edf7;
+    --mood-indoor-fg: #2c5282;
+    --toggle-bg: #f4f7fa;
+    --toggle-fg: #222;
+  }
   body {
     margin: 0;
     padding: 1rem;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    color: #222;
-    background: #fff;
+    color: var(--text);
+    background: var(--bg);
     max-width: 40rem;
     margin: 0 auto;
   }
   h1 {
     font-size: 1.4rem;
     margin: 0.5rem 0 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #theme-toggle {
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    background: var(--toggle-bg);
+    color: var(--toggle-fg);
+    cursor: pointer;
   }
   #meta {
-    color: #666;
+    color: var(--text-muted);
     font-size: 0.85rem;
     margin-bottom: 1rem;
   }
@@ -30,22 +92,22 @@
   }
   li {
     padding: 0.75rem 0;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--border);
   }
   .name {
     font-weight: bold;
     text-decoration: none;
-    color: #06c;
+    color: var(--link);
   }
   .free {
-    color: #080;
+    color: var(--free);
     font-weight: bold;
     font-size: 0.8rem;
     margin-left: 0.4rem;
   }
   .facts {
     font-size: 0.85rem;
-    color: #444;
+    color: var(--facts-text);
     margin: 0.2rem 0;
   }
   .description {
@@ -61,6 +123,9 @@
   select {
     font-size: 1rem;
     padding: 0.3rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
   }
   .controls label {
     font-size: 0.95rem;
@@ -71,7 +136,7 @@
     gap: 0.75rem;
     padding: 0.6rem 0.8rem;
     margin-bottom: 1rem;
-    background: #f4f7fa;
+    background: var(--panel-bg);
     border-radius: 0.5rem;
   }
   #weather.loaded {
@@ -87,7 +152,7 @@
   }
   #weather .details {
     font-size: 0.8rem;
-    color: #555;
+    color: var(--text-muted);
   }
   #weather .aqi {
     font-size: 0.75rem;
@@ -111,13 +176,13 @@
     width: 4.2rem;
     text-align: center;
     padding: 0.4rem 0.2rem;
-    background: #f4f7fa;
+    background: var(--panel-bg);
     border-radius: 0.5rem;
     font-size: 0.75rem;
   }
   #forecast .day .label {
     font-weight: bold;
-    color: #333;
+    color: var(--forecast-label);
   }
   #forecast .day .icon {
     font-size: 1.4rem;
@@ -127,7 +192,7 @@
     font-weight: bold;
   }
   #forecast .day .lo {
-    color: #777;
+    color: var(--forecast-lo);
   }
   #mood-label {
     display: none;
@@ -141,17 +206,35 @@
     display: block;
   }
   #mood-label.outdoor {
-    background: #fff3cd;
-    color: #7a5c00;
+    background: var(--mood-outdoor-bg);
+    color: var(--mood-outdoor-fg);
   }
   #mood-label.indoor {
-    background: #e3edf7;
-    color: #2c5282;
+    background: var(--mood-indoor-bg);
+    color: var(--mood-indoor-fg);
+  }
+  .subtitle {
+    margin: -0.4rem 0 0.9rem;
+    color: var(--muted, #888);
+    font-size: 0.9rem;
+  }
+  .section-title {
+    font-size: 1.05rem;
+    margin: 1.6rem 0 0.2rem;
+  }
+  .section-note {
+    margin: 0 0 0.6rem;
+    color: var(--muted, #888);
+    font-size: 0.85rem;
+  }
+  .ages {
+    white-space: nowrap;
   }
 </style>
 </head>
 <body>
-  <h1>Hedgie</h1>
+  <h1>Hedgie <button id="theme-toggle" type="button" aria-label="Toggle dark mode"></button></h1>
+  <p class="subtitle">Seattle &middot; plan the best day with your kids</p>
   <div id="mood-label"></div>
   <div id="weather">
     <span class="icon"></span>
@@ -161,6 +244,10 @@
     </div>
   </div>
   <div id="forecast"></div>
+  <h2 class="section-title">Good today</h2>
+  <p class="section-note" id="places-note"></p>
+  <ul id="places"></ul>
+  <h2 class="section-title">Events</h2>
   <div id="meta">Loading&hellip;</div>
   <div class="controls">
     <select id="category-filter">
@@ -168,6 +255,7 @@
     </select>
     <select id="date-filter">
       <option value="today" selected>Today</option>
+      <option value="tomorrow">Tomorrow</option>
       <option value="week">This week</option>
       <option value="">This month</option>
     </select>
@@ -267,6 +355,39 @@ const AQI_COLORS = {
   'Hazardous': { bg: '#d6a3a3', fg: '#5a0000' },
 };
 
+// Held here so the forecast can be re-rendered when the date filter
+// changes without re-fetching the weather.
+let forecastDays = [];
+
+// The forecast answers the question the filter is asking. Planning today
+// means today's conditions are already in the header above — a week of
+// cards is just noise. Widen the range only when the user widens it.
+function renderForecast(range) {
+  const forecastEl = document.getElementById('forecast');
+  const counts = { today: 0, tomorrow: 2, week: 7, '': forecastDays.length };
+  const count = counts[range] != null ? counts[range] : forecastDays.length;
+  const days = forecastDays.slice(0, count);
+
+  forecastEl.innerHTML = '';
+  forecastEl.classList.toggle('loaded', days.length > 0);
+  if (!days.length) return;
+
+  days.forEach((day, i) => {
+    const [y, m, d] = day.date.split('-').map(Number);
+    const label = i === 0 ? 'Today' : new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'short' });
+
+    const card = document.createElement('div');
+    card.className = 'day';
+    card.innerHTML = `
+      <div class="label">${label}</div>
+      <div class="icon">${day.icon || '🌡️'}</div>
+      <div class="hi">${Math.round(day.high_f)}°</div>
+      <div class="lo">${Math.round(day.low_f)}°</div>
+    `;
+    forecastEl.appendChild(card);
+  });
+}
+
 async function loadWeather() {
   const weatherEl = document.getElementById('weather');
   try {
@@ -300,25 +421,94 @@ async function loadWeather() {
     moodEl.textContent = isOutdoorWeather ? 'Outdoor play day! ☀️' : "Let's play inside! 🏠";
     moodEl.classList.add('loaded', isOutdoorWeather ? 'outdoor' : 'indoor');
 
-    const forecastEl = document.getElementById('forecast');
-    forecastEl.innerHTML = '';
-    data.items.forEach((day, i) => {
-      const [y, m, d] = day.date.split('-').map(Number);
-      const label = i === 0 ? 'Today' : new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'short' });
+    forecastDays = data.items;
+    renderForecast(document.getElementById('date-filter').value);
 
-      const card = document.createElement('div');
-      card.className = 'day';
-      card.innerHTML = `
-        <div class="label">${label}</div>
-        <div class="icon">${day.icon || '🌡️'}</div>
-        <div class="hi">${Math.round(day.high_f)}°</div>
-        <div class="lo">${Math.round(day.low_f)}°</div>
-      `;
-      forecastEl.appendChild(card);
-    });
-    forecastEl.classList.add('loaded');
+    return {
+      isOutdoorWeather,
+      highF: today.high_f,
+      rainChance: today.precipitation_probability_max,
+    };
   } catch {
     // Weather is a nice-to-have — don't block the events list on it.
+    return null;
+  }
+}
+
+// A place is "good today" when the season and the forecast both fit its
+// rules. With no weather data we show everything rather than nothing —
+// stale or partial beats a blank list.
+function placeMatches(place, weather) {
+  const c = place.conditions || {};
+  const month = new Date().getMonth() + 1;
+  if (c.months && !c.months.includes(month)) return false;
+  if (!weather) return true;
+  if (c.min_temp_f != null && weather.highF < c.min_temp_f) return false;
+  if (c.max_rain_chance != null && weather.rainChance > c.max_rain_chance) return false;
+  return true;
+}
+
+async function loadPlaces(weather) {
+  const list = document.getElementById('places');
+  const note = document.getElementById('places-note');
+  try {
+    const res = await fetch('data/places.json');
+    const data = await res.json();
+
+    let places = data.items.filter(p => placeMatches(p, weather));
+    // On an indoor day, lead with the indoor options.
+    if (weather && !weather.isOutdoorWeather) {
+      places = [...places.filter(p => p.indoor), ...places.filter(p => !p.indoor)];
+    }
+
+    note.textContent = weather
+      ? (weather.isOutdoorWeather
+          ? `${places.length} spots that suit today's weather`
+          : `${places.length} spots that work in this weather — indoor first`)
+      : `${places.length} spots`;
+
+    list.innerHTML = '';
+    for (const place of places) {
+      const li = document.createElement('li');
+
+      const link = document.createElement('a');
+      link.className = 'name';
+      // Link out to whatever maps app the device prefers — no embed.
+      link.href = 'https://maps.google.com/?q=' + encodeURIComponent(place.maps_query);
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = place.name;
+      li.appendChild(link);
+
+      if (place.is_free) {
+        const free = document.createElement('span');
+        free.className = 'free';
+        free.textContent = 'FREE';
+        li.appendChild(free);
+      }
+
+      const facts = document.createElement('div');
+      facts.className = 'facts';
+      const [lo, hi] = place.ages || [];
+      facts.textContent = [
+        [place.neighborhood, place.distance_from_downtown].filter(Boolean).join(' — '),
+        place.indoor ? 'indoor' : 'outdoor',
+        lo != null ? `ages ${lo}-${hi}` : null,
+        place.category,
+      ].filter(Boolean).join(' \u00b7 ');
+      li.appendChild(facts);
+
+      if (place.description) {
+        const desc = document.createElement('div');
+        desc.className = 'description';
+        desc.textContent = place.description;
+        li.appendChild(desc);
+      }
+
+      list.appendChild(li);
+    }
+  } catch {
+    note.textContent = 'Places are unavailable right now.';
   }
 }
 
@@ -331,6 +521,8 @@ async function main() {
   const dateFilter = document.getElementById('date-filter');
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const tomorrow = new Date(today);
+  tomorrow.setDate(today.getDate() + 1);
   // "This week" = today through the coming Saturday (weeks run Sun–Sat),
   // i.e. the rest of the current calendar week, not days already past.
   const endOfWeek = new Date(today);
@@ -388,10 +580,13 @@ async function main() {
     if (filter.value) events = events.filter(e => e.category === filter.value);
     if (dateFilter.value === 'today') {
       events = events.filter(e => isEventInWindow(e.date_text, today, today));
+    } else if (dateFilter.value === 'tomorrow') {
+      events = events.filter(e => isEventInWindow(e.date_text, tomorrow, tomorrow));
     } else if (dateFilter.value === 'week') {
       events = events.filter(e => isEventInWindow(e.date_text, today, endOfWeek));
     }
     render(events);
+    renderForecast(dateFilter.value);
   }
 
   applyFilters();
@@ -400,7 +595,35 @@ async function main() {
   dateFilter.addEventListener('change', applyFilters);
 }
 
-loadWeather();
+function initThemeToggle() {
+  const button = document.getElementById('theme-toggle');
+
+  // Dark is the default look; only an explicit "light" attribute (set by
+  // the toggle, restored from localStorage) switches it.
+  function currentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  function render() {
+    button.textContent = currentTheme() === 'dark' ? '☀️' : '🌙';
+  }
+
+  button.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('hedgie-theme', next);
+    } catch {
+      // No storage access — the choice just won't persist across reloads.
+    }
+    render();
+  });
+
+  render();
+}
+
+initThemeToggle();
+loadWeather().then(loadPlaces);
 main().catch(err => {
   document.getElementById('meta').textContent = 'Failed to load events: ' + err.message;
 });
