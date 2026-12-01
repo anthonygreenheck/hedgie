@@ -2,31 +2,6 @@
 
 Current priorities for Hedgie, maintained by the Product Manager role. Newest priorities at the top.
 
-## Shipped (2026-12-01, code audit)
-
-- **Finished events no longer show.** "This month" has no date window, and the source keeps a month's past events, so on Dec 1 it listed 56 finished November events. Any event whose last date is before today is now dropped.
-- **Gemini tags are now used.** Events the audit marks `kid_suitable: false` (bar crawls, adult shows) are hidden. A time read off the event's own page fills in when the listing has none. The one-line reason shows as the description. All of this is display only: filters still run on the scraped facts.
-- **Tags survive a failed audit.** The daily scrape used to wipe every tag before Gemini ran. It now carries the last tags forward, so a failed or skipped run leaves yesterday's answers in place instead of none. Tested.
-- **One broken data file no longer blanks the page.** Places and events load independently.
-- **`/status` shows the Gemini audit**: how old it is, the model, calls last run, tagged count, and how many events were hidden. Values from the pipeline are now HTML-escaped.
-- Places with no known distance are kept under a distance filter, the same rule events follow. Removed some duplicate CSS.
-
-## Shipped (2026-11-30 to 12-01)
-
-Thirty-plus PRs across two sessions. The app went from a list of scraped events to a filtered, two-mode planner.
-
-- **Places** — 35 curated spots with conditional weather and season rules, so there is an answer on an ordinary day.
-- **Events vs Activities** — a segmented control, not one mixed list. Events lead because they are what is actually happening; places are the fallback.
-- **Filters** — when, time of day, type carousel, free/paid, distance (15 miles by default), and a live "⚡ Now".
-- **Event times** parsed out of the source's date text, with fleeting events flagged (`today only`, `ends soon`).
-- **Hourly weather** for Today and Tomorrow, matched to the real date rather than whatever is first in the file.
-- **iOS design pass** — system palette, inset grouped list, whole-row tap targets.
-- **Skeleton loading** — cumulative layout shift from 0.1167 to under 0.08.
-- **Daily event refresh** instead of monthly, with cadence-aware staleness on `/status`.
-- **Multi-source pipeline** — source adapters plus merge and dedupe, with the repo's first tests in CI.
-
-Removed again after trying them: swipe gestures, the age filter, the indoor/outdoor filter.
-
 ## Next up
 
 - **Evergreen places need more coverage.** 35 is enough to prove the model, not enough for a whole city. Eastside and north-end gaps are the obvious holes.
@@ -40,8 +15,11 @@ Removed again after trying them: swipe gestures, the age filter, the indoor/outd
 
 ## Shipped
 
+- **2026-12-01 — Full-codebase audit: two real bugs found and fixed.** A calendar-picked date fell through `eventRow`'s single-day treatment, so it showed a redundant raw date instead of the clean "time not listed" style Today/Tomorrow get — fixed by treating `pick` as a single day too. Separately, `renderFeed` could skip `renderForecast` entirely when a filter combination emptied the list, leaving the forecast strip stale for the date actually selected — fixed by rendering the forecast independently of whether the list ends up empty. Also ran a full filter-combination smoke test (192 combos + mode/theme toggles) with zero console errors; everything else — merge/dedupe, enrichment, the weather fetch, `/status` — checked out.
 - **2026-12-01 — Late-night "Today" backfills tomorrow's hours instead of showing just one.** Past 8pm the hourly strip already stretched to midnight, but that often left a single hour (e.g. 11pm) to scroll through. It now rolls into tomorrow's 7am-8pm daytime hours too, so there's still a real strip to scroll. Covered in `scripts/test-forecast.mjs`.
 - **2026-12-01 — A picked date now shows the hourly forecast, not just a daily card.** Only "Today" and "Tomorrow" got the hourly strip; a specific calendar pick fell straight to a single daily high/low card even when hourly data for that day existed. `hoursForDate` moved to `src/lib/forecast.js` (first unit-tested frontend logic — `scripts/test-forecast.mjs`) and is now reused for the picked-date case too; a pick outside the forecast's hourly reach still falls back to the daily card.
 - **2026-12-01 — Fixed: picking "Pick a date…" from the dropdown did nothing in Chrome.** Choosing that option directly (instead of tapping the 📅 button) set the filter to `pick` but never gave the hidden date input a value or opened the native calendar, so there was no way to actually pick a date. The `date-filter` change handler now opens the picker itself.
+- **2026-12-01 — Code audit: finished events, unused Gemini tags, and brittle loading.** Finished events no longer show — "This month" has no date window, and the source keeps a month's past events, so Dec 1 listed 56 finished November events; any event whose last date is before today is now dropped. Gemini tags are now used — events marked `kid_suitable: false` (bar crawls, adult shows) are hidden, a time read off the event's own page fills a gap in the listing, and the one-line reason shows as the description — all display only, filters still run on scraped facts. Tags now survive a failed audit instead of being wiped before Gemini runs. One broken data file (places or events) no longer blanks the page — they load independently. `/status` now shows the Gemini audit's age, model, call count, and tagged/hidden counts, with pipeline values HTML-escaped. Places with no known distance are kept under a distance filter, same rule events follow.
 - **2026-11-30 — The site is live.** GitHub Pages was never enabled, so `deploy.yml` had failed every day since at least Nov 26. Repo made public, Pages enabled with the Actions build source, first successful deploy. <https://anthonygreenheck.github.io/hedgie/>
+- **2026-11-30 to 12-01 — Thirty-plus PRs across two sessions.** The app went from a list of scraped events to a filtered, two-mode planner: places (35 curated spots with conditional weather/season rules), Events vs Activities as a segmented control, filters (when, time of day, type carousel, free/paid, distance), event times parsed from the source's date text with fleeting-event flags (`today only`, `ends soon`), hourly weather for Today/Tomorrow matched to the real date, an iOS design pass, skeleton loading (CLS from 0.1167 to under 0.08), daily event refresh with cadence-aware `/status` staleness, and a multi-source pipeline (adapters plus merge/dedupe, with the repo's first tests in CI). Removed again after trying them: swipe gestures, the age filter, the indoor/outdoor filter.
 - **2026-09-09 — Team automation scaffolding.** `CLAUDE.md`, three scheduled workflows, `ci-checks.yml`, starter docs.

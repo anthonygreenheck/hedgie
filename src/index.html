@@ -1509,8 +1509,9 @@ function eventRow(e, range) {
 
   // Looking at a single day, the date is already answered by the filter
   // — the useful fact is what time. Across a week or a month the date
-  // still carries its weight, so keep it.
-  const singleDay = range === 'today' || range === 'tomorrow';
+  // still carries its weight, so keep it. A calendar pick is a single
+  // day too, same as Today/Tomorrow, just not today's.
+  const singleDay = range === 'today' || range === 'tomorrow' || range === 'pick';
   const info = parseDateInfo(e.date_text);
   const isRun = info && info.type === 'range' && info.end > info.start;
 
@@ -1648,6 +1649,10 @@ function renderFeed() {
   document.getElementById('reset-filters').classList.toggle('visible', anySet);
 
   const f = filterValues();
+  // Independent of what the list below ends up showing — including when
+  // it ends up empty and returns early — so it always reflects the date
+  // actually selected rather than whatever was last rendered.
+  renderForecast(f.date);
   const events = selectedEvents(f);
   const places = selectedPlaces(f);
 
@@ -1689,9 +1694,6 @@ function renderFeed() {
     ? places.length
     : selectedEvents({ ...f, type: '' }).length;
   syncCarousel(allCount);
-
-
-  renderForecast(f.date);
 }
 
 async function loadFeed(weather) {
