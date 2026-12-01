@@ -227,6 +227,14 @@
     color: var(--muted, #888);
     font-size: 0.85rem;
   }
+  .stale {
+    color: var(--stale-fg, #b4690e);
+  }
+  .weather-age {
+    font-size: 0.8rem;
+    color: var(--muted, #888);
+    margin: -0.4rem 0 0.8rem;
+  }
   .ages {
     white-space: nowrap;
   }
@@ -448,6 +456,20 @@ async function loadWeather() {
     forecastDays = data.items;
     renderForecast(document.getElementById('date-filter').value);
 
+    // Weather refreshes daily. If it has not, say so — a stale forecast
+    // driving the places list is worse than an acknowledged one.
+    // The daily fetch lands early afternoon, so by the next morning the
+    // forecast is legitimately "yesterday" while only ~12h old. Warn on
+    // hours, not calendar days — a notice that fires every morning is
+    // noise, and noise is how warnings get ignored.
+    const weatherAge = hoursSince(data.generated_at);
+    if (weatherAge != null && weatherAge > 30) {
+      const ageEl = document.createElement('p');
+      ageEl.className = 'weather-age stale';
+      ageEl.textContent = `Forecast last updated ${describeAge(data.generated_at)}`;
+      weatherEl.insertAdjacentElement('afterend', ageEl);
+    }
+
     return {
       isOutdoorWeather,
       highF: today.high_f,
@@ -457,6 +479,27 @@ async function loadWeather() {
     // Weather is a nice-to-have — don't block the events list on it.
     return null;
   }
+}
+
+// Freshness is a trust surface: say plainly how old the data is rather
+// than printing a date the reader has to do arithmetic on.
+function daysSince(iso) {
+  const hours = hoursSince(iso);
+  return hours == null ? null : Math.floor(hours / 24);
+}
+
+function hoursSince(iso) {
+  const then = new Date(iso);
+  if (isNaN(then)) return null;
+  return (Date.now() - then.getTime()) / 3600000;
+}
+
+function describeAge(iso) {
+  const days = daysSince(iso);
+  if (days == null) return 'at an unknown time';
+  if (days <= 0) return 'today';
+  if (days === 1) return 'yesterday';
+  return `${days} days ago`;
 }
 
 // A place is "good today" when the season and the forecast both fit its
@@ -621,7 +664,14 @@ async function main() {
   const endOfWeek = new Date(today);
   endOfWeek.setDate(today.getDate() + (6 - today.getDay()));
 
-  meta.textContent = `${data.items.length} events · updated ${new Date(data.generated_at).toLocaleDateString()}`;
+  // Events refresh monthly, so a few weeks is normal; past ~5 weeks
+  // means a run was missed and the list should not be trusted as-is.
+  const eventAge = daysSince(data.generated_at);
+  meta.textContent = `${data.items.length} events · updated ${describeAge(data.generated_at)}`;
+  if (eventAge != null && eventAge > 35) {
+    meta.classList.add('stale');
+    meta.textContent += ' · may be out of date';
+  }
 
   const categories = [...new Set(data.items.map(e => e.category).filter(Boolean))].sort();
   for (const cat of categories) {
