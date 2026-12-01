@@ -240,6 +240,54 @@
     height: 17px;
   }
 
+  /* Swipe affordances sit behind the row, revealed as it slides. */
+  li.swipeable {
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  li.swipeable .row-link {
+    background: var(--grouped-bg);
+    transition: transform 0.18s ease;
+    will-change: transform;
+  }
+  li.swipeable.dragging .row-link {
+    transition: none;
+  }
+  .swipe-hint {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 1.1rem;
+    font-size: 20px;
+    pointer-events: none;
+  }
+  .swipe-hint.save {
+    left: 0;
+    background: var(--free);
+  }
+  .swipe-hint.dismiss {
+    right: 0;
+    background: #ff453a;
+  }
+  li.saved .row-link {
+    box-shadow: inset 3px 0 0 var(--free);
+  }
+  .saved-star {
+    color: var(--free);
+    font-size: 13px;
+  }
+  /* Dismissed rows collapse rather than vanishing, so the list does
+     not jump under the thumb. */
+  li.removing {
+    transition: height 0.2s ease, opacity 0.2s ease;
+    height: 0 !important;
+    opacity: 0;
+    overflow: hidden;
+  }
+
   .pref-hidden {
     display: none !important;
   }
@@ -554,11 +602,6 @@
   .section-head .section-title {
     flex: none;
   }
-  #feed-note {
-    margin: 0 0 6px;
-    font-size: 13px;
-    color: var(--text-muted);
-  }
   #mood-label.loaded {
     display: block;
   }
@@ -706,7 +749,7 @@
 </style>
 </head>
 <body>
-  <h1><span>Hedgie 🦔 <span class="where">Seattle activities and events for families</span></span><button id="menu-button" type="button" aria-label="Menu" aria-expanded="false">☰</button></h1>
+  <h1><span>Hedgie 🦔 <span class="where">Snuffling out Seattle’s best family days</span></span><button id="menu-button" type="button" aria-label="Menu" aria-expanded="false">☰</button></h1>
 
   <div id="menu-scrim" hidden></div>
   <aside id="menu" hidden aria-label="Settings">
@@ -770,7 +813,6 @@
       <option value="free">Free</option>
     </select>
   </div>
-  <p class="section-note" id="feed-note"></p>
   <div class="carousel" id="type-carousel" role="group" aria-label="Browse by type">
     <button type="button" data-type="" aria-pressed="true">All</button>
     <button type="button" data-type="festivals" aria-pressed="false">🎪 Festivals &amp; lights</button>
@@ -1242,10 +1284,14 @@ function restoreFilters() {
 
 // A chip showing a value should look different from one showing a
 // prompt, or the row reads as five unused dropdowns.
-function syncCarousel() {
+function syncCarousel(total) {
   for (const btn of document.querySelectorAll('#type-carousel button')) {
-    const pressed = btn.dataset.type === typeFilter;
-    btn.setAttribute('aria-pressed', String(pressed));
+    btn.setAttribute('aria-pressed', String(btn.dataset.type === typeFilter));
+    if (btn.dataset.type === '') {
+      // The count belongs on the control it describes, not on a line
+      // of its own above the list.
+      btn.textContent = total == null ? 'All' : `All ${total}`;
+    }
   }
 }
 
@@ -1483,7 +1529,6 @@ function placeRow(p) {
 // what greets you every morning.
 function renderFeed() {
   const list = document.getElementById('feed');
-  const note = document.getElementById('feed-note');
   const btn = document.getElementById('show-all-feed');
   if (!list) return;
 
@@ -1503,8 +1548,8 @@ function renderFeed() {
   document.getElementById('reset-filters').classList.toggle('visible', anySet);
 
   const f = filterValues();
-  const events = selectedEvents(f);
-  const places = selectedPlaces(f);
+  const events = selectedEvents(f).filter(e => !dismissed.has(itemKey(e)));
+  const places = selectedPlaces(f).filter(p => !dismissed.has(itemKey(p)));
 
   // With nothing scheduled the places are the answer, so they show
   // without being asked for. Otherwise they are opt-in.
@@ -1527,7 +1572,6 @@ function renderFeed() {
       ? 'Nothing listed as running right now. Try the always-open places.'
       : 'Nothing matches those filters. Try widening them.';
     list.appendChild(li);
-    note.textContent = '';
     btn.classList.remove('visible');
     return;
   }
@@ -1535,20 +1579,23 @@ function renderFeed() {
   // One continuous list — a place row reads differently from an event
   // row on its own (no time, carries indoor/outdoor and an age range),
   // so it does not need a divider announcing it.
-  for (const e of shownEvents) list.appendChild(eventRow(e, f.date));
-  for (const p of shownPlaces) list.appendChild(placeRow(p));
-
-  if (activitiesMode) {
-    // Activities are not dated, so a "this week" count would be a lie.
-    note.textContent = `${places.length} place${places.length === 1 ? '' : 's'} open today`;
-  } else {
-    const whenWord = happeningNow
-      ? 'happening now'
-      : ({ today: 'today', tomorrow: 'tomorrow', week: 'this week', '': 'this month' }[f.date] || 'today');
-    note.textContent = events.length
-      ? `${events.length} event${events.length === 1 ? '' : 's'} ${whenWord}`
-      : `Nothing scheduled ${whenWord}`;
+  for (const e of shownEvents) {
+    const li = eventRow(e, f.date);
+    const key = itemKey(e);
+    if (saved.has(key)) li.classList.add('saved');
+    makeSwipeable(li, key);
+    list.appendChild(li);
   }
+  for (const p of shownPlaces) {
+    const li = placeRow(p);
+    const key = itemKey(p);
+    if (saved.has(key)) li.classList.add('saved');
+    makeSwipeable(li, key);
+    list.appendChild(li);
+  }
+
+  // Now that the counts exist, put the live one on the All pill.
+  syncCarousel(activitiesMode ? places.length : events.length);
 
   // The expander governs whichever list is actually on screen. In
   // Activities mode it was counting events while showing places.
@@ -1644,6 +1691,8 @@ async function loadFeed(weather) {
       showAllFeed = false;
       typeFilter = '';
       mode = 'events';
+      dismissed = new Set();
+      writeSet(DISMISSED_KEY, dismissed);
       saveFilters();
       renderFeed();
     });
@@ -1767,6 +1816,102 @@ initStickyControls();
 // Draw placeholder rows before any fetch starts, so the list occupies
 // its eventual height from the first paint rather than snapping into
 // place when the data lands.
+// Dismissed and saved rows, kept per browser. Keyed by the same
+// identity the merge step uses, so a row survives a data refresh.
+const DISMISSED_KEY = 'hedgie.dismissed';
+const SAVED_KEY = 'hedgie.saved';
+
+function readSet(key) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(key) || '[]');
+    return new Set(Array.isArray(raw) ? raw : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function writeSet(key, set) {
+  try {
+    localStorage.setItem(key, JSON.stringify([...set]));
+  } catch {}
+}
+
+let dismissed = readSet(DISMISSED_KEY);
+let saved = readSet(SAVED_KEY);
+
+function itemKey(item) {
+  return `${item.name || ''}|${item.date_text || item.id || ''}`.toLowerCase();
+}
+
+// Swipe left to drop a row out of the running, right to keep it.
+// Threshold is a third of the row, so a stray horizontal nudge while
+// scrolling does not throw anything away.
+function makeSwipeable(li, key) {
+  const link = li.querySelector('.row-link');
+  if (!link) return;
+  li.classList.add('swipeable');
+
+  for (const [cls, glyph] of [['save', '★'], ['dismiss', '✕']]) {
+    const hint = document.createElement('div');
+    hint.className = `swipe-hint ${cls}`;
+    hint.textContent = glyph;
+    li.insertBefore(hint, link);
+  }
+
+  let startX = 0, startY = 0, dx = 0, tracking = false, decided = false;
+
+  link.addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    startX = t.clientX; startY = t.clientY;
+    dx = 0; tracking = true; decided = false;
+    li.classList.add('dragging');
+  }, { passive: true });
+
+  link.addEventListener('touchmove', (e) => {
+    if (!tracking) return;
+    const t = e.touches[0];
+    const mx = t.clientX - startX;
+    const my = t.clientY - startY;
+
+    // Decide once whether this is a horizontal gesture; otherwise let
+    // the page scroll as normal.
+    if (!decided) {
+      if (Math.abs(my) > Math.abs(mx)) { tracking = false; li.classList.remove('dragging'); return; }
+      decided = true;
+    }
+    dx = mx;
+    link.style.transform = `translateX(${dx}px)`;
+  }, { passive: true });
+
+  function finish() {
+    if (!tracking) return;
+    tracking = false;
+    li.classList.remove('dragging');
+    const threshold = li.getBoundingClientRect().width / 3;
+
+    if (dx < -threshold) {
+      dismissed.add(key);
+      writeSet(DISMISSED_KEY, dismissed);
+      li.style.height = `${li.getBoundingClientRect().height}px`;
+      requestAnimationFrame(() => li.classList.add('removing'));
+      setTimeout(renderFeed, 200);
+      return;
+    }
+
+    if (dx > threshold) {
+      if (saved.has(key)) saved.delete(key); else saved.add(key);
+      writeSet(SAVED_KEY, saved);
+      renderFeed();
+      return;
+    }
+
+    link.style.transform = '';
+  }
+
+  link.addEventListener('touchend', finish, { passive: true });
+  link.addEventListener('touchcancel', finish, { passive: true });
+}
+
 function paintSkeletonRows(count = 6) {
   const list = document.getElementById('feed');
   if (!list.classList.contains('skeleton-list')) return;
