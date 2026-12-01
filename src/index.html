@@ -181,6 +181,8 @@
   }
   #weather {
     display: none;
+    text-decoration: none;
+    color: inherit;
     align-items: center;
     gap: 0.6rem;
     padding: 0.5rem 0.7rem;
@@ -317,12 +319,26 @@
   .controls select {
     min-height: 44px;
   }
-  #show-all-places,
-  #show-all-events {
+  .summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .actions {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0 0 0.6rem;
+  }
+  .actions button {
+    flex: 1;
+  }
+  #show-all-feed,
+  #show-places {
     display: none;
     width: 100%;
     min-height: 44px;
-    margin: 0.5rem 0 0;
+    margin: 0;
     padding: 0.6rem;
     border: 1px solid var(--border, #444);
     border-radius: 0.5rem;
@@ -331,8 +347,8 @@
     font-size: 0.95rem;
     cursor: pointer;
   }
-  #show-all-places.visible,
-  #show-all-events.visible {
+  #show-all-feed.visible,
+  #show-places.visible {
     display: block;
   }
   .stale {
@@ -361,16 +377,9 @@
     color: var(--text-muted);
   }
   #meta {
-    margin: 0.9rem 0 0;
+    margin: 0.1rem 0 0.3rem;
+    white-space: nowrap;
     font-size: 0.8rem;
-    color: var(--text-muted);
-  }
-  .group {
-    border-bottom: none;
-    padding: 1rem 0 0.2rem;
-    font-size: 0.8rem;
-    font-weight: bold;
-    letter-spacing: 0.02em;
     color: var(--text-muted);
   }
   .empty {
@@ -385,7 +394,7 @@
 </head>
 <body>
   <h1><span>Hedgie 🦔 <span class="where">Seattle</span></span><button id="theme-toggle" type="button" aria-label="Toggle dark mode"></button></h1>
-  <div id="weather">
+  <a id="weather" href="https://open-meteo.com/" target="_blank" rel="noopener">
     <span class="icon"></span>
     <div class="wx">
       <div class="wx-top">
@@ -395,7 +404,7 @@
       <div class="details"></div>
       <span class="aqi"></span>
     </div>
-  </div>
+  </a>
   <div id="forecast"></div>
   <section>
   <div class="controls" id="feed-controls">
@@ -434,10 +443,15 @@
       <option value="15">&le;15 mi</option>
     </select>
   </div>
-  <p class="section-note" id="feed-note"></p>
+  <div class="summary">
+    <p class="section-note" id="feed-note"></p>
+    <p id="meta">Loading&hellip;</p>
+  </div>
+  <div class="actions">
+    <button id="show-all-feed" type="button"></button>
+    <button id="show-places" type="button"></button>
+  </div>
   <ul id="feed"></ul>
-  <button id="show-all-feed" type="button"></button>
-  <p id="meta">Loading&hellip;</p>
   </section>
 
 <script>
@@ -719,6 +733,7 @@ async function loadWeather() {
 
     forecastDays = data.items;
     forecastHours = data.hourly || [];
+    if (data.source_url) weatherEl.href = data.source_url;
     renderForecast(document.getElementById('date-filter').value);
 
     // Weather refreshes daily. If it has not, say so — a stale forecast
@@ -826,6 +841,7 @@ function markSetChips(ids) {
 const EVENTS_SHOWN = 6;
 const FALLBACK_SHOWN = 3;
 let showAllFeed = false;
+let showPlaces = false;
 
 function filterValues() {
   const get = id => document.getElementById(id).value;
@@ -1013,13 +1029,6 @@ function placeRow(p) {
   });
 }
 
-function groupHeading(text) {
-  const li = document.createElement('li');
-  li.className = 'group';
-  li.textContent = text;
-  return li;
-}
-
 // Events lead because they are the part that is actually happening
 // today. The curated places are a safety net for when nothing is on —
 // a library is a fine answer, but it is not news, and it should not be
@@ -1028,6 +1037,7 @@ function renderFeed() {
   const list = document.getElementById('feed');
   const note = document.getElementById('feed-note');
   const btn = document.getElementById('show-all-feed');
+  const placesBtn = document.getElementById('show-places');
   if (!list) return;
 
   markSetChips(FILTER_IDS);
@@ -1035,13 +1045,14 @@ function renderFeed() {
   const events = selectedEvents(f);
   const places = selectedPlaces(f);
 
-  // When plenty is on, the fallback shrinks to a short tail.
-  const fallbackCount = events.length === 0
-    ? Math.min(places.length, EVENTS_SHOWN)
-    : FALLBACK_SHOWN;
+  // With nothing scheduled the places are the answer, so they show
+  // without being asked for. Otherwise they are opt-in.
+  const placesAreTheAnswer = events.length === 0;
+  const includePlaces = placesAreTheAnswer || showPlaces;
 
   const shownEvents = showAllFeed ? events : events.slice(0, EVENTS_SHOWN);
-  const shownPlaces = showAllFeed ? places : places.slice(0, fallbackCount);
+  const shownPlaces = !includePlaces ? []
+    : (showAllFeed ? places : places.slice(0, EVENTS_SHOWN));
 
   list.innerHTML = '';
 
@@ -1052,19 +1063,15 @@ function renderFeed() {
     list.appendChild(li);
     note.textContent = '';
     btn.classList.remove('visible');
+    placesBtn.classList.remove('visible');
     return;
   }
 
-  if (shownEvents.length) {
-    for (const e of shownEvents) list.appendChild(eventRow(e, f.date));
-  }
-
-  if (shownPlaces.length) {
-    list.appendChild(groupHeading(
-      events.length ? 'Or somewhere that is always here' : 'Nothing scheduled — these are always here'
-    ));
-    for (const p of shownPlaces) list.appendChild(placeRow(p));
-  }
+  // One continuous list — a place row reads differently from an event
+  // row on its own (no time, carries indoor/outdoor and an age range),
+  // so it does not need a divider announcing it.
+  for (const e of shownEvents) list.appendChild(eventRow(e, f.date));
+  for (const p of shownPlaces) list.appendChild(placeRow(p));
 
   const whenWord = { today: 'today', tomorrow: 'tomorrow', week: 'this week', '': 'this month' }[f.date] || 'today';
   const narrowed = f.time || f.cost || f.distance;
@@ -1072,9 +1079,13 @@ function renderFeed() {
     ? `${events.length} event${events.length === 1 ? '' : 's'} ${whenWord}${narrowed ? ' match your filters' : ''}`
     : `Nothing scheduled ${whenWord}`;
 
-  const more = (events.length - shownEvents.length) + (places.length - shownPlaces.length);
-  btn.classList.toggle('visible', more > 0 || showAllFeed);
-  btn.textContent = showAllFeed ? 'Show fewer' : `Show all ${events.length + places.length}`;
+  const hiddenEvents = events.length - shownEvents.length;
+  btn.classList.toggle('visible', hiddenEvents > 0 || showAllFeed);
+  btn.textContent = showAllFeed ? 'Show fewer' : `All ${events.length} events`;
+
+  // No point offering the places when they are already the whole list.
+  placesBtn.classList.toggle('visible', places.length > 0 && !placesAreTheAnswer);
+  placesBtn.textContent = showPlaces ? 'Hide places' : 'Always-open places';
 
   renderForecast(f.date);
 }
@@ -1108,6 +1119,10 @@ async function loadFeed(weather) {
     }
     document.getElementById('show-all-feed').addEventListener('click', () => {
       showAllFeed = !showAllFeed;
+      renderFeed();
+    });
+    document.getElementById('show-places').addEventListener('click', () => {
+      showPlaces = !showPlaces;
       renderFeed();
     });
 

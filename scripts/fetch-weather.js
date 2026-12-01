@@ -161,6 +161,9 @@ async function fetchWeather() {
       {
         generated_at: new Date().toISOString(),
         source: `Open-Meteo forecast for Seattle, WA (${LATITUDE}, ${LONGITUDE})`,
+        // Where the numbers came from, so the card can link to it
+        // rather than the page hard-coding a URL the fetcher owns.
+        source_url: `https://open-meteo.com/en/docs?latitude=${LATITUDE}&longitude=${LONGITUDE}`,
         status: "ok",
         items,
         hourly,
