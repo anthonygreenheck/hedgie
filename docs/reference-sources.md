@@ -48,11 +48,13 @@ Runs WordPress with Events Calendar Pro, but `/wp-json/tribe/events/v1/events` r
 
 Genuinely open data with an unambiguous licence and a real API — legally the safest option by far. But the content is **permits**, not outings: the first records returned are things like "Red Carpet Valet — Queen Anne Manor", and sampled records date from 2019. Street festivals do appear in this dataset, so it may be worth a filtered pass later, but it cannot carry the app.
 
-### Trumba-hosted venue calendars — promising, unexplored
+### Trumba-hosted venue calendars — checked, did not pan out
 
-Trumba publishes `.json`, `.ics`, `.rss` and `.csv` feeds from any hosted calendar by appending the extension to the calendar URL, with query parameters for date ranges. Many Seattle institutions use it. **Feeds exist precisely to be syndicated**, which makes the permission question far simpler than with a publisher's calendar.
+Trumba publishes `.json`, `.ics`, `.rss` and `.csv` feeds from any hosted calendar by appending the extension, and feeds exist precisely to be syndicated — which would have sidestepped the permission question entirely.
 
-Not yet checked which local venues use it — Woodland Park Zoo, Seattle Center, Pacific Science Center, Seattle Parks are the obvious ones to try. Recommended as the next investigation.
+**But the obvious Seattle venues do not appear to use it.** Searching for Trumba-hosted calendars at Seattle Center, Woodland Park Zoo and the major museums turned up nothing, and Seattle Center's own calendar exposes no feed URL, no recognisable platform and no API in its markup. Visit Seattle has no WordPress REST API either (404).
+
+This was previously listed here as the recommended next step. It is not — the clean, permission-free path does not exist for this city's venues, at least not via Trumba. Individual venue calendars would have to be scraped one at a time, each as fragile as events12.
 
 ### Aggregators — not recommended
 
@@ -62,9 +64,12 @@ Not yet checked which local venues use it — Woodland Park Zoo, Seattle Center,
 
 The event thinness is a **sourcing** problem, not a UI one, and ParentMap would fix most of it in one step — particularly event times, which no amount of frontend work can invent. The blocker is permission, not technology.
 
-Two tracks worth running in parallel:
+There is no permission-free shortcut. The realistic options are:
 
-1. Email ParentMap and ask. Best data, one unanswered question.
-2. Map the Trumba-hosted venue calendars, where syndication is the intended use and no permission conversation is needed.
+1. **Email ParentMap and ask.** By far the best data, and one unanswered question stands between us and it.
+2. **Write more HTML scrapers** (Seattle's Child, individual venues), accepting the same brittleness events12 already has, for worse data than ParentMap would give.
+3. **Solve BiblioCommons' 403** for library story times — narrow but excellent content, and a public library is the least likely of anyone to object.
 
-Age remains unavailable from every source examined and would have to be inferred regardless of which is chosen.
+Whichever is chosen, a second source needs merge-and-deduplicate plumbing, since any two sources will list the same festival. That work is source-agnostic and could be built before the choice is made.
+
+Age remains unavailable from every source examined and would have to be inferred regardless.
