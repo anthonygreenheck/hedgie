@@ -389,21 +389,24 @@
   .chip-with-icon select {
     padding-left: 2.1rem;
   }
+  /* Present for the native calendar to anchor to, but never seen —
+     the 📅 button is the control. */
   .controls input[type="date"] {
-    flex: none;
-    height: 34px;
-    padding: 0 0.75rem;
-    border: none;
-    border-radius: 999px;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #pick-date {
+    font-size: 15px;
+    padding: 0 0.7rem;
+  }
+  #pick-date.set {
     background-color: var(--fill);
     background-color: color-mix(in srgb, var(--link) 18%, transparent);
     color: var(--link);
-    font: inherit;
-    font-size: 0.85rem;
     font-weight: 600;
-  }
-  .controls input[type="date"][hidden] {
-    display: none;
   }
   .controls button {
     flex: none;
@@ -742,9 +745,10 @@
       <option value="week" selected>This week</option>
       <option value="weekend">This weekend</option>
       <option value="">This month</option>
-      <option value="pick">Pick a date…</option>
+      <option value="pick" id="picked-option">Pick a date…</option>
     </select>
-    <input type="date" id="date-picker" hidden aria-label="Choose a date">
+    <button id="pick-date" type="button" aria-label="Choose a specific date" title="Choose a date">📅</button>
+    <input type="date" id="date-picker" aria-label="Choose a date">
     <span class="chip-with-icon">
       <span class="chip-icon" aria-hidden="true">🕐</span>
       <select id="time-filter" aria-label="Time of day">
@@ -1584,8 +1588,24 @@ function renderFeed() {
   document.getElementById('mode-activities').setAttribute('aria-selected', String(activitiesMode));
   document.getElementById('type-carousel').hidden = activitiesMode;
 
-  const picker = document.getElementById('date-picker');
-  picker.hidden = activitiesMode || document.getElementById('date-filter').value !== 'pick';
+  const dateValue = document.getElementById('date-filter').value;
+  const pickBtn = document.getElementById('pick-date');
+  const pickedISO = document.getElementById('date-picker').value;
+  const picking = dateValue === 'pick' && !!pickedISO;
+
+  pickBtn.hidden = activitiesMode;
+  pickBtn.classList.toggle('set', picking);
+
+  // Name the date on the option itself, so the chip reports what it is
+  // actually filtering to instead of an invitation.
+  const pickedOption = document.getElementById('picked-option');
+  if (picking) {
+    const [py, pm, pd] = pickedISO.split('-').map(Number);
+    pickedOption.textContent = new Date(py, pm - 1, pd)
+      .toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  } else {
+    pickedOption.textContent = 'Pick a date…';
+  }
 
   // Only cost and distance mean anything for places. Places are not
   // dated and carry no opening hours, so the day, the time of day and
@@ -1691,16 +1711,6 @@ async function loadFeed(weather) {
     restoreFilters();
     for (const id of FILTER_IDS) {
       document.getElementById(id).addEventListener('change', () => {
-        if (id === 'date-filter' && document.getElementById(id).value === 'pick') {
-          const picker = document.getElementById('date-picker');
-          if (!picker.value) picker.value = localDateKey();
-          picker.hidden = false;
-          // Open it straight away where the browser allows it, so the
-          // option and the calendar are one gesture rather than two.
-          if (typeof picker.showPicker === 'function') {
-            try { picker.showPicker(); } catch {}
-          }
-        }
         // Choosing a day or a time is a different question from "what
         // is on right now", so it releases the live filter rather than
         // silently fighting it.
@@ -1736,7 +1746,26 @@ async function loadFeed(weather) {
       });
     }
 
-    document.getElementById('date-picker').addEventListener('change', () => {
+    const picker = document.getElementById('date-picker');
+
+    document.getElementById('pick-date').addEventListener('click', () => {
+      if (!picker.value) picker.value = localDateKey();
+      document.getElementById('date-filter').value = 'pick';
+      if (happeningNow) {
+        happeningNow = false;
+        document.getElementById('happening-now').setAttribute('aria-pressed', 'false');
+      }
+      saveFilters();
+      renderFeed();
+      // Open the native calendar straight away where it is supported;
+      // the date is already applied either way.
+      if (typeof picker.showPicker === 'function') {
+        try { picker.showPicker(); } catch {}
+      }
+    });
+
+    picker.addEventListener('change', () => {
+      document.getElementById('date-filter').value = 'pick';
       saveFilters();
       renderFeed();
     });
