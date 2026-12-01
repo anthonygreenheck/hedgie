@@ -122,6 +122,11 @@
     color: var(--facts-text);
   }
   .controls {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg);
+    padding: 0.4rem 0 0.45rem;
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
@@ -133,6 +138,10 @@
   }
   .controls::-webkit-scrollbar {
     display: none;
+  }
+  /* Only reads as a bar once it is actually pinned. */
+  .controls.pinned {
+    border-bottom: 1px solid var(--border);
   }
   .controls select {
     flex: none;
@@ -350,6 +359,7 @@
     </div>
   </div>
   <div id="forecast"></div>
+  <section>
   <div class="section-head">
     <h2 class="section-title">Good today</h2>
     <p class="section-note" id="places-note"></p>
@@ -380,6 +390,9 @@
   </div>
   <ul id="places"></ul>
   <button id="show-all-places" type="button"></button>
+  </section>
+
+  <section>
   <div class="section-head">
     <h2 class="section-title">Events</h2>
     <div id="meta">Loading&hellip;</div>
@@ -403,6 +416,7 @@
   </div>
   <ul id="events"></ul>
   <button id="show-all-events" type="button"></button>
+  </section>
 
 <script>
 // date_text is a free-text string like "September 1, 2026",
@@ -976,6 +990,36 @@ function initThemeToggle() {
   render();
 }
 
+// A sticky row should only grow a border once it is actually stuck,
+// otherwise it reads as a divider sitting in the middle of the page.
+// Comparing the row's own offset to its sticky position is simpler and
+// more reliable here than a sentinel plus IntersectionObserver.
+function initStickyControls() {
+  const rows = [...document.querySelectorAll('.controls')];
+  if (!rows.length) return;
+
+  let queued = false;
+  function update() {
+    queued = false;
+    for (const row of rows) {
+      const section = row.closest('section');
+      const rowTop = row.getBoundingClientRect().top;
+      const sectionBottom = section ? section.getBoundingClientRect().bottom : Infinity;
+      // Stuck at the top, and its section has not scrolled away yet.
+      row.classList.toggle('pinned', rowTop <= 0.5 && sectionBottom > row.offsetHeight);
+    }
+  }
+
+  addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  }, { passive: true });
+  addEventListener('resize', update, { passive: true });
+  update();
+}
+
+initStickyControls();
 initThemeToggle();
 loadWeather().then(loadPlaces);
 main().catch(err => {
