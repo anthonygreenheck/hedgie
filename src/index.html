@@ -1247,8 +1247,8 @@ function filterValues() {
   const get = id => document.getElementById(id).value;
   return {
     // Happening now is today by definition, whatever the date chip says.
-    date: happeningNow ? 'today' : get('date-filter'),
-    time: happeningNow ? '' : get('time-filter'),
+    date: get('date-filter'),
+    time: get('time-filter'),
     type: typeFilter,
     mode,
     cost: get('cost-filter'),
@@ -1632,6 +1632,16 @@ async function loadFeed(weather) {
     nowBtn.addEventListener('click', () => {
       happeningNow = !happeningNow;
       nowBtn.setAttribute('aria-pressed', String(happeningNow));
+
+      // Now means today, this minute. Rather than quietly overriding
+      // the day and time chips while they still read "This week" and
+      // "Morning", move them to what is actually in force.
+      if (happeningNow) {
+        document.getElementById('date-filter').value = 'today';
+        document.getElementById('time-filter').value = '';
+        saveFilters();
+      }
+
       showAllFeed = false;
       renderFeed();
     });
