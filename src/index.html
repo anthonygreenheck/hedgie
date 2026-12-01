@@ -224,6 +224,7 @@
   }
   .controls select {
     flex: none;
+    height: 34px;
     min-height: 34px;
     padding: 0 1.45rem 0 0.75rem;
     border: none;
@@ -258,6 +259,7 @@
   }
   .controls button {
     flex: none;
+    height: 34px;
     min-height: 34px;
     padding: 0 0.85rem;
     border: none;
@@ -278,7 +280,8 @@
     display: none;
     font-size: 1.1rem;
     line-height: 1;
-    padding: 0 0.8rem;
+    padding: 0;
+    width: 34px;
     color: var(--text-muted);
   }
   #reset-filters.visible {
@@ -447,9 +450,6 @@
     color: var(--muted, #888);
     font-size: 0.85rem;
   }
-  .controls select {
-    min-height: 44px;
-  }
   .summary {
     display: flex;
     align-items: baseline;
@@ -543,9 +543,6 @@
     padding: 16px;
     font-size: 15px;
   }
-  .ages {
-    white-space: nowrap;
-  }
 </style>
 </head>
 <body>
@@ -564,12 +561,12 @@
   <div id="forecast"></div>
   <section>
   <div class="controls" id="feed-controls">
-    <button id="happening-now" type="button" aria-pressed="false">⚡ Now</button>
     <button id="reset-filters" type="button" aria-label="Clear all filters" title="Clear all filters">&times;</button>
+    <button id="happening-now" type="button" aria-pressed="false">⚡ Now</button>
     <select id="date-filter" aria-label="When">
-      <option value="today" selected>Today</option>
+      <option value="today">Today</option>
       <option value="tomorrow">Tomorrow</option>
-      <option value="week">This week</option>
+      <option value="week" selected>This week</option>
       <option value="">This month</option>
     </select>
     <span class="chip-with-icon">
@@ -581,21 +578,9 @@
         <option value="evening">Evening</option>
       </select>
     </span>
-    <select id="age-filter" aria-label="Age range">
-      <option value="">Age</option>
-      <option value="0-2">0-2</option>
-      <option value="3-5">3-5</option>
-      <option value="6-9">6-9</option>
-      <option value="10-12">10-12</option>
-    </select>
     <select id="cost-filter" aria-label="Cost">
       <option value="">Cost</option>
       <option value="free">Free</option>
-    </select>
-    <select id="setting-filter" aria-label="Indoor or outdoor">
-      <option value="">Where</option>
-      <option value="indoor">Indoor</option>
-      <option value="outdoor">Outdoor</option>
     </select>
     <select id="distance-filter" aria-label="Maximum distance">
       <option value="">Distance</option>
@@ -1003,7 +988,7 @@ let weatherSummary = null;
 
 // Filters are a morning convenience, so remember them per browser.
 const FILTER_KEY = 'hedgie.filters';
-const FILTER_IDS = ['date-filter', 'time-filter', 'age-filter', 'cost-filter', 'setting-filter', 'distance-filter'];
+const FILTER_IDS = ['date-filter', 'time-filter', 'cost-filter', 'distance-filter'];
 
 // Type lives in the carousel rather than a chip, so it is held here.
 let typeFilter = '';
@@ -1011,7 +996,7 @@ let typeFilter = '';
 // Chips that open on a value rather than empty. Anything over 15 miles
 // is not a last-minute outing, so the list should not be padded with
 // them until asked.
-const FILTER_DEFAULTS = { 'date-filter': 'today', 'distance-filter': '15' };
+const FILTER_DEFAULTS = { 'date-filter': 'week', 'distance-filter': '15' };
 const defaultFor = (id) => FILTER_DEFAULTS[id] ?? '';
 
 // "Happening now" is a momentary mode, not a preference — it is not
@@ -1060,15 +1045,6 @@ function restoreFilters() {
   } catch {}
 }
 
-// Age bands match on overlap — a 3-5 pick should still surface a spot
-// listed for ages 0-8.
-function ageMatches(place, band) {
-  if (!band) return true;
-  const [lo, hi] = band.split('-').map(Number);
-  const [plo, phi] = place.ages || [0, 99];
-  return plo <= hi && phi >= lo;
-}
-
 // A chip showing a value should look different from one showing a
 // prompt, or the row reads as five unused dropdowns.
 function syncCarousel() {
@@ -1099,9 +1075,7 @@ function filterValues() {
     date: happeningNow ? 'today' : get('date-filter'),
     time: happeningNow ? '' : get('time-filter'),
     type: typeFilter,
-    age: get('age-filter'),
     cost: get('cost-filter'),
-    setting: get('setting-filter'),
     distance: get('distance-filter'),
   };
 }
@@ -1169,10 +1143,7 @@ function selectedEvents(f) {
 
 function selectedPlaces(f) {
   let places = placesData.filter(p => placeMatches(p, weatherSummary));
-  if (f.age) places = places.filter(p => ageMatches(p, f.age));
   if (f.cost === 'free') places = places.filter(p => p.is_free);
-  if (f.setting === 'indoor') places = places.filter(p => p.indoor);
-  if (f.setting === 'outdoor') places = places.filter(p => !p.indoor);
   if (f.distance) places = places.filter(p => p.miles <= Number(f.distance));
   return [...places].sort((a, b) => (a.miles || 0) - (b.miles || 0));
 }
@@ -1290,7 +1261,6 @@ function eventRow(e, range) {
 }
 
 function placeRow(p) {
-  const [lo, hi] = p.ages || [];
   // No FREE badge here: nearly everything in the fallback is free, so
   // the badge is noise rather than signal.
   return row({
@@ -1299,7 +1269,6 @@ function placeRow(p) {
     facts: [
       [p.neighborhood, p.miles != null ? `${p.miles} mi` : null].filter(Boolean).join(' — '),
       p.indoor ? 'indoor' : 'outdoor',
-      lo != null ? `ages ${lo}-${hi}` : null,
     ].filter(Boolean).join(' \u00b7 '),
     description: p.description,
   });
@@ -1317,20 +1286,6 @@ function renderFeed() {
 
   markSetChips(FILTER_IDS);
   syncCarousel();
-
-  // Age is a property of places; no event source carries one. With an
-  // events-only list on screen the chip changes nothing it can show, so
-  // it only appears once places are actually in the list.
-  const ageChip = document.getElementById('age-filter');
-  const placesInList = showPlaces || selectedEvents(filterValues()).length === 0;
-  ageChip.closest('.chip-with-icon, .controls') === null
-    ? null
-    : ageChip.style.setProperty('display', placesInList ? '' : 'none');
-  if (!placesInList && ageChip.value) {
-    // Never leave a hidden filter silently narrowing the list.
-    ageChip.value = '';
-    saveFilters();
-  }
 
   // The reset only earns its space once there is something to reset.
   const anySet = happeningNow || typeFilter || showPlaces || FILTER_IDS.some(
@@ -1376,11 +1331,8 @@ function renderFeed() {
     : ({ today: 'today', tomorrow: 'tomorrow', week: 'this week', '': 'this month' }[f.date] || 'today');
   // A default is not a choice — only say "match your filters" when the
   // reader has actually narrowed something.
-  const narrowed = !!typeFilter || FILTER_IDS.some(
-    id => id !== 'date-filter' && document.getElementById(id).value !== defaultFor(id)
-  );
   note.textContent = events.length
-    ? `${events.length} event${events.length === 1 ? '' : 's'} ${whenWord}${narrowed ? ' match your filters' : ''}`
+    ? `${events.length} event${events.length === 1 ? '' : 's'} ${whenWord}`
     : `Nothing scheduled ${whenWord}`;
 
   const hiddenEvents = events.length - shownEvents.length;
@@ -1426,6 +1378,13 @@ async function loadFeed(weather) {
     restoreFilters();
     for (const id of FILTER_IDS) {
       document.getElementById(id).addEventListener('change', () => {
+        // Choosing a day or a time is a different question from "what
+        // is on right now", so it releases the live filter rather than
+        // silently fighting it.
+        if ((id === 'date-filter' || id === 'time-filter') && happeningNow) {
+          happeningNow = false;
+          document.getElementById('happening-now').setAttribute('aria-pressed', 'false');
+        }
         saveFilters();
         showAllFeed = false;
         renderFeed();
