@@ -600,6 +600,12 @@
   .carousel[hidden] {
     display: none;
   }
+  /* The controls set their own display, which outranks the UA rule
+     for [hidden] — same trap as the carousel. */
+  .controls [hidden],
+  .controls button[hidden] {
+    display: none;
+  }
   .carousel button {
     flex: none;
     scroll-snap-align: start;
@@ -660,6 +666,14 @@
     vertical-align: 0.1em;
     background: var(--panel-bg);
     color: var(--text-muted);
+  }
+  #activities-note {
+    margin: 0 0 0.5rem;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  #activities-note[hidden] {
+    display: none;
   }
   #meta {
     /* Provenance, not navigation — it belongs at the end. */
@@ -750,6 +764,7 @@
     <button type="button" data-type="active" aria-pressed="false">⚽ Active &amp; sport</button>
     <button type="button" data-type="other" aria-pressed="false">✨ Everything else</button>
   </div>
+  <p id="activities-note" hidden>Opening hours aren’t listed — check before you go.</p>
   <ul id="feed" class="skeleton-list"></ul>
   <button id="show-all-feed" type="button"></button>
   <p id="meta">Loading&hellip;</p>
@@ -1516,6 +1531,24 @@ function renderFeed() {
   document.getElementById('mode-activities').setAttribute('aria-selected', String(activitiesMode));
   document.getElementById('type-carousel').hidden = activitiesMode;
 
+  // Only cost and distance mean anything for places. Places are not
+  // dated and carry no opening hours, so the day, the time of day and
+  // ⚡ Now have nothing to act on — offering them implies an answer
+  // the data cannot give. Worst case was tapping Now at 10pm and
+  // being shown a list of libraries that shut hours ago.
+  // Say plainly that hours are unknown. Without it a list of
+  // libraries at 10pm reads as the app being wrong, rather than the
+  // data simply not carrying opening times.
+  document.getElementById('activities-note').hidden = !activitiesMode;
+
+  for (const el of [
+    document.getElementById('date-filter'),
+    document.getElementById('time-filter').closest('.chip-with-icon'),
+    document.getElementById('happening-now'),
+  ]) {
+    el.hidden = activitiesMode;
+  }
+
   // The reset only earns its space once there is something to reset.
   const anySet = happeningNow || typeFilter || mode !== 'events' || FILTER_IDS.some(
     id => document.getElementById(id).value !== defaultFor(id)
@@ -1636,6 +1669,12 @@ async function loadFeed(weather) {
     for (const [id, value] of [['mode-events', 'events'], ['mode-activities', 'activities']]) {
       document.getElementById(id).addEventListener('click', () => {
         mode = value;
+        if (mode === 'activities' && happeningNow) {
+          // Otherwise it stays pressed behind a hidden button and
+          // quietly applies again on the way back to Events.
+          happeningNow = false;
+          document.getElementById('happening-now').setAttribute('aria-pressed', 'false');
+        }
         showAllFeed = false;
         saveFilters();
         renderFeed();
