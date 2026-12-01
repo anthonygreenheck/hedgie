@@ -1530,6 +1530,14 @@ function openState(place) {
   };
 }
 
+function todayHoursText(place) {
+  if (!place.hours) return null;
+  const today = place.hours[DAY_KEYS[new Date().getDay()]];
+  if (today === null) return 'closed today';
+  if (!Array.isArray(today)) return null;
+  return `${formatClock(today[0])}\u2013${formatClock(today[1])}`;
+}
+
 function placeRow(p) {
   // No FREE badge here: nearly everything in the fallback is free, so
   // the badge is noise rather than signal.
@@ -1539,11 +1547,12 @@ function placeRow(p) {
     href: mapsUrl(p.maps_query),
     name: p.name,
     emoji: PLACE_EMOJI[p.category] || (p.indoor ? '🏛' : '🌲'),
-    kind: state ? state.label : null,
-    kindClass: state ? (state.open ? 'open' : 'shut') : null,
+    kind: state && state.open ? state.label : null,
+    kindClass: state && state.open ? 'open' : null,
     facts: [
       [p.neighborhood, p.miles != null ? `${p.miles} mi` : null].filter(Boolean).join(' — '),
       p.indoor ? 'indoor' : 'outdoor',
+      todayHoursText(p),
     ].filter(Boolean).join(' \u00b7 '),
     description: p.description,
   });
