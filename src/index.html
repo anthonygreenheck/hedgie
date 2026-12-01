@@ -224,6 +224,8 @@
     display: flex;
   }
   #forecast .day {
+    text-decoration: none;
+    color: inherit;
     flex: 0 0 auto;
     width: 4.2rem;
     text-align: center;
@@ -609,6 +611,9 @@ const AQI_COLORS = {
 
 // Held here so the forecast can be re-rendered when the date filter
 // changes without re-fetching the weather.
+// Every weather link on the page points here.
+const WEATHER_SITE = 'https://weather.com/us/washington/city/seattle';
+
 let forecastDays = [];
 let forecastHours = [];
 
@@ -686,8 +691,13 @@ function renderForecast(range) {
     const [y, m, d] = day.date.split('-').map(Number);
     const label = i === 0 ? 'Today' : new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'short' });
 
-    const card = document.createElement('div');
+    // forecastDays[0] is always today, and weather.com numbers its
+    // hour-by-hour days from 1, so the index maps straight across.
+    const card = document.createElement('a');
     card.className = 'day';
+    card.href = `${WEATHER_SITE}/hourbyhour/day-${i + 1}`;
+    card.target = '_blank';
+    card.rel = 'noopener';
     card.innerHTML = `
       <div class="label">${label}</div>
       <div class="icon">${day.icon || '🌡️'}</div>
