@@ -773,6 +773,12 @@
   <p id="meta">Loading&hellip;</p>
   </section>
 
+<script type="module">
+  // Pure and unit-tested (scripts/test-forecast.mjs); exposed as a
+  // global so the plain script below can call it like everything else.
+  import { hoursForDate } from './lib/forecast.js';
+  window.hoursForDate = hoursForDate;
+</script>
 <script>
 // date_text is a free-text string like "September 1, 2026",
 // "September 2 - Oct. 3, 2026", or "September 17 & 23, 2026" (discrete
@@ -946,36 +952,14 @@ let forecastHours = [];
 // The forecast answers the question the filter is asking. Planning today
 // means today's conditions are already in the header above — a week of
 // cards is just noise. Widen the range only when the user widens it.
-// "Today" and "Tomorrow" are really hourly questions — will it clear up
-// this afternoon? A week or a month is a daily one. Overnight hours are
-// dropped: nobody plans a 3am outing with a four-year-old, and for today
-// the hours already past are noise too.
+// The hour-window logic (hoursForDate) is pure and lives in lib/forecast.js
+// so it can be unit tested without a browser — loaded as window.hoursForDate
+// by the module script above.
 function hoursFor(range) {
-  if (!forecastHours.length) return [];
   const now = new Date();
   const target = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   if (range === 'tomorrow') target.setDate(target.getDate() + 1);
-
-  const DAY_START = 7;
-  const DAY_END = 20;
-
-  // For today the window runs from the hour in progress, since hours
-  // already gone are noise. Past 8pm that would leave nothing at all,
-  // so late in the evening it extends to the end of the day rather
-  // than showing an empty strip.
-  const isToday = range === 'today';
-  const lateInTheDay = isToday && now.getHours() > DAY_END;
-  const startHour = isToday ? Math.max(DAY_START, now.getHours()) : DAY_START;
-  const endHour = lateInTheDay ? 23 : DAY_END;
-
-  return forecastHours.filter(h => {
-    const t = new Date(h.time);
-    if (isNaN(t)) return false;
-    if (t.getFullYear() !== target.getFullYear() || t.getMonth() !== target.getMonth()
-        || t.getDate() !== target.getDate()) return false;
-    if (t.getHours() < startHour || t.getHours() > endHour) return false;
-    return true;
-  });
+  return hoursForDate(forecastHours, target);
 }
 
 function hourLabel(iso) {
@@ -985,30 +969,46 @@ function hourLabel(iso) {
   return `${h % 12 === 0 ? 12 : h % 12}${suffix}`;
 }
 
+function renderHourCards(forecastEl, hours) {
+  forecastEl.innerHTML = '';
+  forecastEl.classList.add('loaded');
+  for (const hour of hours) {
+    const card = document.createElement('div');
+    card.className = 'day hour';
+    const rain = hour.precipitation_probability;
+    card.innerHTML = `
+      <div class="label">${hourLabel(hour.time)}</div>
+      <div class="icon">${hour.icon || '🌡️'}</div>
+      <div class="hi">${Math.round(hour.temp_f)}°</div>
+      <div class="lo">${rain != null && rain >= 20 ? rain + '%' : ''}</div>
+    `;
+    forecastEl.appendChild(card);
+  }
+}
+
 function renderForecast(range) {
   const forecastEl = document.getElementById('forecast');
 
   // Hourly where it is the better answer and the data exists. The daily
   // strip stays the fallback, so a weather.json written before the
-  // hourly block existed still renders something useful.
+  // hourly block existed still renders something useful, and a picked
+  // date outside the hourly window (the forecast only runs a couple of
+  // days out) still gets its daily card below.
   if (range === 'today' || range === 'tomorrow') {
     const hours = hoursFor(range);
     if (hours.length) {
-      forecastEl.innerHTML = '';
-      forecastEl.classList.add('loaded');
-      for (const hour of hours) {
-        const card = document.createElement('div');
-        card.className = 'day hour';
-        const rain = hour.precipitation_probability;
-        card.innerHTML = `
-          <div class="label">${hourLabel(hour.time)}</div>
-          <div class="icon">${hour.icon || '🌡️'}</div>
-          <div class="hi">${Math.round(hour.temp_f)}°</div>
-          <div class="lo">${rain != null && rain >= 20 ? rain + '%' : ''}</div>
-        `;
-        forecastEl.appendChild(card);
-      }
+      renderHourCards(forecastEl, hours);
       return;
+    }
+  } else if (range === 'pick') {
+    const picked = document.getElementById('date-picker').value;
+    if (picked) {
+      const [py, pm, pd] = picked.split('-').map(Number);
+      const hours = hoursForDate(forecastHours, new Date(py, pm - 1, pd));
+      if (hours.length) {
+        renderHourCards(forecastEl, hours);
+        return;
+      }
     }
   }
 

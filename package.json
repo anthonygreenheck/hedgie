@@ -8,7 +8,7 @@
   },
   "scripts": {
     "scrape:events": "node scripts/scrape-events.js",
-    "test": "node scripts/test-merge.mjs && node scripts/test-enrich.mjs",
+    "test": "node scripts/test-merge.mjs && node scripts/test-enrich.mjs && node scripts/test-forecast.mjs",
     "enrich:events": "node scripts/enrich-events.js"
   },
   "dependencies": {
