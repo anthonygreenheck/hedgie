@@ -1,47 +1,28 @@
 {
-  "generated_at": "2026-11-01T14:33:26.747Z",
-  "source": "Facts scraped from https://www.events12.com/seattle/; descriptions not yet Gemini-generated",
+  "generated_at": "2026-12-01T01:27:18.684Z",
+  "source": "events12.com/seattle (https://www.events12.com/seattle/)",
   "status": "ok",
-  "items": [
+  "sources": [
     {
-      "name": "Disney on Ice",
-      "is_free": false,
-      "date_text": "November 1, 2026",
-      "neighborhood": "multiple locations",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.disneyonice.com/en-us/jump-in/",
-      "category": "play, musical, show"
-    },
+      "id": "events12",
+      "label": "events12.com/seattle (https://www.events12.com/seattle/)",
+      "status": "ok",
+      "fetched": 152,
+      "contributed": 152
+    }
+  ],
+  "items": [
     {
       "name": "Gourmet tasting",
       "is_free": false,
-      "date_text": "November 1, 2026 (SOLD  OUT)",
+      "date_text": "November 1, 2026",
       "neighborhood": "Downtown",
       "distance_from_downtown": "0.4 miles SW",
       "address": "Four Seasons Hotel, 99 Union St, Seattle, WA 98101",
       "source_url": "https://www.jamesbeard.org/events/taste-america-seattle",
-      "category": "food, beverage"
-    },
-    {
-      "name": "Jazz",
-      "is_free": true,
-      "date_text": "November 1, 2026 (6 to 8 p.m.)",
-      "neighborhood": "First Hill",
-      "distance_from_downtown": "0.9 miles E",
-      "address": "Seattle First Baptist, 1111 Harvard Ave, Seattle, WA 98122",
-      "source_url": "https://www.facebook.com/events/3613306708835252",
-      "category": "music"
-    },
-    {
-      "name": "Soccer",
-      "is_free": false,
-      "date_text": "November 1, 2026",
-      "neighborhood": "Pioneer Square",
-      "distance_from_downtown": "1.3 miles S",
-      "address": "Lumen Field, 800 Occidental Ave S, Seattle, WA 98134",
-      "source_url": "https://www.reignfc.com/schedule",
-      "category": "spectator sport"
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Japanese day",
@@ -51,177 +32,57 @@
       "distance_from_downtown": "2.1 miles SE",
       "address": "Japanese Cultural & Community Center of Washington, 1414 S Weller St, Seattle, WA 98144",
       "source_url": "https://www.jcccw.org/bunka-no-hi",
-      "category": "festival, art fair"
-    },
-    {
-      "name": "Halloween at Wild Waves",
-      "is_free": false,
-      "date_text": "November 1, 2026",
-      "neighborhood": "Federal Way",
-      "distance_from_downtown": "27 miles S",
-      "address": "Wild Waves Theme & Water Park, 36201 Enchanted Pkwy S, Federal Way, WA 98003",
-      "source_url": "https://wildwaves.com/frightfest/",
-      "category": "other"
-    },
-    {
-      "name": "Halloween steampunk concert",
-      "is_free": false,
-      "date_text": "November 1, 2026 (3 p.m.)",
-      "neighborhood": "Tacoma",
-      "distance_from_downtown": "34 miles S",
-      "address": "Dystopian State Brewing Co., 611 S Baker St, Tacoma, WA 98402",
-      "source_url": "https://www.scchamberseries.org/quoth-the-raven",
-      "category": "music"
-    },
-    {
-      "name": "Toy show",
-      "is_free": false,
-      "date_text": "November 1, 2026",
-      "neighborhood": "Puyallup",
-      "distance_from_downtown": "37 miles S",
-      "address": "Washington State Fair Events Center, 110 9th Ave SW, Puyallup, WA 98371",
-      "source_url": "https://www.watoyshow.com/",
-      "category": "conference, expo"
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "World explorer show",
       "is_free": false,
-      "date_text": "November 1 - 3, 2026",
+      "date_text": "November 2 - 3, 2026 (7:30 p.m.)",
       "neighborhood": "Downtown",
       "distance_from_downtown": "0.3 miles SW",
       "address": "Benaroya Hall, 200 University St, Seattle, WA 98101",
       "source_url": "https://benaroyahall.org/en/benaroyahall/bh-calendar/2026-2027/26natgeo1",
-      "category": "play, musical, show"
-    },
-    {
-      "name": "Day of the Dead",
-      "is_free": true,
-      "date_text": "November 1 - 7, 2026",
-      "neighborhood": "Seattle & Tacoma",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://seattlecenter.com/events/featured-events/festal/dia-de-muertos",
-      "category": "festival, art fair"
-    },
-    {
-      "name": "Seattle haunted house",
-      "is_free": false,
-      "date_text": "November 1 - 7, 2026",
-      "neighborhood": "Georgetown",
-      "distance_from_downtown": "4.1 miles S",
-      "address": "Georgetown Morgue, 5000 E Marginal Way S, Seattle, WA 98134",
-      "source_url": "https://seattlehaunts.com",
-      "category": "other"
-    },
-    {
-      "name": "Music by candlelight",
-      "is_free": false,
-      "date_text": "November 1 - 29, 2026",
-      "neighborhood": "Seattle & Woodinville",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://fever.pxf.io/Kj6j5x",
-      "category": "music"
-    },
-    {
-      "name": "Underground tour",
-      "is_free": false,
-      "date_text": "November 1 - Dec. 31, 2026",
-      "neighborhood": "Pioneer Square",
-      "distance_from_downtown": "0.8 miles S",
-      "address": "Beneath the Streets, 102 Cherry St, Seattle, WA 98104",
-      "source_url": "https://www.viator.com/tours/Seattle/Beneath-The-Streets/d704-36129P1?pid=P00051759&mcid=42383&medium=link&campaign=119020g",
-      "category": "other"
-    },
-    {
-      "name": "Football",
-      "is_free": false,
-      "date_text": "November 2 - Dec. 25, 2026",
-      "neighborhood": "Pioneer Square",
-      "distance_from_downtown": "1.3 miles S",
-      "address": "Lumen Field, 800 Occidental Ave S, Seattle, WA 98134",
-      "source_url": "https://www.seahawks.com",
-      "category": "spectator sport"
-    },
-    {
-      "name": "Huskies basketball",
-      "is_free": false,
-      "date_text": "November 2, 2026 - March 6, 2027",
-      "neighborhood": "University District",
-      "distance_from_downtown": "3.9 miles NE",
-      "address": "Alaska Airlines Arena at Hec Edmundson Pavilion, 3870 Montlake Blvd NE, Seattle, WA 98105",
-      "source_url": "https://gohuskies.com/sports/mens-basketball/schedule",
-      "category": "spectator sport"
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Comedy competition",
       "is_free": false,
-      "date_text": "November 4 - 29, 2026",
+      "date_text": "November 4 - 11, 2026 (7:30 p.m.)",
       "neighborhood": "multiple locations",
       "distance_from_downtown": null,
       "address": null,
       "source_url": "https://thecomedyunderground.org/",
-      "category": "play, musical, show"
-    },
-    {
-      "name": "Hockey",
-      "is_free": false,
-      "date_text": "November 4, 2026 - April 3, 2027",
-      "neighborhood": "Seattle Center",
-      "distance_from_downtown": "1.2 miles NW",
-      "address": "Climate Pledge Arena, 334 1st Ave N, Seattle, WA 98109",
-      "source_url": "https://www.nhl.com/kraken/schedule/2026-11-01",
-      "category": "spectator sport"
-    },
-    {
-      "name": "Museum day",
-      "is_free": true,
-      "date_text": "November 5, 2026",
-      "neighborhood": "Seattle & Tacoma",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://botanicgardens.uw.edu/washington-park-arboretum/activities/free-public-tours/?trumbaEmbed=view%3Devent%26eventid%3D194091670",
-      "category": "other"
-    },
-    {
-      "name": "Charity dinner",
-      "is_free": false,
-      "date_text": "November 5, 2026",
-      "neighborhood": "Belltown",
-      "distance_from_downtown": "0.5 miles NW",
-      "address": "Block 41, 115 Bell St, Seattle, WA 98121",
-      "source_url": "https://secure.qgiv.com/event/rootsriseupcarnival",
-      "category": "food, beverage"
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Music festival",
       "is_free": false,
-      "date_text": "November 5 - 8, 2026",
+      "date_text": "November 5 - 8, 2026 (3 to 10:35 p.m.)",
       "neighborhood": "Belltown & Pioneer Square",
       "distance_from_downtown": null,
       "address": null,
       "source_url": "https://babaobscura.com",
-      "category": "music"
+      "category": "music",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Swing dance convention",
       "is_free": false,
-      "date_text": "November 5 - 9, 2026",
+      "date_text": "November 5 - 8, 2026",
       "neighborhood": "SeaTac",
       "distance_from_downtown": "15 miles S",
       "address": "DoubleTree Hotel Seattle Airport, 18740 International Blvd , SeaTac, WA 98188",
       "source_url": "https://www.seatoskywcs.com/",
-      "category": "dance"
-    },
-    {
-      "name": "Art walks",
-      "is_free": true,
-      "date_text": "November 5 - 19, 2026",
-      "neighborhood": "multiple locations",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.seattle.gov/arts/experience/art-walks",
-      "category": "festival, art fair"
+      "category": "dance",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Wine tasting",
@@ -231,17 +92,21 @@
       "distance_from_downtown": "2.6 miles S",
       "address": "Club Sur, 2901 1st Ave S, Seattle, WA 98134",
       "source_url": "https://www.strangertickets.com/events/187052514/pour-2026-presented-by-seattle-urban-wineries",
-      "category": "food, beverage"
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Arts and crafts show",
       "is_free": false,
-      "date_text": "November 6 - 8, 2026",
+      "date_text": "November 6 - 8, 2026 (10 a.m. to 5 p.m.)",
       "neighborhood": "Sand Point",
       "distance_from_downtown": "7.6 miles NE",
       "address": "Hangar 30 at Magnuson Park, 6310 NE 74th St, Seattle, WA 98115",
       "source_url": "https://nwartalliance.org/nwaa-events/the-38th-annual-best-of-the-northwest-fall-show",
-      "category": "festival, art fair"
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Ghost conference",
@@ -251,27 +116,21 @@
       "distance_from_downtown": "29 miles NW via ferry",
       "address": "Port Gamble Theater, View Dr NE, Poulsbo, WA 98370",
       "source_url": "https://www.portgamble.com/events-festivals/seasonal-events/ghost-conference",
-      "category": "conference, expo"
-    },
-    {
-      "name": "Ballet",
-      "is_free": false,
-      "date_text": "November 6 - 15, 2026",
-      "neighborhood": "Seattle Center",
-      "distance_from_downtown": "1.2 miles NW",
-      "address": "McCaw Hall, 321 Mercer St, Seattle, WA 98109",
-      "source_url": "https://www.pnb.org/season/ghost-stories/",
-      "category": "dance"
+      "category": "conference, expo",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Oyster fest",
       "is_free": false,
-      "date_text": "November 7, 2026 (SOLD OUT)",
+      "date_text": "November 7, 2026",
       "neighborhood": "Waterfront",
       "distance_from_downtown": "0.6 miles SW",
       "address": "Elliott’s Oyster House, 1201 Alaskan Way, Seattle, WA 98101",
       "source_url": "https://elliottsoysterhouse.com/oyster-new-year/",
-      "category": "food, beverage"
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Festival of India",
@@ -281,17 +140,9 @@
       "distance_from_downtown": "1 mile NW",
       "address": "Seattle Center Armory, 305 Harrison St, Seattle, WA 98109",
       "source_url": "https://seattlecenter.com/events/featured-events/festal/diwali-lights-of-india",
-      "category": "festival, art fair"
-    },
-    {
-      "name": "Soccer",
-      "is_free": false,
-      "date_text": "November 7, 2026",
-      "neighborhood": "Pioneer Square",
-      "distance_from_downtown": "1.3 miles S",
-      "address": "Lumen Field, 800 Occidental Ave S, Seattle, WA 98134",
-      "source_url": "https://www.soundersfc.com/schedule/",
-      "category": "spectator sport"
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Polish food & bazaar",
@@ -300,8 +151,10 @@
       "neighborhood": "Capitol Hill",
       "distance_from_downtown": "1.8 miles NE",
       "address": "Polish Cultural Center, 1714 18th Ave, Seattle, WA 98122",
-      "source_url": "https://www.facebook.com/PolishHomeDomPolski/posts/pfbid02QcokyqjSJzhR3vbCYiAjnXtNLRa1UyZ5pgTsZ18qPpiC33NRGrnSTPWGpiw3rXVQl",
-      "category": "food, beverage"
+      "source_url": "https://www.facebook.com/events/1102933015706358",
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "How to build green",
@@ -311,17 +164,9 @@
       "distance_from_downtown": "2.1 miles SE",
       "address": "Pacific Tower, 1200 12th Ave S, Seattle, WA 98144",
       "source_url": "https://ecobuilding.org/slam_pages/home/",
-      "category": "conference, expo"
-    },
-    {
-      "name": "Queen Anne wine walk",
-      "is_free": false,
-      "date_text": "November 7, 2026 (4 to 7 p.m.)",
-      "neighborhood": "Queen Anne",
-      "distance_from_downtown": "2.2 miles NW",
-      "address": "Bethany Presbyterian Church, 1818 Queen Anne Ave N, Seattle, WA 98109",
-      "source_url": "https://www.queenannechamber.org/events/queen-anne-fall-wine-walk-2/",
-      "category": "food, beverage"
+      "category": "conference, expo",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Small publisher expo",
@@ -331,7 +176,9 @@
       "distance_from_downtown": "4.8 miles S",
       "address": "Seattle Design Center, 5701 6th Ave S, Seattle, WA 98108",
       "source_url": "https://shortrun.org/category/home-page/",
-      "category": "conference, expo"
+      "category": "conference, expo",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Scottish ball",
@@ -341,17 +188,21 @@
       "distance_from_downtown": "7.9 miles N",
       "address": "Latvian Community Center, 11710 3rd Ave NE, Seattle, WA 98125",
       "source_url": "https://www.sshga.org/heather-tartan-ball/",
-      "category": "party, bar events"
+      "category": "party, bar events",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Fashion show",
       "is_free": false,
-      "date_text": "November 7, 2026 (7 to 11 p.m.)",
+      "date_text": "November 7, 2026",
       "neighborhood": "Georgetown",
       "distance_from_downtown": "8 miles S",
       "address": "The Museum of Flight, 9404 E Marginal Way S, Seattle, WA 98108",
       "source_url": "https://www.fashioninflight.org",
-      "category": "play, musical, show"
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Festival of Lights – Bellevue",
@@ -361,7 +212,9 @@
       "distance_from_downtown": "10 miles E",
       "address": "Bellevue Square, 575 Bellevue Square, Bellevue, WA 98004",
       "source_url": "https://bellevuecollection.com/diwali/",
-      "category": "festival, art fair"
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "African charity party",
@@ -371,7 +224,9 @@
       "distance_from_downtown": "15 miles NE",
       "address": "Hyatt House, 15785 Bear Creek Pkwy, Redmond, WA 98052",
       "source_url": "https://songeaskids.ejoinme.org/Soiree2026",
-      "category": "party, bar events"
+      "category": "party, bar events",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Wine tasting",
@@ -381,17 +236,21 @@
       "distance_from_downtown": "19 miles SE",
       "address": "St. Stephen the Martyr, 13055 SE 192nd St, Renton, WA 98058",
       "source_url": "https://www.facebook.com/events/1998088947529717",
-      "category": "food, beverage"
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Snohomish beer tasting",
       "is_free": false,
-      "date_text": "November 7, 2026 (2 to 7 p.m.)",
+      "date_text": "November 7, 2026",
       "neighborhood": "Snohomish",
       "distance_from_downtown": "28 miles NE",
       "address": "Thomas Family Farm, 9010 Marsh Rd, Snohomish, WA 98296",
       "source_url": "https://www.snohomishbrewfest.com/",
-      "category": "food, beverage"
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Veterans Day parade",
@@ -401,7 +260,9 @@
       "distance_from_downtown": "29 miles S",
       "address": "Auburn Downtown Association, 402 E Main St, Auburn, WA 98002",
       "source_url": "https://www.auburnwa.gov/workspaces/One.aspx?objectId=13559504",
-      "category": "parade, lights"
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Comics convention in Tacoma",
@@ -411,17 +272,9 @@
       "distance_from_downtown": "34 miles S",
       "address": "Tacoma Convention Center, 1500 Commerce St , Tacoma, WA 98402",
       "source_url": "https://gritcitycomicshow.com/",
-      "category": "conference, expo"
-    },
-    {
-      "name": "Exotic cooking class",
-      "is_free": false,
-      "date_text": "November 7, 2026 (11 a.m.)",
-      "neighborhood": "Tacoma",
-      "distance_from_downtown": "37 miles S",
-      "address": "Asia Pacific Cultural Center, 4851 S Tacoma Way, Tacoma, WA 98409",
-      "source_url": "https://experienceapcc.org/product/3758DC8/tokelau-november-7th",
-      "category": "food, beverage"
+      "category": "conference, expo",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Beer + cars",
@@ -431,7 +284,9 @@
       "distance_from_downtown": "38 miles S",
       "address": "Agriplex, 5th St SW, Puyallup, WA 98371",
       "source_url": "https://www.puyallupsumnerchamber.com/brewallup2026",
-      "category": "food, beverage"
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Tasting in Gig Harbor",
@@ -441,7 +296,9 @@
       "distance_from_downtown": "49 miles SW",
       "address": "Canterwood Golf and Country Club, 12606 54th Ave NW, Gig Harbor, WA 98332",
       "source_url": "https://www.gigharborfoundation.org/indulge",
-      "category": "food, beverage"
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Cat convention",
@@ -451,17 +308,21 @@
       "distance_from_downtown": "1.2 miles NW",
       "address": "Seattle Center Exhibition Hall, 301 Mercer St, Seattle, WA 98109",
       "source_url": "https://www.seameowconvention.com/",
-      "category": "conference, expo"
+      "category": "conference, expo",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Films from Turkey",
       "is_free": false,
-      "date_text": "November 7 - 8, 2026",
+      "date_text": "November 7 - 8, 2026 (11:30 a.m. to 8:02 p.m.)",
       "neighborhood": "Lower Queen Anne",
       "distance_from_downtown": "1.5 miles NW",
       "address": "SIFF Cinema Uptown, 511 Queen Anne Ave N, Seattle, WA 98109",
       "source_url": "https://www.stff.org",
-      "category": "film"
+      "category": "film",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Festival in a garden",
@@ -471,27 +332,21 @@
       "distance_from_downtown": "26 miles S",
       "address": "Rhododendron Species Botanical Garden, 2525 S 336th St, Federal Way, WA 98003",
       "source_url": "https://rhodygarden.org/events/fall-foliage-festival/",
-      "category": "festival, art fair"
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "South End craft fair",
       "is_free": false,
-      "date_text": "November 7 - 8, 2026",
+      "date_text": "November 7 - 8, 2026 (10 a.m. to 3 p.m.)",
       "neighborhood": "Spanaway",
       "distance_from_downtown": "46 miles S",
       "address": "Spanaway Lake High School, 1305 168th St E, Spanaway, WA 98387",
       "source_url": "https://www.facebook.com/events/1427139242698908",
-      "category": "festival, art fair"
-    },
-    {
-      "name": "Huskies football",
-      "is_free": false,
-      "date_text": "November 7 & 21, 2026",
-      "neighborhood": "University District",
-      "distance_from_downtown": "4 miles NE",
-      "address": "Husky Stadium, 3800 Montlake Blvd NE, Seattle, WA 98195",
-      "source_url": "https://gohuskies.com/sports/football/schedule/2026",
-      "category": "spectator sport"
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Motorcycle racing",
@@ -501,27 +356,9 @@
       "distance_from_downtown": "37 miles S",
       "address": "Washington State Fair Events Center, 110 9th Ave SW, Puyallup, WA 98371",
       "source_url": "https://www.facebook.com/puyallupflattrack",
-      "category": "spectator sport"
-    },
-    {
-      "name": "Holiday tea",
-      "is_free": false,
-      "date_text": "November 7 - Dec. 20, 2026 (Sat. & Sun.)",
-      "neighborhood": "First Hill",
-      "distance_from_downtown": "0.7 miles E",
-      "address": "Hotel Sorrento, 900 Madison St, Seattle, WA 98104",
-      "source_url": "https://events.humanitix.com/holiday-tea-2026-at-the-sorrento",
-      "category": "food, beverage"
-    },
-    {
-      "name": "Uplifting musical",
-      "is_free": false,
-      "date_text": "November 10 - Dec. 27, 2026",
-      "neighborhood": "Issaquah",
-      "distance_from_downtown": "17 miles E",
-      "address": "Village Theatre, 303 Front St N, Issaquah, WA 98027",
-      "source_url": "https://villagetheatre.org/mainstage/come-from-away-iss/",
-      "category": "play, musical, show"
+      "category": "spectator sport",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Veterans Day events",
@@ -531,7 +368,9 @@
       "distance_from_downtown": null,
       "address": null,
       "source_url": "https://www.facebook.com/events/1838626934148924",
-      "category": "other"
+      "category": "other",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Veterans Day parade",
@@ -541,7 +380,9 @@
       "distance_from_downtown": "23 miles N",
       "address": "L.A. Fitness, 15024 Main St, Mill Creek, WA 98012",
       "source_url": "https://millcreekwa.gov/events/veterans-day",
-      "category": "parade, lights"
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "State park day",
@@ -551,7 +392,9 @@
       "distance_from_downtown": null,
       "address": null,
       "source_url": "https://discoverpass.wa.gov/about-pass/free-ways-visit/free-parking-days",
-      "category": "other"
+      "category": "other",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "National park day",
@@ -561,7 +404,9 @@
       "distance_from_downtown": null,
       "address": null,
       "source_url": "https://www.nps.gov/planyourvisit/passes.htm#free_entrance_days",
-      "category": "other"
+      "category": "other",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Aquarium happy hour",
@@ -571,127 +416,33 @@
       "distance_from_downtown": "0.5 miles SW",
       "address": "Seattle Aquarium, 1483 Alaskan Way Pier 59, Seattle, WA 98101",
       "source_url": "https://www.seattleaquarium.org/events/after-hours-gill-and-chill/",
-      "category": "party, bar events"
-    },
-    {
-      "name": "Wine tasting dinner",
-      "is_free": false,
-      "date_text": "November 12, 2026 (6:15 to 9:15 p.m.)",
-      "neighborhood": "Woodinville",
-      "distance_from_downtown": "18 miles NE",
-      "address": "DeLille En Ville, 4601 26th Ave NE, Seattle, WA 98105",
-      "source_url": "https://delillecellars.com/events/delille-winemaker-dinner-with-nick-bernstein/",
-      "category": "food, beverage"
-    },
-    {
-      "name": "Spooky cabaret",
-      "is_free": false,
-      "date_text": "November 12 - 14, 2026",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0.3 miles S",
-      "address": "The Triple Door, 216 Union St, Seattle, WA 98101",
-      "source_url": "https://tickets.thetripledoor.net/eventperformances.asp?evt=2243",
-      "category": "play, musical, show"
-    },
-    {
-      "name": "Quilt & craft show",
-      "is_free": false,
-      "date_text": "November 12 - 14, 2026",
-      "neighborhood": "Puyallup",
-      "distance_from_downtown": "37 miles S",
-      "address": "Washington State Fair Events Center, 110 9th Ave SW, Puyallup, WA 98371",
-      "source_url": "https://quiltcraftsew.com/puyallup.html",
-      "category": "conference, expo"
-    },
-    {
-      "name": "Classical concert",
-      "is_free": false,
-      "date_text": "November 13, 2026 (7:30 p.m.)",
-      "neighborhood": "South Lake Union",
-      "distance_from_downtown": "0.8 miles N",
-      "address": "Emerald City Music, 415 Westlake Ave N, Seattle, WA 98109",
-      "source_url": "https://www.emeraldcitymusic.org/concerts/beethovens-piano-sonatas-sea",
-      "category": "music"
-    },
-    {
-      "name": "Ballet party",
-      "is_free": false,
-      "date_text": "November 13, 2026 (5:30 to 9 p.m.)",
-      "neighborhood": "Shoreline",
-      "distance_from_downtown": "9.7 miles N",
-      "address": "Seattle Golf Club, 210 NW 145th St, Shoreline, WA 98177",
-      "source_url": "https://www.olympicballet.org/performance-season/annual-gala/",
-      "category": "party, bar events"
-    },
-    {
-      "name": "Used snow gear",
-      "is_free": true,
-      "date_text": "November 13 - 14, 2026",
-      "neighborhood": "Bellevue",
-      "distance_from_downtown": "10 miles SE",
-      "address": "Newport High School, 4333 Factoria Blvd SE, Bellevue, WA 98006",
-      "source_url": "https://www.newportskiswap.com",
-      "category": "other"
+      "category": "party, bar events",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Auto show",
       "is_free": false,
-      "date_text": "November 13 - 15, 2026",
+      "date_text": "November 13 - 15, 2026 (10 a.m. to 6 p.m.)",
       "neighborhood": "SoDo",
       "distance_from_downtown": "1.5 miles S",
       "address": "Lumen Field Event Center, 800 Occidental Ave S, Seattle, WA 98134",
       "source_url": "https://www.seattleautoshow.com",
-      "category": "auto, boat, RV show"
+      "category": "auto, boat, RV show",
+      "description": null,
+      "source": "events12"
     },
     {
-      "name": "Films from Romania",
+      "name": "Cabaret party",
       "is_free": false,
-      "date_text": "November 13 - 15, 2026",
-      "neighborhood": "Lower Queen Anne",
-      "distance_from_downtown": "1.5 miles NW",
-      "address": "SIFF Cinema Uptown, 511 Queen Anne Ave N, Seattle, WA 98109",
-      "source_url": "https://arcsproject.org/event/romanian-film-festival-seattle-13th-edition/",
-      "category": "film"
-    },
-    {
-      "name": "Art studio tour",
-      "is_free": true,
-      "date_text": "November 13 - 15, 2026 (10 a.m. to 5 p.m.)",
-      "neighborhood": "Poulsbo",
-      "distance_from_downtown": "22 miles NW via ferry",
-      "address": null,
-      "source_url": "https://www.cafnw.org/art-in-the-woods",
-      "category": "festival, art fair"
-    },
-    {
-      "name": "Mystery hijacker conference",
-      "is_free": false,
-      "date_text": "November 13 - 15, 2026",
-      "neighborhood": "Vancouver",
-      "distance_from_downtown": "166 miles S",
-      "address": "Kiggins Theatre, 1011 Main St, Vancouver, WA 98660",
-      "source_url": "https://www.dbcooperconference.com/",
-      "category": "conference, expo"
-    },
-    {
-      "name": "Lights at Seattle zoo",
-      "is_free": false,
-      "date_text": "November 13, 2026 - Jan. 17, 2027",
-      "neighborhood": "Phinney Ridge",
-      "distance_from_downtown": "4.1 miles N",
-      "address": "Woodland Park Zoo, 5500 Phinney Ave N, Seattle, WA 98103",
-      "source_url": "https://zoo.org/wildlanterns/",
-      "category": "parade, lights"
-    },
-    {
-      "name": "Children’s Business Fair",
-      "is_free": true,
       "date_text": "November 14, 2026",
-      "neighborhood": "Tacoma & Redmond",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.childrensbusinessfair.org/66532",
-      "category": "other"
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.3 miles SW",
+      "address": "ArtLove Salon, 110 Union St, Seattle, WA 98101",
+      "source_url": "https://www.strangertickets.com/events/187484586/show-some-love-for-seattle-cabaret-festival-scf-at-the-artlove-salon",
+      "category": "party, bar events",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Phinney beer tasting",
@@ -701,27 +452,45 @@
       "distance_from_downtown": "5.1 miles N",
       "address": "Phinney Center, 6532 Phinney Ave N, Seattle, WA 98103",
       "source_url": "https://www.phinneycenter.org/events/beer-taste-winter/",
-      "category": "food, beverage"
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Food fair",
       "is_free": false,
-      "date_text": "November 14, 2026",
+      "date_text": "November 14, 2026 (10 a.m. to 5 p.m.)",
       "neighborhood": "Sand Point",
       "distance_from_downtown": "7.6 miles NE",
       "address": "Hangar 30 at Magnuson Park, 6310 NE 74th St, Seattle, WA 98115",
       "source_url": "https://gobbleupnorthwest.com/seattle/",
-      "category": "food, beverage"
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
-      "name": "Farm dinner",
+      "name": "Used snow gear",
+      "is_free": true,
+      "date_text": "November 14, 2026 (10 a.m. to 5 p.m.)",
+      "neighborhood": "Bellevue",
+      "distance_from_downtown": "10 miles SE",
+      "address": "Newport High School, 4333 Factoria Blvd SE, Bellevue, WA 98006",
+      "source_url": "https://www.newportskiswap.com",
+      "category": "other",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Quilt & craft show",
       "is_free": false,
-      "date_text": "November 14, 2026 (5 to 8 p.m.)",
-      "neighborhood": "Carnation",
-      "distance_from_downtown": "27 miles E",
-      "address": "Carnation Farms, 28907 NE Carnation Farm Rd, Carnation, WA 98014",
-      "source_url": "https://events.carnationfarms.org/event/farmview-dinner-4/",
-      "category": "food, beverage"
+      "date_text": "November 14, 2026 (10 a.m. to 4 p.m.)",
+      "neighborhood": "Puyallup",
+      "distance_from_downtown": "37 miles S",
+      "address": "Washington State Fair Events Center, 110 9th Ave SW, Puyallup, WA 98371",
+      "source_url": "https://quiltcraftsew.com/puyallup.html",
+      "category": "conference, expo",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Wine tasting",
@@ -729,19 +498,35 @@
       "date_text": "November 14, 2026 (5 to 8 p.m.)",
       "neighborhood": "Enumclaw",
       "distance_from_downtown": "43 miles SE",
-      "address": "1705 Cole St, Enumclaw, WA 98022",
+      "address": "Enumclaw Chamber of Commerce, 1421 Cole St, Enumclaw, WA 98022",
       "source_url": "https://www.enumclawchamber.com/wine-walk",
-      "category": "food, beverage"
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
-      "name": "Art & dance festival",
+      "name": "Asian dance festival",
       "is_free": false,
-      "date_text": "November 14 - 15, 2026",
+      "date_text": "November 14 - 15, 2026 (3:30 p.m.)",
       "neighborhood": "Capitol Hill",
       "distance_from_downtown": "0.8 miles NE",
       "address": "Broadway Performance Hall, 1625 Broadway, Seattle, WA 98122",
       "source_url": "https://www.ojakfestival.org/ojak-26-once-upon-a-time",
-      "category": "dance"
+      "category": "dance",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Films from Romania",
+      "is_free": false,
+      "date_text": "November 14 - 15, 2026 (11 a.m. to 7:30 p.m.)",
+      "neighborhood": "Lower Queen Anne",
+      "distance_from_downtown": "1.5 miles NW",
+      "address": "SIFF Cinema Uptown, 511 Queen Anne Ave N, Seattle, WA 98109",
+      "source_url": "https://arcsproject.org/event/romanian-film-festival-seattle-13th-edition/",
+      "category": "film",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Neon art in the woods",
@@ -751,17 +536,33 @@
       "distance_from_downtown": "54 miles N",
       "address": "Pilchuk Glass School, 1201 316th St NW, Stanwood, WA 98292",
       "source_url": "https://www.pilchuck.org/event/light-the-forest",
-      "category": "parade, lights"
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
     },
     {
-      "name": "Santa train (Centralia)",
+      "name": "Mystery hijacker conference",
       "is_free": false,
-      "date_text": "November 14 - Dec. 13, 2026",
-      "neighborhood": "Chehalis",
-      "distance_from_downtown": "89 miles S",
-      "address": "Chehalis-Central Railroad & Museum, 1101 SW Sylvenus St, Chehalis, WA 98532",
-      "source_url": "https://steamtrainride.com/the-polar-express/",
-      "category": "other"
+      "date_text": "November 14 - 15, 2026 (10 a.m. to 4:30 p.m.)",
+      "neighborhood": "Vancouver",
+      "distance_from_downtown": "166 miles S",
+      "address": "Kiggins Theatre, 1011 Main St, Vancouver, WA 98660",
+      "source_url": "https://www.dbcooperconference.com/",
+      "category": "conference, expo",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Dinner for farmers’ market",
+      "is_free": false,
+      "date_text": "November 15, 2026",
+      "neighborhood": "Capitol Hill",
+      "distance_from_downtown": "0.5 miles E",
+      "address": "Terra Plata , 1501 Melrose Ave, Seattle, WA 98122",
+      "source_url": "https://givebutter.com/neighborhood-harvest-dinner",
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Antique dolls",
@@ -770,8 +571,22 @@
       "neighborhood": "Lynnwood",
       "distance_from_downtown": "16 miles NE",
       "address": "Embassy Suites, 20610 44th Ave W, Lynnwood, WA 98036",
-      "source_url": "https://www.facebook.com/profile.php?id=100072167015828",
-      "category": "conference, expo"
+      "source_url": "https://www.facebook.com/events/1794617071790678",
+      "category": "conference, expo",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Art studio tour",
+      "is_free": true,
+      "date_text": "November 15, 2026 (10 a.m. to 5 p.m.)",
+      "neighborhood": "Poulsbo",
+      "distance_from_downtown": "22 miles NW via ferry",
+      "address": null,
+      "source_url": "https://www.cafnw.org/art-in-the-woods",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Thanksgiving run or walk",
@@ -781,127 +596,33 @@
       "distance_from_downtown": null,
       "address": null,
       "source_url": "https://kirklandturkeytrot.com",
-      "category": "run/walk, bike, swim"
+      "category": "run/walk, bike, swim",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "1980s sing along",
+      "is_free": false,
+      "date_text": "November 19, 2026 (8 to 10:45 p.m.)",
+      "neighborhood": "Central District",
+      "distance_from_downtown": "1.9 miles E",
+      "address": "Central Cinema, 1411 21st Ave, Seattle, WA 98122",
+      "source_url": "https://www.facebook.com/events/4645302902424436",
+      "category": "music",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Italian film festival",
       "is_free": false,
-      "date_text": "November 18 - 22, 2026",
+      "date_text": "November 19 - 22, 2026 (5:30 p.m.)",
       "neighborhood": "Lower Queen Anne",
       "distance_from_downtown": "1.5 miles NW",
       "address": "SIFF Cinema Uptown, 511 Queen Anne Ave N, Seattle, WA 98109",
       "source_url": "https://www.cinemaitalianstyleseattle.org/",
-      "category": "film"
-    },
-    {
-      "name": "Christmas trees in Auburn",
-      "is_free": true,
-      "date_text": "November 18, 2026 - Jan. 3, 2027",
-      "neighborhood": "Auburn",
-      "distance_from_downtown": "29 miles S",
-      "address": "White River Valley Museum, 918 H St SE, Auburn, WA 98002",
-      "source_url": "https://www.facebook.com/wrvmuseum/posts/pfbid09NAASMGwkuLE7uY96dNs2LN7YhLhXNsgEqLcmTCTPDBvcqNQoSLjcbkepDhWNwhol",
-      "category": "festival, art fair"
-    },
-    {
-      "name": "Tacoma museum night",
-      "is_free": true,
-      "date_text": "November 19, 2026",
-      "neighborhood": "Tacoma",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.fosswaterwayseaport.org/education-pages/free-3rd-thursday",
-      "category": "other"
-    },
-    {
-      "name": "Odd Japanese dance",
-      "is_free": false,
-      "date_text": "November 19 - 22, 2026",
-      "neighborhood": "Georgetown",
-      "distance_from_downtown": "5.2 miles S",
-      "address": "Yaw Theatre, 6520 5th Ave S, Seattle, WA 98108",
-      "source_url": "https://www.daipanbutohcollective.com/seattle-butoh-festival-2026",
-      "category": "dance"
-    },
-    {
-      "name": "Gingerbread Village",
-      "is_free": true,
-      "date_text": "November 19, 2026 - Jan. 1, 2027",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0.2 miles SE",
-      "address": "Sheraton Grand Seattle, 1400 6th Ave, Seattle, WA 98101",
-      "source_url": "https://www.breakthrought1d.org/greaternorthwest/2026/10/09/sheraton-grand-seattle-gingerbread-village/",
-      "category": "festival, art fair"
-    },
-    {
-      "name": "Fun holiday plays",
-      "is_free": false,
-      "date_text": "November 19, 2026 - Jan. 3, 2027",
-      "neighborhood": "multiple locations",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.sct.org/onstage/productions/chicka-chicka-boom-boom-holiday-2026/",
-      "category": "play, musical, show"
-    },
-    {
-      "name": "Zoo lights for adults",
-      "is_free": false,
-      "date_text": "November 20, 2026",
-      "neighborhood": "Phinney Ridge",
-      "distance_from_downtown": "4.1 miles N",
-      "address": "Woodland Park Zoo, 5500 Phinney Ave N, Seattle, WA 98103",
-      "source_url": "https://tickets.zoo.org/events/019843c7-af07-bcec-a003-532e9eefc0e6",
-      "category": "party, bar events"
-    },
-    {
-      "name": "Scandinavian Christmas",
-      "is_free": false,
-      "date_text": "November 20 - 22, 2026",
-      "neighborhood": "Ballard",
-      "distance_from_downtown": "5.5 miles NW",
-      "address": "National Nordic Museum, 2655 NW Market St, Seattle, WA 98107",
-      "source_url": "https://nordicmuseum.org/events/julefest",
-      "category": "festival, art fair"
-    },
-    {
-      "name": "Indoor craft fair",
-      "is_free": false,
-      "date_text": "November 20 - 22, 2026",
-      "neighborhood": "Sand Point",
-      "distance_from_downtown": "7.6 miles NE",
-      "address": "Hangar 30 at Magnuson Park, 6310 NE 74th St, Seattle, WA 98115",
-      "source_url": "https://www.renegadecraft.com/event/seattle-winter/",
-      "category": "festival, art fair"
-    },
-    {
-      "name": "Sumo wrestling",
-      "is_free": false,
-      "date_text": "November 20 - 28, 2026",
-      "neighborhood": "location uncertain",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.sumoandsushi.com/seattle",
-      "category": "spectator sport"
-    },
-    {
-      "name": "German Christmas market",
-      "is_free": false,
-      "date_text": "November 20 - Dec. 26, 2026",
-      "neighborhood": "Seattle Center",
-      "distance_from_downtown": "1.1 miles NW",
-      "address": "Seattle Christmas Market, 305 Harrison St, Seattle, WA 98109",
-      "source_url": "https://seattlechristmasmarket.com/",
-      "category": "festival, art fair"
-    },
-    {
-      "name": "Nutcracker ballet",
-      "is_free": false,
-      "date_text": "November 20 - Dec. 27, 2026",
-      "neighborhood": "multiple locations",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://arcdance.org/events/category/events/",
-      "category": "dance"
+      "category": "film",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Beer at the science center",
@@ -911,17 +632,21 @@
       "distance_from_downtown": "1 mile NW",
       "address": "Pacific Science Center, 200 2nd Ave N, Seattle, WA 98109",
       "source_url": "https://pacificsciencecenter.org/events/brewology/",
-      "category": "food, beverage"
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Thanksgiving scavenger hunt",
       "is_free": false,
-      "date_text": "November 21, 2026 (9 a.m. to 1 p.m.)",
+      "date_text": "November 21, 2026 (9 a.m. to 3 p.m.)",
       "neighborhood": "Central District",
       "distance_from_downtown": "2 miles E",
       "address": "Byrd Barr Place, 722 18th Ave, Seattle, WA 98122",
       "source_url": "https://cascade.org/cranksgiving-2026",
-      "category": "run/walk, bike, swim"
+      "category": "run/walk, bike, swim",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Night market",
@@ -931,27 +656,33 @@
       "distance_from_downtown": "5.5 miles SE",
       "address": "Columbia City Night Market, 4850 37th Ave S, Seattle, WA 98118",
       "source_url": "https://www.peacepeloton.com/night-market",
-      "category": "festival, art fair"
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
-      "name": "Roller derby",
-      "is_free": false,
-      "date_text": "November 21, 2026 (4:45 p.m.)",
-      "neighborhood": "White Center",
-      "distance_from_downtown": "7.8 miles S",
-      "address": "Southgate Roller Rink, 9646 17th Ave SW, Seattle, WA 98106",
-      "source_url": "https://ratcityrollerderby.com/events/season-21-home-team-season-opener-ship-wreckers-v-derby-liberation-front-november-21-2026/",
-      "category": "spectator sport"
+      "name": "Salmon day",
+      "is_free": true,
+      "date_text": "November 21, 2026 (10:30 a.m. to 3:30 p.m.)",
+      "neighborhood": "Broadview",
+      "distance_from_downtown": "8.3 miles N",
+      "address": "Carkeek Park, 950 NW Carkeek Park Rd, Seattle, WA 98117",
+      "source_url": "https://parkways.seattle.gov/2026/10/27/salmon-celebrations-continue-in-november-with-annual-event/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Wine tasting",
       "is_free": false,
-      "date_text": "November 21, 2026 (2 to 5 p.m.)",
+      "date_text": "November 21, 2026 (2 p.m., VIP 1 p.m.)",
       "neighborhood": "Renton",
       "distance_from_downtown": "13 miles SE",
       "address": "Rain City Market, 700 S 3rd St, Renton, WA 98057",
       "source_url": "https://www.rentondowntown.com/events/gobble-wobble-wine-walk-1",
-      "category": "food, beverage"
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Films about fashion",
@@ -960,58 +691,82 @@
       "neighborhood": "Everett",
       "distance_from_downtown": "29 miles N",
       "address": "PUD Auditorium Theater, 2320 California St, Everett, WA 98201",
-      "source_url": "https://filmfreeway.com/SeattleFashionFilmFestival",
-      "category": "film"
+      "source_url": "https://www.seattlefashionfilmfestival.com/",
+      "category": "film",
+      "description": null,
+      "source": "events12"
     },
     {
-      "name": "Native craft market",
+      "name": "Odd Japanese dance",
+      "is_free": false,
+      "date_text": "November 21 - 22, 2026 (8 p.m.)",
+      "neighborhood": "Georgetown",
+      "distance_from_downtown": "5.2 miles S",
+      "address": "Yaw Theatre, 6520 5th Ave S, Seattle, WA 98108",
+      "source_url": "https://www.daipanbutohcollective.com/seattle-butoh-festival-2026",
+      "category": "dance",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Documentary films",
       "is_free": true,
-      "date_text": "November 21 - 22, 2026 (10 a.m. to 5 p.m.)",
-      "neighborhood": "Magnolia",
-      "distance_from_downtown": "6.6 miles NW",
-      "address": "Daybreak Star Indian Cultural Center, 5011 Bernie Whitebear Way, Seattle, WA 98199",
-      "source_url": "https://unitedindians.org/event/november-native-art-market-2/",
-      "category": "festival, art fair"
+      "date_text": "November 22, 2026 (10 a.m. to 6 p.m.)",
+      "neighborhood": "Waterfront",
+      "distance_from_downtown": "0.8 miles W",
+      "address": "Pier 66, 2225 Alaskan Way, Seattle, WA 98101",
+      "source_url": "https://waterfrontparkseattle.org/blog/event/the-stories-water-keeps/",
+      "category": "film",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Scandinavian Christmas",
+      "is_free": false,
+      "date_text": "November 22, 2026 (10 a.m. to 5 p.m.)",
+      "neighborhood": "Ballard",
+      "distance_from_downtown": "5.5 miles NW",
+      "address": "National Nordic Museum, 2655 NW Market St, Seattle, WA 98107",
+      "source_url": "https://nordicmuseum.org/events/julefest",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Indoor craft fair",
+      "is_free": false,
+      "date_text": "November 22, 2026 (11 a.m. to 5 p.m.)",
+      "neighborhood": "Sand Point",
+      "distance_from_downtown": "7.6 miles NE",
+      "address": "Hangar 30 at Magnuson Park, 6310 NE 74th St, Seattle, WA 98115",
+      "source_url": "https://www.renegadecraft.com/event/seattle-winter/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Weird arts & crafts show",
       "is_free": true,
-      "date_text": "November 21 - 22, 2026",
+      "date_text": "November 22, 2026 (10 a.m. to 5 p.m.)",
       "neighborhood": "Monroe",
       "distance_from_downtown": "33 miles NE",
       "address": "Evergreen State Fairgrounds, 14405 179th Ave SE, Monroe, WA 98272",
       "source_url": "https://www.facebook.com/events/930272106435319",
-      "category": "festival, art fair"
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
-      "name": "Walk through lights (south)",
-      "is_free": false,
-      "date_text": "November 21 - 22, 2026",
-      "neighborhood": "Tacoma",
-      "distance_from_downtown": "44 miles S",
-      "address": "Sprinker Recreation Center, 521 Military Rd S, Tacoma, WA 98444",
-      "source_url": "https://www.piercecountywa.gov/1254/Fantasy-Lights-Walk",
-      "category": "parade, lights"
-    },
-    {
-      "name": "Casino lights",
-      "is_free": true,
-      "date_text": "November 21, 2026 - Jan. 10, 2027",
-      "neighborhood": "Tulalip",
-      "distance_from_downtown": "36 miles N",
-      "address": "Tulalip Amphitheater, 10400 34th Ave NE, Tulalip, WA 98271",
-      "source_url": "https://www.quilcedavillage.com/TulalipLightsAndIce",
-      "category": "parade, lights"
-    },
-    {
-      "name": "UFO talk",
+      "name": "UFO expert",
       "is_free": false,
       "date_text": "November 24, 2026 (7 p.m.)",
       "neighborhood": "Bothell",
       "distance_from_downtown": "20 miles NE",
       "address": "McMenamins Anderson School, 18607 Bothell Way NE, Bothell, WA 98011",
       "source_url": "https://www.mcmenamins.com/events/274822-ufo-northwest-how-washington-state-spawned-the-men-in-black",
-      "category": "other"
+      "category": "other",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Open on Thanksgiving Day",
@@ -1021,7 +776,9 @@
       "distance_from_downtown": null,
       "address": null,
       "source_url": "https://bellevuebotanical.org/admission-hours-directions-parking/",
-      "category": "other"
+      "category": "other",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Thanksgiving dinner",
@@ -1030,18 +787,10 @@
       "neighborhood": "multiple locations",
       "distance_from_downtown": null,
       "address": null,
-      "source_url": "https://seattle.eater.com/maps/restaurants-open-thanksgiving-seattle-turkey-preorder",
-      "category": "food, beverage"
-    },
-    {
-      "name": "Thanksgiving cruise",
-      "is_free": false,
-      "date_text": "November 26, 2026 (12:30 & 6 p.m.)",
-      "neighborhood": "Eastlake",
-      "distance_from_downtown": "1.3 miles N",
-      "address": "Waterways Cruises, 901 Fairview Ave N, Seattle, WA 98109",
-      "source_url": "https://waterwayscruises.com/thanksgiving-day-cruise/",
-      "category": "food, beverage"
+      "source_url": "https://www.gayot.com/restaurants/best-seattle-wa-top10-thanksgiving-dining_25se.html",
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Westlake tree lighting",
@@ -1051,7 +800,9 @@
       "distance_from_downtown": "0.1 miles S",
       "address": "Westlake Park, 401 Pine St, Seattle, WA 98101",
       "source_url": "https://downtownseattle.org/event/tree-lighting-celebration-at-westlake-park/",
-      "category": "parade, lights"
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Native craft market",
@@ -1061,7 +812,9 @@
       "distance_from_downtown": "7.9 miles S",
       "address": "Duwamish Longhouse, 4705 W Marginal Way SW, Seattle, WA 98106",
       "source_url": "https://www.duwamishtribe.org/eventcalendar/2026/11/27/november-art-market",
-      "category": "festival, art fair"
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Country holiday market",
@@ -1071,157 +824,21 @@
       "distance_from_downtown": "28 miles NE",
       "address": "Thomas Family Farm, 9010 Marsh Rd, Snohomish, WA 98296",
       "source_url": "https://www.facebook.com/events/931300399796132/",
-      "category": "festival, art fair"
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Nerdy holiday market",
       "is_free": false,
-      "date_text": "November 27 - 29, 2026",
+      "date_text": "November 27 - 29, 2026 (10 a.m. to 4 p.m.)",
       "neighborhood": "Sand Point",
       "distance_from_downtown": "7.6 miles NE",
       "address": "Hangar 30 at Magnuson Park, 6310 NE 74th St, Seattle, WA 98115",
       "source_url": "https://www.geekcraftexpo.com/",
-      "category": "festival, art fair"
-    },
-    {
-      "name": "Christmas trees downtown",
-      "is_free": true,
-      "date_text": "November 27 - Dec. 2, 2026 (24 hours)",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0.3 miles SE",
-      "address": "Fairmont Olympic Hotel, 411 University St, Seattle, WA 98101",
-      "source_url": "https://www.fairmontolympic.com/happenings-at-fairmont-olympic/festive-season-at-fairmont-olympic/",
-      "category": "festival, art fair"
-    },
-    {
-      "name": "Christmas tree lighting",
-      "is_free": true,
-      "date_text": "November 27 - Dec. 5, 2026",
-      "neighborhood": "multiple locations",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.bellevuedowntown.com/do/wintergarden-tree-lighting-1",
-      "category": "parade, lights"
-    },
-    {
-      "name": "Christmas ships",
-      "is_free": false,
-      "date_text": "November 27 - Dec. 23, 2026",
-      "neighborhood": "Seattle, Renton, Kirkland",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.argosycruises.com/cruises/christmas-ship-festival/",
-      "category": "parade, lights"
-    },
-    {
-      "name": "Christmas improv",
-      "is_free": false,
-      "date_text": "November 27 - Dec. 23, 2026",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0.4 miles SW",
-      "address": "Unexpected Productions Improv, 1428 Post Alley, Seattle, WA 98101",
-      "source_url": "https://www.eventbrite.com/e/an-improvised-christmas-carol-tickets-1984491097293",
-      "category": "play, musical, show"
-    },
-    {
-      "name": "Bellevue street show",
-      "is_free": true,
-      "date_text": "November 27 - Dec. 24, 2026 (7 p.m.)",
-      "neighborhood": "Bellevue",
-      "distance_from_downtown": "10 miles E",
-      "address": "NE 7th St & Bellevue Way NE, Bellevue, WA 98004",
-      "source_url": "https://bellevuecollection.com/snowflakelane/",
-      "category": "play, musical, show"
-    },
-    {
-      "name": "Bavarian Christmas",
-      "is_free": true,
-      "date_text": "November 27 - Dec. 24, 2026",
-      "neighborhood": "Leavenworth",
-      "distance_from_downtown": "117 miles E",
-      "address": "Front Street Park, 820 Front St, Leavenworth, WA 98826",
-      "source_url": "https://leavenworth.org/christmastown",
-      "category": "parade, lights"
-    },
-    {
-      "name": "The Wizard of Oz",
-      "is_free": false,
-      "date_text": "November 27 - Dec. 27, 2026",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0.2 miles SE",
-      "address": "The 5th Avenue Theatre, 1308 5th Ave, Seattle, WA 98101",
-      "source_url": "https://www.5thavenue.org/shows/2026-27/the-wizard-of-oz/",
-      "category": "play, musical, show"
-    },
-    {
-      "name": "Christmas play",
-      "is_free": false,
-      "date_text": "November 27 - Dec. 27, 2026",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0.4 miles E",
-      "address": "ACT Theatre, 700 Union St, Seattle, WA 98101",
-      "source_url": "https://www.unionartscenter.org/a-christmas-carol-2026/",
-      "category": "play, musical, show"
-    },
-    {
-      "name": "Nutcracker ballet",
-      "is_free": false,
-      "date_text": "November 27 - Dec. 27, 2026",
-      "neighborhood": "Seattle Center",
-      "distance_from_downtown": "1.2 miles NW",
-      "address": "McCaw Hall, 321 Mercer St, Seattle, WA 98109",
-      "source_url": "https://www.pnb.org/nutcracker/",
-      "category": "dance"
-    },
-    {
-      "name": "Christmas lights (north)",
-      "is_free": false,
-      "date_text": "November 27 - Dec. 28, 2026",
-      "neighborhood": "Stanwood",
-      "distance_from_downtown": "50 miles N",
-      "address": "The Lights of Christmas, 20800 Marine Dr, Stanwood, WA 98292",
-      "source_url": "https://www.thelightsofchristmas.com",
-      "category": "parade, lights"
-    },
-    {
-      "name": "Santa & reindeer",
-      "is_free": false,
-      "date_text": "November 27 - Dec. 30, 2026",
-      "neighborhood": "Issaquah",
-      "distance_from_downtown": "14 miles SE",
-      "address": "Cougar Mountain Zoo, 19525 SE 54th St, Issaquah, WA 98027",
-      "source_url": "https://www.cougarmountainzoo.org/issaquah-reindeer-festival-offseason/",
-      "category": "festival, art fair"
-    },
-    {
-      "name": "Winter at Seattle Center",
-      "is_free": true,
-      "date_text": "November 27 - Dec. 31, 2026",
-      "neighborhood": "Lower Queen Anne",
-      "distance_from_downtown": "0.8 miles NW",
-      "address": "Seattle Center, 305 Harrison St, Seattle, WA 98109",
-      "source_url": "https://www.seattlecenter.com/events/featured-events/winterfest",
-      "category": "festival, art fair"
-    },
-    {
-      "name": "Lights at Tacoma zoo",
-      "is_free": false,
-      "date_text": "November 27, 2026 - Jan. 3, 2027",
-      "neighborhood": "Tacoma",
-      "distance_from_downtown": "40 miles SW",
-      "address": "Point Defiance Zoo, 5400 N Pearl St, Tacoma, WA 98407",
-      "source_url": "https://www.pdza.org/event/zoolights/",
-      "category": "parade, lights"
-    },
-    {
-      "name": "Drive through lights (south)",
-      "is_free": false,
-      "date_text": "November 27, 2026 - Jan. 3, 2027 (5:30 to 9 p.m.)",
-      "neighborhood": "Spanaway",
-      "distance_from_downtown": "43 miles S",
-      "address": "Spanaway Park, 14905 Bresemann Blvd S, Spanaway, WA 98387",
-      "source_url": "https://www.piercecountywa.gov/1253/Fantasy-Lights",
-      "category": "parade, lights"
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Pike Place holiday",
@@ -1231,7 +848,9 @@
       "distance_from_downtown": "0.3 miles SW",
       "address": "Pike Place Market, 85 Pike St, Seattle, WA 98101",
       "source_url": "https://www.pikeplacemarket.org/events-calendar/31st-annual-magic-in-the-market/",
-      "category": "festival, art fair"
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "1970s concert",
@@ -1241,7 +860,21 @@
       "distance_from_downtown": "4.4 miles NE",
       "address": "Neptune Theatre, 1303 NE 45th St, Seattle, WA 98105",
       "source_url": "https://www.thelastwaltztribute.com",
-      "category": "music"
+      "category": "music",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Sumo wrestling",
+      "is_free": false,
+      "date_text": "November 28, 2026 (4:30 & 8 p.m.)",
+      "neighborhood": "Bellevue",
+      "distance_from_downtown": "11 miles E",
+      "address": "Meydenbauer Center, 11000 NE 6th St, Bellevue, WA 98004",
+      "source_url": "https://www.sumoandsushi.com/seattle",
+      "category": "spectator sport",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Mimosa Walk",
@@ -1251,7 +884,9 @@
       "distance_from_downtown": "12 miles S",
       "address": "Discover Burien, 611 SW 152nd St, Burien, WA 98166",
       "source_url": "https://www.discoverburien.org/calendar/2026/mimosa-walk",
-      "category": "food, beverage"
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Holiday concert in Tacoma",
@@ -1261,7 +896,9 @@
       "distance_from_downtown": "35 miles S",
       "address": "Pantages Theater, 901 Broadway, Tacoma, WA 98402",
       "source_url": "https://www.tacomaconcertband.org/upcoming-season",
-      "category": "music"
+      "category": "music",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Tacoma Tree Lighting",
@@ -1270,48 +907,22 @@
       "neighborhood": "Tacoma",
       "distance_from_downtown": "35 miles S",
       "address": "Pantages Theater, 901 Broadway, Tacoma, WA 98402",
-      "source_url": "https://www.facebook.com/events/837991955620909",
-      "category": "parade, lights"
+      "source_url": "https://www.tacomacitytheaters.org/events/detail/81st-annual-tacoma-tree-lighting",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Christmas trees in Tacoma",
-      "is_free": false,
-      "date_text": "November 28 - 29, 2026",
+      "is_free": true,
+      "date_text": "November 28 - 29, 2026 (10 a.m. to 4 p.m.)",
       "neighborhood": "Tacoma",
       "distance_from_downtown": "37 miles S",
       "address": "University of Puget Sound, 3326 N 11th Street, Tacoma, WA 98416",
       "source_url": "https://www.multicare.org/festival/join-us/public-hours/",
-      "category": "other"
-    },
-    {
-      "name": "International music",
-      "is_free": false,
-      "date_text": "November 28 - Dec. 19, 2026",
-      "neighborhood": "multiple locations",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.byrdensemble.com/nov-28-29-silent-night",
-      "category": "music"
-    },
-    {
-      "name": "Santa Train (North Bend)",
-      "is_free": false,
-      "date_text": "November 28 - Dec. 20, 2026",
-      "neighborhood": "North Bend",
-      "distance_from_downtown": "30 miles E",
-      "address": "Northwest Railway Museum, 205 E McClellan St, North Bend, WA 98045",
-      "source_url": "https://trainmuseum.org/upcoming-events/santa/",
-      "category": "other"
-    },
-    {
-      "name": "Lights in Bellevue",
-      "is_free": false,
-      "date_text": "November 28 - Dec. 31, 2026",
-      "neighborhood": "Bellevue",
-      "distance_from_downtown": "11 miles E",
-      "address": "Bellevue Botanical Garden, 12001 Main St, Bellevue, WA 98005",
-      "source_url": "https://bellevuebotanical.org/garden-dlights/",
-      "category": "parade, lights"
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Seattle Marathon",
@@ -1321,17 +932,21 @@
       "distance_from_downtown": "0.9 miles NW",
       "address": "Museum of Pop Culture, 325 5th Ave N, Seattle, WA 98109",
       "source_url": "https://www.seattlemarathon.org/marathon-and-half-marathon",
-      "category": "run/walk, bike, swim"
+      "category": "run/walk, bike, swim",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Christmas rock",
       "is_free": false,
-      "date_text": "November 29, 2026 (3 & 7:30 p.m.)",
+      "date_text": "November 29, 2026 (7:30 p.m.)",
       "neighborhood": "Seattle Center",
       "distance_from_downtown": "1.2 miles NW",
       "address": "Climate Pledge Arena, 334 1st Ave N, Seattle, WA 98109",
       "source_url": "https://climatepledgearena.com/event/trans-siberian-orchestra-26/",
-      "category": "music"
+      "category": "music",
+      "description": null,
+      "source": "events12"
     },
     {
       "name": "Family Christmas event",
@@ -1341,7 +956,885 @@
       "distance_from_downtown": "0.1 miles N",
       "address": "The Westin Seattle, 1900 5th Ave, Seattle, WA 98101",
       "source_url": "https://providencewa.ejoinme.org/26FP",
-      "category": "festival, art fair"
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Christmas trees downtown",
+      "is_free": true,
+      "date_text": "November 30 - Dec. 1, 2026 (24 hours)",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.3 miles SE",
+      "address": "Fairmont Olympic Hotel, 411 University St, Seattle, WA 98101",
+      "source_url": "https://www.fairmontolympic.com/happenings-at-fairmont-olympic/festive-season-at-fairmont-olympic/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Christmas tree lighting",
+      "is_free": true,
+      "date_text": "November 30 - Dec. 5, 2026",
+      "neighborhood": "multiple locations",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://www.events12.com/seattle/december/#113512",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Bellevue street show",
+      "is_free": true,
+      "date_text": "November 30 - Dec. 24, 2026 (7 p.m.)",
+      "neighborhood": "Bellevue",
+      "distance_from_downtown": "10 miles E",
+      "address": "NE 7th St & Bellevue Way NE, Bellevue, WA 98004",
+      "source_url": "https://bellevuecollection.com/snowflakelane/",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "German Christmas market",
+      "is_free": false,
+      "date_text": "November 30 - Dec. 26, 2026",
+      "neighborhood": "Seattle Center",
+      "distance_from_downtown": "1.1 miles NW",
+      "address": "Seattle Christmas Market, 305 Harrison St, Seattle, WA 98109",
+      "source_url": "https://seattlechristmasmarket.com/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Santa & reindeer",
+      "is_free": false,
+      "date_text": "November 30 - Dec. 30, 2026",
+      "neighborhood": "Issaquah",
+      "distance_from_downtown": "14 miles SE",
+      "address": "Cougar Mountain Zoo, 19525 SE 54th St, Issaquah, WA 98027",
+      "source_url": "https://www.cougarmountainzoo.org/issaquah-reindeer-festival-offseason/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Gingerbread Village",
+      "is_free": true,
+      "date_text": "November 30, 2026 - Jan. 1, 2027",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.2 miles SE",
+      "address": "Sheraton Grand Seattle, 1400 6th Ave, Seattle, WA 98101",
+      "source_url": "https://www.breakthrought1d.org/greaternorthwest/events/gingerbread-village-november-19-january-1/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Lights in Bellevue",
+      "is_free": false,
+      "date_text": "November 30, 2026 - Jan. 3, 2027",
+      "neighborhood": "Bellevue",
+      "distance_from_downtown": "11 miles E",
+      "address": "Bellevue Botanical Garden, 12001 Main St, Bellevue, WA 98005",
+      "source_url": "https://bellevuebotanical.org/garden-dlights/",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Lights at Tacoma zoo",
+      "is_free": false,
+      "date_text": "November 30, 2026 - Jan. 3, 2027 (4:30 to 10 p.m.)",
+      "neighborhood": "Tacoma",
+      "distance_from_downtown": "40 miles SW",
+      "address": "Point Defiance Zoo, 5400 N Pearl St, Tacoma, WA 98407",
+      "source_url": "https://www.pdza.org/event/zoolights/",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Drive through lights (south)",
+      "is_free": false,
+      "date_text": "November 30, 2026 - Jan. 3, 2027 (5:30 to 9 p.m.)",
+      "neighborhood": "Spanaway",
+      "distance_from_downtown": "43 miles S",
+      "address": "Spanaway Park, 14905 Bresemann Blvd S, Spanaway, WA 98387",
+      "source_url": "https://www.piercecountywa.gov/1253/Fantasy-Lights",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Casino lights",
+      "is_free": true,
+      "date_text": "November 30, 2026 - Jan. 10, 2027 (4 to 10 p.m.)",
+      "neighborhood": "Tulalip",
+      "distance_from_downtown": "36 miles N",
+      "address": "Tulalip Amphitheater, 10400 34th Ave NE, Tulalip, WA 98271",
+      "source_url": "https://www.quilcedavillage.com/TulalipLightsAndIce",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Gingerbread houses",
+      "is_free": true,
+      "date_text": "December 1 - 12, 2026",
+      "neighborhood": "Auburn",
+      "distance_from_downtown": "28 miles S",
+      "address": "Auburn Community & Event Center, 910 9th St SE, Auburn, WA 98002",
+      "source_url": "https://www.auburnwa.gov/workspaces/one.aspx?objectid=20626783&contextId=13102510",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Live theater",
+      "is_free": false,
+      "date_text": "December 1 - 27, 2026",
+      "neighborhood": null,
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://www.stgpresents.org/events/the-outsiders/",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Free things to do",
+      "is_free": true,
+      "date_text": "December 1 - 31, 2026",
+      "neighborhood": null,
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://www.seattlespheres.com/visit-spheres",
+      "category": "other",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Lights at Seattle zoo",
+      "is_free": false,
+      "date_text": "December 1, 2026 - Jan. 17, 2027 (4 to 9 p.m.)",
+      "neighborhood": "Phinney Ridge",
+      "distance_from_downtown": "4.1 miles N",
+      "address": "Woodland Park Zoo, 5500 Phinney Ave N, Seattle, WA 98103",
+      "source_url": "https://zoo.org/wildlanterns/",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Hockey",
+      "is_free": false,
+      "date_text": "December 1, 2026 - April 3, 2027",
+      "neighborhood": "Seattle Center",
+      "distance_from_downtown": "1.2 miles NW",
+      "address": "Climate Pledge Arena, 334 1st Ave N, Seattle, WA 98109",
+      "source_url": "https://www.nhl.com/kraken/schedule/2026-12-01",
+      "category": "spectator sport",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Holiday concert with Feinstein",
+      "is_free": false,
+      "date_text": "December 2, 2026 (7:30 p.m.)",
+      "neighborhood": "University District",
+      "distance_from_downtown": "4.6 miles NE",
+      "address": "Meany Center for the Performing Arts, 4040 George Washington Lane NE, Seattle, WA 98195",
+      "source_url": "https://meanycenter.org/tickets/2026-12/production/michael-feinstein",
+      "category": "music",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Appalachian Christmas",
+      "is_free": false,
+      "date_text": "December 2, 2026 (7:30 p.m.)",
+      "neighborhood": "Edmonds",
+      "distance_from_downtown": "18 miles N",
+      "address": "Edmonds Center for the Arts, 410 4th Ave N, Edmonds, WA 98020",
+      "source_url": "https://www.edmondscenterforthearts.org/events/mark-oconnor-christmas/",
+      "category": "music",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Holiday concerts",
+      "is_free": false,
+      "date_text": "December 2 - 21, 2026",
+      "neighborhood": "multiple locations",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://www.facebook.com/events/2033811233965098/2033811243965097/",
+      "category": "music",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "The Wizard of Oz",
+      "is_free": false,
+      "date_text": "December 2 - 27, 2026",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.2 miles SE",
+      "address": "The 5th Avenue Theatre, 1308 5th Ave, Seattle, WA 98101",
+      "source_url": "https://www.5thavenue.org/shows/2026-27/the-wizard-of-oz/",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Christmas play",
+      "is_free": false,
+      "date_text": "December 2 - 27, 2026",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.4 miles E",
+      "address": "ACT Theatre, 700 Union St, Seattle, WA 98101",
+      "source_url": "https://www.unionartscenter.org/a-christmas-carol-2026/",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Holiday cabaret",
+      "is_free": false,
+      "date_text": "December 2, 2026 - Jan. 3, 2027",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.3 miles SW",
+      "address": "Can Can Culinary Cabaret, 95 Pine St, Seattle, WA 98101",
+      "source_url": "https://www.cancanseattle.com/wonderland-2026",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Christmas trees in Auburn",
+      "is_free": true,
+      "date_text": "December 2, 2026 - Jan. 3, 2027 (12 to 4 p.m.)",
+      "neighborhood": "Auburn",
+      "distance_from_downtown": "29 miles S",
+      "address": "White River Valley Museum, 918 H St SE, Auburn, WA 98002",
+      "source_url": "https://www.wrvmuseum.org/tree-registration",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Glowing art",
+      "is_free": true,
+      "date_text": "December 2, 2026 - Feb. 27, 2027",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.1 miles SE",
+      "address": "Coliseum, 500 Pike St, Seattle, WA 98101",
+      "source_url": "https://conruartfoundation.org/coliseum-of-art/let-there-be-light",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Museum day",
+      "is_free": true,
+      "date_text": "December 3, 2026",
+      "neighborhood": "Seattle & Tacoma",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://visit.burkemuseum.org/3078/3194",
+      "category": "other",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Holiday in the Park",
+      "is_free": true,
+      "date_text": "December 3, 2026 (5:30 to 7:30 p.m.)",
+      "neighborhood": "Capitol Hill",
+      "distance_from_downtown": "2.4 miles NE",
+      "address": "Volunteer Park Conservatory, 1400 E Galer St, Seattle, WA 98112",
+      "source_url": "https://www.volunteerparktrust.org/events/vpt-holiday-in-the-park",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Holiday fair (north)",
+      "is_free": true,
+      "date_text": "December 3 - 6, 2026",
+      "neighborhood": "Monroe",
+      "distance_from_downtown": "33 miles NE",
+      "address": "Evergreen State Fairgrounds, 14405 179th Ave SE, Monroe, WA 98272",
+      "source_url": "https://www.evergreenfair.org/298/Holiday-Spark-at-the-Evergreen-Fair-Park",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Victorian Christmas market",
+      "is_free": false,
+      "date_text": "December 3 - 6, 2026",
+      "neighborhood": "Puyallup",
+      "distance_from_downtown": "37 miles S",
+      "address": "Washington State Fair Events Center, 110 9th Ave SW, Puyallup, WA 98371",
+      "source_url": "https://www.victorianchristmasfestival.com",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Art walks",
+      "is_free": true,
+      "date_text": "December 3 - 17, 2026",
+      "neighborhood": "multiple locations",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://www.seattle.gov/arts/experience/art-walks",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Dirt-bike racing",
+      "is_free": false,
+      "date_text": "December 3 & 19, 2026 (3:30 p.m.)",
+      "neighborhood": "Monroe",
+      "distance_from_downtown": "33 miles NE",
+      "address": "Evergreen Speedway, 14405 179th Ave SE, Monroe, WA 98272",
+      "source_url": "https://whrmotorsports.com/arenacross-ax/",
+      "category": "spectator sport",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Christmas ships",
+      "is_free": false,
+      "date_text": "December 3 - 23, 2026",
+      "neighborhood": "multiple locations",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://www.argosycruises.com/cruises/christmas-ship-festival/",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Christmas improv",
+      "is_free": false,
+      "date_text": "December 3 - 23, 2026",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.4 miles SW",
+      "address": "Unexpected Productions Improv, 1428 Post Alley, Seattle, WA 98101",
+      "source_url": "https://www.eventbrite.com/e/an-improvised-christmas-carol-tickets-1984491097293",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Music by candlelight",
+      "is_free": false,
+      "date_text": "December 3 - 27, 2026",
+      "neighborhood": "Seattle & Woodinville",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://fever.pxf.io/Kj6j5x",
+      "category": "music",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Nutcracker ballet",
+      "is_free": false,
+      "date_text": "December 3 - 27, 2026",
+      "neighborhood": "multiple locations",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://app.arts-people.com/?show=369189",
+      "category": "dance",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Christmas lights (north)",
+      "is_free": false,
+      "date_text": "December 3 - 28, 2026",
+      "neighborhood": "Stanwood",
+      "distance_from_downtown": "50 miles N",
+      "address": "The Lights of Christmas, 20800 Marine Dr, Stanwood, WA 98292",
+      "source_url": "https://www.thelightsofchristmas.com/event/",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Lights in Shoreline",
+      "is_free": true,
+      "date_text": "December 3, 2026 - Jan. 2, 2027",
+      "neighborhood": "Shoreline",
+      "distance_from_downtown": "11 miles N",
+      "address": "Park at Town Center, 17550 Aurora Ave N, Shoreline, WA 98133",
+      "source_url": "https://www.destinationshoreline.com/shorelights",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Fun holiday plays",
+      "is_free": false,
+      "date_text": "December 3, 2026 - Jan. 3, 2027",
+      "neighborhood": "multiple locations",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://www.seattlerep.org/plays/202627-season/peter-pan-goes-wrong",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Party to support dance",
+      "is_free": false,
+      "date_text": "December 4, 2026 (7 to 9:30 p.m.)",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.3 miles SW",
+      "address": "ArtLove Salon, 110 Union St, Seattle, WA 98101",
+      "source_url": "https://seattleidf.org/shindig26/",
+      "category": "party, bar events",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Holiday cirque show",
+      "is_free": false,
+      "date_text": "December 4, 2026 (7:30 p.m.)",
+      "neighborhood": "Everett",
+      "distance_from_downtown": "28 miles N",
+      "address": "Angel of the Winds Arena, 2000 Hewitt Ave, Everett, WA 98201",
+      "source_url": "https://www.angelofthewindsarena.com/events/detail/cirque-muscia-holiday-wonderland-1",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Craft show",
+      "is_free": true,
+      "date_text": "December 4 - 6, 2026",
+      "neighborhood": "Seattle Center",
+      "distance_from_downtown": "1.2 miles NW",
+      "address": "Seattle Center Exhibition Hall, 301 Mercer St, Seattle, WA 98109",
+      "source_url": "https://urbancraftuprising.com/ucu-winter-show/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Phinney winter crafts fair",
+      "is_free": false,
+      "date_text": "December 4 - 6, 2026",
+      "neighborhood": "Phinney Ridge",
+      "distance_from_downtown": "5.1 miles N",
+      "address": "Phinney Center, 6532 Phinney Ave N, Seattle, WA 98103",
+      "source_url": "https://www.phinneycenter.org/events/winter-festival/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Handel’s Messiah",
+      "is_free": false,
+      "date_text": "December 4 - 20, 2026",
+      "neighborhood": "Seattle",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://epiphanyseattle.org/messiah/",
+      "category": "music",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Holiday chorus",
+      "is_free": false,
+      "date_text": "December 4 - 22, 2026",
+      "neighborhood": "multiple locations",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://www.seattlemenschorus.org/2026/09/03/prance-and-be-merry/",
+      "category": "music",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Holiday fair (south)",
+      "is_free": false,
+      "date_text": "December 4 - 23, 2026 (4:30 to 9:30 p.m.)",
+      "neighborhood": "Puyallup",
+      "distance_from_downtown": "37 miles S",
+      "address": "Washington State Fair Events Center, 110 9th Ave SW, Puyallup, WA 98371",
+      "source_url": "https://www.thefair.com/holiday-magic/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Family Christmas experience",
+      "is_free": false,
+      "date_text": "December 4 - 24, 2026",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0 miles",
+      "address": "Westlake Center, 400 Pine St, Seattle, WA 98101",
+      "source_url": "https://litimmersive.com/",
+      "category": "other",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Bavarian Christmas",
+      "is_free": true,
+      "date_text": "December 4 - 24, 2026",
+      "neighborhood": "Leavenworth",
+      "distance_from_downtown": "117 miles E",
+      "address": "Front Street Park, 820 Front St, Leavenworth, WA 98826",
+      "source_url": "https://leavenworth.org/christmastown",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "A Charlie Brown Christmas",
+      "is_free": false,
+      "date_text": "December 4 - 26, 2026",
+      "neighborhood": "multiple locations",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://taproottheatre.org/2026/charlie-brown-christmas/",
+      "category": "music",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Nutcracker ballet",
+      "is_free": false,
+      "date_text": "December 4 - 27, 2026",
+      "neighborhood": "Seattle Center",
+      "distance_from_downtown": "1.2 miles NW",
+      "address": "McCaw Hall, 321 Mercer St, Seattle, WA 98109",
+      "source_url": "https://www.pnb.org/nutcracker/",
+      "category": "dance",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Caroling at the market",
+      "is_free": true,
+      "date_text": "December 5, 2026 (12 to 3 p.m.)",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.3 miles SW",
+      "address": "Pike Place Market, 85 Pike St, Seattle, WA 98101",
+      "source_url": "https://www.pmsc-fb.org/figgy",
+      "category": "music",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Family movie + live music",
+      "is_free": false,
+      "date_text": "December 5, 2026 (11 a.m.)",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.3 miles SW",
+      "address": "Benaroya Hall, 200 University St, Seattle, WA 98101",
+      "source_url": "https://benaroyahall.org/en/concerttickets/calendar/2026-2027/26fam2",
+      "category": "film",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Mount Baker Home Tour",
+      "is_free": false,
+      "date_text": "December 5, 2026 (10 a.m. to 4 p.m.)",
+      "neighborhood": "Mount Baker",
+      "distance_from_downtown": "3.9 miles SE",
+      "address": null,
+      "source_url": "https://www.mountbaker.org/events/mount-baker-home-tour-2026",
+      "category": "other",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Cookies in Burien",
+      "is_free": false,
+      "date_text": "December 5, 2026 (12 to 4 p.m.)",
+      "neighborhood": "Burien",
+      "distance_from_downtown": "11 miles S",
+      "address": "Discover Burien, 611 SW 152nd St, Burien, WA 98166",
+      "source_url": "https://www.discoverburien.org/calendar/2026/cookie-crawl",
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Eastside lights festival",
+      "is_free": true,
+      "date_text": "December 5, 2026 (4 to 8 p.m.)",
+      "neighborhood": "Redmond",
+      "distance_from_downtown": "15 miles NE",
+      "address": "Downtown Park, 16101 Redmond Way, Redmond, WA 98052",
+      "source_url": "https://www.redmond.gov/1139/Redmond-Lights",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Holiday run",
+      "is_free": false,
+      "date_text": "December 5, 2026 (9:30 a.m.)",
+      "neighborhood": "Redmond",
+      "distance_from_downtown": "16 miles NE",
+      "address": "Bear Creek Park & Ride, 7760 178th Pl NE, Redmond, WA 98052",
+      "source_url": "https://nwtrailruns.com/events/redmond-reindeer-romp/",
+      "category": "run/walk, bike, swim",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Eastside wine tasting",
+      "is_free": false,
+      "date_text": "December 5, 2026 (6 to 9 p.m.)",
+      "neighborhood": "Issaquah",
+      "distance_from_downtown": "16 miles SE",
+      "address": "Gilman Village, 317 NW Gilman Blvd , Issaquah, WA 98027",
+      "source_url": "https://www.gilmanvillagemerchants.com/event/gilman-village-2026-winter-fest/",
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Scandinavian Christmas",
+      "is_free": true,
+      "date_text": "December 5, 2026",
+      "neighborhood": "Poulsbo",
+      "distance_from_downtown": "22 miles NW via ferry",
+      "address": "Sons of Norway, 18891 Front St NE, Poulsbo, WA 98370",
+      "source_url": "https://www.poulsbosonsofnorway.com/julefest.html",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Santa Parade in Auburn",
+      "is_free": true,
+      "date_text": "December 5, 2026 (4:30 to 5:30 p.m.)",
+      "neighborhood": "Auburn",
+      "distance_from_downtown": "29 miles S",
+      "address": "Auburn Downtown Association, 402 E Main St, Auburn, WA 98002",
+      "source_url": "https://www.auburnwa.gov/workspaces/One.aspx?objectId=13593698",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Princess party",
+      "is_free": false,
+      "date_text": "December 5, 2026 (3:30 to 5 p.m.)",
+      "neighborhood": "Black Diamond",
+      "distance_from_downtown": "33 miles SE",
+      "address": "Party Magic, 29006 216th Ave SE, Black Diamond, WA 98010",
+      "source_url": "https://www.facebook.com/events/1591578699374479",
+      "category": "party, bar events",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Santa Parade in Puyallup",
+      "is_free": true,
+      "date_text": "December 5, 2026 (5 p.m.)",
+      "neighborhood": "Puyallup",
+      "distance_from_downtown": "34 miles S",
+      "address": "Pioneer Park Pavilion, 330 S Meridian, Puyallup, WA 98371",
+      "source_url": "https://www.puyallupmainstreet.com/signature-events/lighted-santa-parade/",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Sing in Tacoma",
+      "is_free": false,
+      "date_text": "December 5, 2026 (4:30 to 5:30 p.m.)",
+      "neighborhood": "Tacoma",
+      "distance_from_downtown": "35 miles S",
+      "address": "W.W. Seymour Botanical Conservatory, 316 S G St, Tacoma, WA 98405",
+      "source_url": "https://www.parkstacoma.gov/event/cocoa-and-carols/",
+      "category": "music",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Old-fashioned Christmas",
+      "is_free": false,
+      "date_text": "December 5, 2026 (11 a.m. to 4 p.m.)",
+      "neighborhood": "Tacoma",
+      "distance_from_downtown": "41 miles SW",
+      "address": "Fort Nisqually Living History Museum, 5519 Five Mile Dr, Tacoma, WA 98407",
+      "source_url": "https://www.parkstacoma.gov/event/christmas-regale/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Indoor market",
+      "is_free": true,
+      "date_text": "December 5 - 6, 2026",
+      "neighborhood": "Sand Point",
+      "distance_from_downtown": "7.6 miles NE",
+      "address": null,
+      "source_url": "https://www.facebook.com/events/1674331564404736",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Nativities on display",
+      "is_free": true,
+      "date_text": "December 5 - 13, 2026",
+      "neighborhood": "Bellevue",
+      "distance_from_downtown": "11 miles E",
+      "address": "The Church of Jesus Christ of Latter-day Saints (Mormon), 15205 SE 28th St, Bellevue, WA 98007",
+      "source_url": "https://www.bellevuefestivalofthenativity.com",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Tour art studios on Vashon",
+      "is_free": true,
+      "date_text": "December 5 - 13, 2026",
+      "neighborhood": "Vashon Island",
+      "distance_from_downtown": "19 miles SW via ferry",
+      "address": null,
+      "source_url": "https://vivartists.com/viva/holiday-tour-2025/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "International music",
+      "is_free": false,
+      "date_text": "December 5 - 19, 2026",
+      "neighborhood": "multiple locations",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://www.seattlechoralcompany.org/portfolio/buon-natale/",
+      "category": "music",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Santa bar crawl",
+      "is_free": false,
+      "date_text": "December 5 - 19, 2026 (Saturdays)",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.1 miles S",
+      "address": "Westlake Park, 401 Pine St, Seattle, WA 98101",
+      "source_url": "https://seattlesantacon.org/",
+      "category": "party, bar events",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Architectural tour",
+      "is_free": false,
+      "date_text": "December 5 - 19, 2026 (10 a.m. to 12 p.m.)",
+      "neighborhood": "Seattle area",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://seattlearchitecture.org/tours/",
+      "category": "run/walk, bike, swim",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Holiday tea",
+      "is_free": false,
+      "date_text": "December 5 - 20, 2026 (2:30 to 4:30 p.m.)",
+      "neighborhood": "First Hill",
+      "distance_from_downtown": "0.7 miles E",
+      "address": "Hotel Sorrento, 900 Madison St, Seattle, WA 98104",
+      "source_url": "https://events.humanitix.com/holiday-tea-2026-at-the-sorrento",
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Winter at Seattle Center",
+      "is_free": true,
+      "date_text": "December 5 - 27, 2026",
+      "neighborhood": "Lower Queen Anne",
+      "distance_from_downtown": "0.8 miles NW",
+      "address": "Seattle Center, 305 Harrison St, Seattle, WA 98109",
+      "source_url": "https://www.seattlecenter.com/events/featured-events/winterfest",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Weekend brunch cruise",
+      "is_free": false,
+      "date_text": "December 5 - 27, 2026 (11 a.m.)",
+      "neighborhood": "Interbay",
+      "distance_from_downtown": "4.3 miles NW",
+      "address": "Fishermen's Terminal, 3919 18th Ave W, Seattle, WA 98119",
+      "source_url": "https://www.viator.com/tours/Seattle/Seattle-Brunch-Cruise/d704-5616947P2?pid=P00051759&mcid=42383&medium=link&campaign=108756",
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Holiday exchange",
+      "is_free": false,
+      "date_text": "December 6, 2026 (2 to 4 p.m.)",
+      "neighborhood": "Ballard",
+      "distance_from_downtown": "4.7 miles NW",
+      "address": "Old Stove Brewing Gardens, 1550 NW 49th St, Seattle, WA 98107",
+      "source_url": "https://www.sustainableballard.org/event/barter-fair-and-holiday-party/",
+      "category": "party, bar events",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Pet friendly run/walk",
+      "is_free": false,
+      "date_text": "December 6, 2026 (9:30 to 10:30 a.m.)",
+      "neighborhood": "Renton",
+      "distance_from_downtown": "16 miles SE",
+      "address": "Renton Community Center, 1715 SE Maple Valley Hwy, Renton, WA 98057",
+      "source_url": "https://runsignup.com/Race/WA/Renton/K9CandyCane5KRunandWalk",
+      "category": "run/walk, bike, swim",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Wine fun run",
+      "is_free": false,
+      "date_text": "December 6, 2026",
+      "neighborhood": "Woodinville",
+      "distance_from_downtown": "18 miles NE",
+      "address": "Dragonfly Sculpture Bridge, 14735 NE 145th St, Woodinville, WA 98072",
+      "source_url": "https://run2befit.com/run-or-wine-series",
+      "category": "run/walk, bike, swim",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Champagne tasting",
+      "is_free": false,
+      "date_text": "December 6, 2026 (12:30 & 2 p.m.)",
+      "neighborhood": "Woodinville",
+      "distance_from_downtown": "22 miles NE",
+      "address": "Village Wines, 14450 Redmond - Woodinville Rd NE, Woodinville, WA 98072",
+      "source_url": "https://www.myvillagewines.com/events/",
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
     }
   ]
 }
