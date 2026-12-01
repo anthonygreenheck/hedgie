@@ -593,6 +593,19 @@ function ageMatches(place, band) {
 const PLACES_SHOWN = 6;
 let showAllPlaces = false;
 
+// The constraint is that a pin opens whatever maps app the device
+// already uses — not that it opens Google's. Apple platforms get
+// maps.apple.com, which hands off to Apple Maps; everything else gets
+// a Google query URL, which Android hands to Google Maps and desktop
+// opens in a tab. No API, no embed, no key.
+function mapsUrl(query) {
+  const q = encodeURIComponent(query);
+  const isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  return isApple
+    ? `https://maps.apple.com/?q=${q}`
+    : `https://maps.google.com/?q=${q}`;
+}
+
 function renderPlaces() {
   const list = document.getElementById('places');
   const showAllBtn = document.getElementById('show-all-places');
@@ -647,8 +660,7 @@ function renderPlaces() {
 
       const link = document.createElement('a');
       link.className = 'name';
-      // Link out to whatever maps app the device prefers — no embed.
-      link.href = 'https://maps.google.com/?q=' + encodeURIComponent(place.maps_query);
+      link.href = mapsUrl(place.maps_query);
       link.target = '_blank';
       link.rel = 'noopener';
       link.textContent = place.name;
