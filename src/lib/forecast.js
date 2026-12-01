@@ -1,29 +1,40 @@
-// "Today" and "Tomorrow" (and now any single picked date) are hourly
-// questions — will it clear up this afternoon? Overnight hours are
-// dropped: nobody plans a 3am outing with a four-year-old. For today,
-// hours already past are dropped too; past 8pm that would leave nothing
-// at all, so late in the evening the window extends to the end of the day
-// rather than showing an empty strip.
+// "Tomorrow" and a picked date are day-shaped questions — what is this
+// day like? — so they get the daytime window, 7am to 8pm. Nobody plans
+// a 3am outing with a four-year-old.
+//
+// "Today" is a different question: what is left of now. So it is a
+// rolling twelve hours from the hour in progress, and it crosses
+// midnight rather than stopping at it. At 11pm that means 11pm through
+// 11am tomorrow, which is the useful answer; clipping to the calendar
+// day would leave one card and call it a forecast.
 const DAY_START = 7;
 const DAY_END = 20;
+const TODAY_WINDOW_HOURS = 12;
+
+function sameDay(a, b) {
+  return a.getFullYear() === b.getFullYear()
+    && a.getMonth() === b.getMonth()
+    && a.getDate() === b.getDate();
+}
 
 export function hoursForDate(hours, target, now = new Date()) {
   if (!hours || !hours.length) return [];
 
-  const isToday = target.getFullYear() === now.getFullYear()
-    && target.getMonth() === now.getMonth()
-    && target.getDate() === now.getDate();
+  if (sameDay(target, now)) {
+    const from = new Date(now);
+    from.setMinutes(0, 0, 0);
+    const to = new Date(from.getTime() + TODAY_WINDOW_HOURS * 3600000);
 
-  const lateInTheDay = isToday && now.getHours() > DAY_END;
-  const startHour = isToday ? Math.max(DAY_START, now.getHours()) : DAY_START;
-  const endHour = lateInTheDay ? 23 : DAY_END;
+    return hours.filter(h => {
+      const t = new Date(h.time);
+      return !isNaN(t) && t >= from && t <= to;
+    });
+  }
 
   return hours.filter(h => {
     const t = new Date(h.time);
     if (isNaN(t)) return false;
-    if (t.getFullYear() !== target.getFullYear() || t.getMonth() !== target.getMonth()
-        || t.getDate() !== target.getDate()) return false;
-    if (t.getHours() < startHour || t.getHours() > endHour) return false;
-    return true;
+    if (!sameDay(t, target)) return false;
+    return t.getHours() >= DAY_START && t.getHours() <= DAY_END;
   });
 }
