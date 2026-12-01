@@ -1539,8 +1539,14 @@ function renderFeed() {
   for (const e of shownEvents) list.appendChild(eventRow(e, f.date));
   for (const p of shownPlaces) list.appendChild(placeRow(p));
 
-  // Now that the counts exist, put the live one on the All pill.
-  syncCarousel(activitiesMode ? places.length : events.length);
+  // "All" counts everything the other filters allow, ignoring the
+  // category. Using the filtered total made it echo whichever category
+  // was selected — picking Festivals showed "All 19", which is the
+  // Festivals count, not the all count.
+  const allCount = activitiesMode
+    ? places.length
+    : selectedEvents({ ...f, type: '' }).length;
+  syncCarousel(allCount);
 
   // The expander governs whichever list is actually on screen. In
   // Activities mode it was counting events while showing places.
