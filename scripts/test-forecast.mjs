@@ -19,12 +19,17 @@ const hours = [
   { time: '2026-12-02T10:00', temp_f: 45 },
 ];
 
-// A picked date that matches today keeps only the daytime hours from
-// the current hour onward — this is the exact path a calendar pick now
-// takes, where it used to be skipped entirely in favour of a daily card.
-check('picked date equal to today trims to daytime from now',
+// Today is a rolling twelve hours from the hour in progress, so from
+// 08:30 the window runs to 20:00 and 21:00 falls outside it.
+check('today rolls twelve hours forward from now',
   hoursForDate(hours, new Date(2026, 11, 1), new Date(2026, 11, 1, 8, 30)).map(h => h.time),
   ['2026-12-01T09:00', '2026-12-01T13:00']);
+
+// The case this change exists for: late at night the window must cross
+// midnight rather than stopping at it. 11pm reaches 11am tomorrow.
+check('today at 11pm crosses midnight into tomorrow',
+  hoursForDate(hours, new Date(2026, 11, 1), new Date(2026, 11, 1, 23, 10)).map(h => h.time),
+  ['2026-12-02T10:00']);
 
 // A picked date in the future (not today) gets the full 7am-8pm window,
 // unaffected by the current wall-clock hour.
@@ -32,11 +37,21 @@ check('picked future date gets the full daytime window',
   hoursForDate(hours, new Date(2026, 11, 2), new Date(2026, 11, 1, 23, 0)).map(h => h.time),
   ['2026-12-02T10:00']);
 
-// Late at night "today" would otherwise be empty, so the window
-// stretches to the end of the day instead.
-check('today after 8pm extends through the evening',
-  hoursForDate(hours, new Date(2026, 11, 1), new Date(2026, 11, 1, 21, 30)).map(h => h.time),
+// Evening still includes the hour in progress. From 21:00 the window
+// closes at 09:00, so tomorrow's 10:00 entry is correctly outside it —
+// the span is twelve hours, not "everything after now".
+check('today after 8pm keeps the current hour',
+  hoursForDate(hours, new Date(2026, 11, 1), new Date(2026, 11, 1, 21, 0)).map(h => h.time),
   ['2026-12-01T21:00']);
+
+// Twelve hours is the span, counted from the top of the current hour.
+check('the window is twelve hours wide, not more',
+  (() => {
+    const dense = Array.from({ length: 30 }, (_, i) =>
+      ({ time: `2026-12-01T${String(i % 24).padStart(2, '0')}:00`.replace('2026-12-01T', i < 24 ? '2026-12-01T' : '2026-12-02T') }));
+    return hoursForDate(dense, new Date(2026, 11, 1), new Date(2026, 11, 1, 10, 0)).length;
+  })(),
+  13);
 
 // A picked date with no matching hourly entries (outside the forecast's
 // reach) falls back to nothing, so the caller can show the daily card.

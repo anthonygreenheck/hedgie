@@ -141,11 +141,12 @@ async function fetchWeather() {
     aqi_category: i === 0 ? aqi.aqi_category : null,
   }));
 
-  // Hourly detail for today and tomorrow only. A week of hours is 168
-  // rows nobody reads, and the question an hourly strip answers — "will
-  // it clear up this afternoon?" — is only ever about the next day or
-  // two.
-  const hourly = (data.hourly?.time || []).slice(0, 48).map((time, i) => ({
+  // Three days of hours, not two. "Today" is a rolling twelve-hour
+  // window that crosses midnight, so late in the evening it reaches
+  // into tomorrow — and a run that is late or skipped would otherwise
+  // leave that window reaching past the end of the data. 72 rows is
+  // the cheap insurance; a full week is 168 nobody reads.
+  const hourly = (data.hourly?.time || []).slice(0, 72).map((time, i) => ({
     time,
     temp_f: data.hourly.temperature_2m[i],
     icon: iconForWeatherCode(data.hourly.weather_code[i]),
