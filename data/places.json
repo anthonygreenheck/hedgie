@@ -18,7 +18,39 @@
       "category": "library",
       "conditions": {},
       "maps_query": "Seattle Central Library, Seattle WA",
-      "description": "Huge kids' floor, free restrooms, warm on a wet day."
+      "description": "Huge kids' floor, free restrooms, warm on a wet day.",
+      "hours": {
+        "mon": [
+          600,
+          1080
+        ],
+        "tue": [
+          600,
+          1200
+        ],
+        "wed": [
+          600,
+          1200
+        ],
+        "thu": [
+          600,
+          1200
+        ],
+        "fri": [
+          600,
+          1080
+        ],
+        "sat": [
+          600,
+          1080
+        ],
+        "sun": [
+          600,
+          1080
+        ]
+      },
+      "hours_source": "https://www.spl.org/hours-and-locations",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "ballard-library",
@@ -35,7 +67,39 @@
       "category": "library",
       "conditions": {},
       "maps_query": "Ballard Library, Seattle WA",
-      "description": "Small, calm, good story-time corner."
+      "description": "Small, calm, good story-time corner.",
+      "hours": {
+        "mon": [
+          600,
+          1080
+        ],
+        "tue": [
+          600,
+          1200
+        ],
+        "wed": [
+          600,
+          1200
+        ],
+        "thu": [
+          600,
+          1200
+        ],
+        "fri": [
+          600,
+          1080
+        ],
+        "sat": [
+          600,
+          1080
+        ],
+        "sun": [
+          600,
+          1080
+        ]
+      },
+      "hours_source": "https://www.spl.org/hours-and-locations",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "green-lake-library",
@@ -52,7 +116,36 @@
       "category": "library",
       "conditions": {},
       "maps_query": "Green Lake Library, Seattle WA",
-      "description": "Pair it with a loop around the lake if it clears up."
+      "description": "Pair it with a loop around the lake if it clears up.",
+      "hours": {
+        "mon": [
+          600,
+          1080
+        ],
+        "tue": [
+          720,
+          1200
+        ],
+        "wed": [
+          720,
+          1200
+        ],
+        "thu": [
+          600,
+          1080
+        ],
+        "fri": null,
+        "sat": [
+          600,
+          1080
+        ],
+        "sun": [
+          600,
+          1080
+        ]
+      },
+      "hours_source": "https://www.spl.org/hours-and-locations",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "pacific-science-center",

@@ -650,6 +650,14 @@
     color: var(--muted, #888);
     margin: -0.4rem 0 0.8rem;
   }
+  .kind.open {
+    background: color-mix(in srgb, var(--free) 22%, transparent);
+    color: var(--free);
+  }
+  .kind.shut {
+    background: var(--fill);
+    color: var(--text-muted);
+  }
   .kind.fleeting {
     background: var(--mood-outdoor-bg);
     color: var(--mood-outdoor-fg);
@@ -1388,7 +1396,7 @@ function mapsUrl(query) {
     : `https://maps.google.com/?q=${q}`;
 }
 
-function row({ href, name, kind, free, facts, description, emoji }) {
+function row({ href, name, kind, kindClass, free, facts, description, emoji }) {
   const li = document.createElement('li');
 
   // The whole cell is the tap target, not just the title — bigger
@@ -1423,7 +1431,7 @@ function row({ href, name, kind, free, facts, description, emoji }) {
   }
   if (kind) {
     const tag = document.createElement('span');
-    tag.className = 'kind fleeting';
+    tag.className = `kind ${kindClass || 'fleeting'}`;
     tag.textContent = kind;
     title.appendChild(tag);
   }
@@ -1499,13 +1507,40 @@ function eventRow(e, range) {
   });
 }
 
+const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+
+// Open now, closing soon, closed, or simply unknown — four states, and
+// unknown has to stay distinct from closed. Most places have no hours
+// yet, and guessing "closed" for them would be a lie.
+function openState(place) {
+  if (!place.hours) return null;
+  const now = new Date();
+  const today = place.hours[DAY_KEYS[now.getDay()]];
+  const minutes = now.getHours() * 60 + now.getMinutes();
+
+  if (today === null) return { open: false, label: 'Closed today' };
+  if (!Array.isArray(today)) return null;
+
+  const [from, to] = today;
+  if (minutes < from) return { open: false, label: `Opens ${formatClock(from)}` };
+  if (minutes >= to) return { open: false, label: 'Closed now' };
+  return {
+    open: true,
+    label: to - minutes <= 60 ? `Closing ${formatClock(to)}` : `Open until ${formatClock(to)}`,
+  };
+}
+
 function placeRow(p) {
   // No FREE badge here: nearly everything in the fallback is free, so
   // the badge is noise rather than signal.
+  const state = openState(p);
+
   return row({
     href: mapsUrl(p.maps_query),
     name: p.name,
     emoji: PLACE_EMOJI[p.category] || (p.indoor ? '🏛' : '🌲'),
+    kind: state ? state.label : null,
+    kindClass: state ? (state.open ? 'open' : 'shut') : null,
     facts: [
       [p.neighborhood, p.miles != null ? `${p.miles} mi` : null].filter(Boolean).join(' — '),
       p.indoor ? 'indoor' : 'outdoor',
@@ -1539,7 +1574,10 @@ function renderFeed() {
   // Say plainly that hours are unknown. Without it a list of
   // libraries at 10pm reads as the app being wrong, rather than the
   // data simply not carrying opening times.
-  document.getElementById('activities-note').hidden = !activitiesMode;
+  // The note is about the places that still have no hours, so it only
+  // earns its place while some of them do not.
+  const anyUnknownHours = placesData.some(p => !p.hours);
+  document.getElementById('activities-note').hidden = !activitiesMode || !anyUnknownHours;
 
   for (const el of [
     document.getElementById('date-filter'),
