@@ -184,6 +184,62 @@
     height: 20px;
     accent-color: var(--link);
   }
+  /* Skeletons hold the space their real content will take, so nothing
+     moves when the data arrives. Height values match the measured
+     heights of the loaded elements. */
+  @keyframes skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  .skeleton,
+  .skeleton-line {
+    background: var(--fill);
+    border-radius: 6px;
+    animation: skeleton-pulse 1.4s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton,
+    .skeleton-line {
+      animation: none;
+    }
+  }
+  /* The card and its placeholder agree on a height, so neither can
+     push the page around when the real content arrives. */
+  #weather.skeleton {
+    display: flex;
+    border-radius: 12px;
+  }
+  #weather.skeleton,
+  #weather.loaded {
+    min-height: 76px;
+    box-sizing: border-box;
+  }
+  #forecast.skeleton {
+    display: flex;
+    height: 99px;
+    border-radius: 10px;
+  }
+  #feed.skeleton-list li {
+    height: 67px;
+    box-sizing: border-box;
+    padding: 11px 16px;
+  }
+  #feed.skeleton-list .skeleton-line {
+    height: 15px;
+    margin-bottom: 7px;
+  }
+  #feed.skeleton-list .skeleton-line:nth-child(2) {
+    width: 85%;
+  }
+  #feed.skeleton-list .skeleton-line:last-child {
+    width: 60%;
+    margin-bottom: 0;
+  }
+  #feed.skeleton-list .skeleton-line:first-child {
+    width: 75%;
+    height: 17px;
+  }
+
   .pref-hidden {
     display: none !important;
   }
@@ -668,7 +724,7 @@
     </label>
     <p class="menu-note">Hedgie shows Seattle activities and events for families.</p>
   </aside>
-  <a id="weather" href="https://weather.com/us/washington/city/seattle/today" target="_blank" rel="noopener">
+  <a id="weather" class="skeleton" href="https://weather.com/us/washington/city/seattle/today" target="_blank" rel="noopener">
     <span class="icon"></span>
     <div class="wx">
       <div class="wx-top">
@@ -679,7 +735,7 @@
       <span class="aqi"></span>
     </div>
   </a>
-  <div id="forecast"></div>
+  <div id="forecast" class="skeleton"></div>
   <section>
   <div class="segmented" role="tablist" aria-label="Events or activities">
     <button type="button" id="mode-events" role="tab" aria-selected="true">Events</button>
@@ -703,15 +759,15 @@
         <option value="evening">Evening</option>
       </select>
     </span>
-    <select id="cost-filter" aria-label="Cost">
-      <option value="">Cost</option>
-      <option value="free">Free</option>
-    </select>
     <select id="distance-filter" aria-label="Maximum distance">
       <option value="">Distance</option>
       <option value="3">&le;3 mi</option>
       <option value="6">&le;6 mi</option>
       <option value="15" selected>&le;15 mi</option>
+    </select>
+    <select id="cost-filter" aria-label="Cost">
+      <option value="">Cost</option>
+      <option value="free">Free</option>
     </select>
   </div>
   <p class="section-note" id="feed-note"></p>
@@ -723,7 +779,7 @@
     <button type="button" data-type="active" aria-pressed="false">⚽ Active &amp; sport</button>
     <button type="button" data-type="other" aria-pressed="false">✨ Everything else</button>
   </div>
-  <ul id="feed"></ul>
+  <ul id="feed" class="skeleton-list"></ul>
   <button id="show-all-feed" type="button"></button>
   <p id="meta">Loading&hellip;</p>
   </section>
@@ -1494,13 +1550,18 @@ function renderFeed() {
       : `Nothing scheduled ${whenWord}`;
   }
 
-  const hiddenEvents = events.length - shownEvents.length;
-  btn.classList.toggle('visible', hiddenEvents > 0 || showAllFeed);
+  // The expander governs whichever list is actually on screen. In
+  // Activities mode it was counting events while showing places.
+  const total = activitiesMode ? places.length : events.length;
+  const shown = activitiesMode ? shownPlaces.length : shownEvents.length;
+  const noun = activitiesMode ? 'places' : 'events';
+
+  btn.classList.toggle('visible', total - shown > 0 || showAllFeed);
   // Both states name what you get, rather than one naming a count and
   // the other a vague direction.
   btn.textContent = showAllFeed
     ? `Top ${EVENTS_SHOWN} only`
-    : `All ${events.length} events`;
+    : `All ${total} ${noun}`;
 
 
 
@@ -1595,8 +1656,11 @@ async function loadFeed(weather) {
       renderFeed();
     });
 
+    clearSkeletons();
     renderFeed();
   } catch (err) {
+    clearSkeletons();
+    document.getElementById('feed').innerHTML = '';
     meta.textContent = 'Could not load today\u2019s data: ' + err.message;
   }
 }
@@ -1700,6 +1764,30 @@ function initStickyControls() {
 }
 
 initStickyControls();
+// Draw placeholder rows before any fetch starts, so the list occupies
+// its eventual height from the first paint rather than snapping into
+// place when the data lands.
+function paintSkeletonRows(count = 6) {
+  const list = document.getElementById('feed');
+  if (!list.classList.contains('skeleton-list')) return;
+  list.innerHTML = '';
+  for (let i = 0; i < count; i++) {
+    const li = document.createElement('li');
+    li.innerHTML =
+      '<div class="skeleton-line"></div>' +
+      '<div class="skeleton-line"></div>' +
+      '<div class="skeleton-line"></div>';
+    list.appendChild(li);
+  }
+}
+
+function clearSkeletons() {
+  document.getElementById('weather').classList.remove('skeleton');
+  document.getElementById('forecast').classList.remove('skeleton');
+  document.getElementById('feed').classList.remove('skeleton-list');
+}
+
+paintSkeletonRows();
 initMenu();
 loadWeather().then(loadFeed);
 </script>
