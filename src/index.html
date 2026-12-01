@@ -931,14 +931,21 @@ function hoursFor(range) {
   const DAY_START = 7;
   const DAY_END = 20;
 
+  // For today the window runs from the hour in progress, since hours
+  // already gone are noise. Past 8pm that would leave nothing at all,
+  // so late in the evening it extends to the end of the day rather
+  // than showing an empty strip.
+  const isToday = range === 'today';
+  const lateInTheDay = isToday && now.getHours() > DAY_END;
+  const startHour = isToday ? Math.max(DAY_START, now.getHours()) : DAY_START;
+  const endHour = lateInTheDay ? 23 : DAY_END;
+
   return forecastHours.filter(h => {
     const t = new Date(h.time);
     if (isNaN(t)) return false;
     if (t.getFullYear() !== target.getFullYear() || t.getMonth() !== target.getMonth()
         || t.getDate() !== target.getDate()) return false;
-    if (t.getHours() < DAY_START || t.getHours() > DAY_END) return false;
-    // For today, only what is still ahead — plus the hour in progress.
-    if (range === 'today' && t < new Date(now.getTime() - 3600000)) return false;
+    if (t.getHours() < startHour || t.getHours() > endHour) return false;
     return true;
   });
 }
@@ -977,7 +984,9 @@ function renderForecast(range) {
     }
   }
 
-  const counts = { today: 0, tomorrow: 2, week: 7, '': forecastDays.length };
+  // "today: 1" is the fallback when the hourly strip has nothing left
+  // to show — better a single day card than an empty row.
+  const counts = { today: 1, tomorrow: 2, week: 7, '': forecastDays.length };
   const count = counts[range] != null ? counts[range] : forecastDays.length;
   const days = forecastDays.slice(0, count);
 
