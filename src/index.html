@@ -84,18 +84,29 @@
   h1 {
     font-size: 22px;
     letter-spacing: -0.02em;
-    margin: 0.4rem 0 0.6rem;
+    gap: 0.75rem;
+    margin: 0.4rem 0 0.5rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
+  h1 > span:first-child {
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.4rem;
+    row-gap: 0;
+  }
   h1 .where {
-    font-size: 0.85rem;
-    font-weight: normal;
+    font-size: 13px;
+    line-height: 1.15;
+    font-weight: 400;
+    letter-spacing: 0;
     color: var(--text-muted);
-    margin-left: 0.45rem;
   }
   #theme-toggle {
+    flex: none;
     font-size: 1rem;
     line-height: 1;
     padding: 0;
@@ -538,7 +549,7 @@
 </style>
 </head>
 <body>
-  <h1><span>Hedgie 🦔 <span class="where">Seattle</span></span><button id="theme-toggle" type="button" aria-label="Toggle dark mode"></button></h1>
+  <h1><span>Hedgie 🦔 <span class="where">Seattle activities and events for families</span></span><button id="theme-toggle" type="button" aria-label="Toggle dark mode"></button></h1>
   <a id="weather" href="https://weather.com/us/washington/city/seattle/today" target="_blank" rel="noopener">
     <span class="icon"></span>
     <div class="wx">
