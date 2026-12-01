@@ -1081,7 +1081,11 @@ function renderFeed() {
 
   const hiddenEvents = events.length - shownEvents.length;
   btn.classList.toggle('visible', hiddenEvents > 0 || showAllFeed);
-  btn.textContent = showAllFeed ? 'Show fewer' : `All ${events.length} events`;
+  // Both states name what you get, rather than one naming a count and
+  // the other a vague direction.
+  btn.textContent = showAllFeed
+    ? `Top ${EVENTS_SHOWN} only`
+    : `All ${events.length} events`;
 
   // No point offering the places when they are already the whole list.
   placesBtn.classList.toggle('visible', places.length > 0 && !placesAreTheAnswer);
@@ -1107,7 +1111,11 @@ async function loadFeed(weather) {
     // legitimately "yesterday" by the next morning while only ~26 hours
     // old, and a notice that fires every morning is one nobody reads.
     const eventAge = hoursSince(eventsData.generated_at);
-    meta.textContent = `${eventsData.items.length} events · updated ${describeAge(eventsData.generated_at)}`;
+    // Just freshness here. A total across the whole file sat next to
+    // "11 events today" and read as a contradiction — and the total is
+    // a pipeline fact, not something that helps anyone plan a Saturday.
+    // /status reports it for the people who do need it.
+    meta.textContent = `Updated ${describeAge(eventsData.generated_at)}`;
     if (eventAge != null && eventAge > 30) {
       meta.classList.add('stale');
       meta.textContent += ' · may be out of date';
