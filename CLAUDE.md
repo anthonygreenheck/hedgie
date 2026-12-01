@@ -5,7 +5,11 @@
 
 **Stack constraints — do not violate without flagging it in a PR description or comment for Anthony to confirm:** GitHub Pages + GitHub Actions for hosting/deploy, JSON-in-repo as the only data layer, Google Gemini API (free tier) as the only AI/API provider, no Google Maps API/embeds (custom SVG map with pins linking out to the user's default maps app instead), a hidden `/status` page for monitoring recent data-fetch runs, and a general bias against adding third-party services or paid dependencies.
 
-**Mission:** the core experience is a short set of filters (free/paid, weather-appropriate, kid-friendly, indoor/outdoor, age range) returning a small curated set of dated events and evergreen "places" (parks, libraries, beaches, etc. with conditional/seasonal rules). Judge every change against: does this make it faster or more trustworthy for a busy dad to plan today's outing? This is a quick-answer tool, not a browsing experience.
+**Mission:** the core experience is a short set of filters (when, time of day, type, free/paid, distance, weather-appropriate) returning a small curated set of dated events and evergreen "places" (parks, libraries, beaches, etc. with conditional/seasonal rules). Events and places are chosen between, not mixed.
+
+Judge every change against: does this make it faster or more trustworthy for a busy dad to plan today's outing? This is a quick-answer tool, not a browsing experience.
+
+Age range and indoor/outdoor were filters here until 2026-12-01 and have been removed: both read only places, and no event source carries either field, so over the default events-only list they did nothing. Age could return if event data ever carries it — which is the strongest argument for the Gemini enrichment pass.
 
 ## The team
 

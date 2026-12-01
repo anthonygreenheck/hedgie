@@ -24,7 +24,6 @@
     color-scheme: dark light;
     --bg: #000;
     --grouped-bg: #1c1c1e;
-    --grouped-bg-2: #2c2c2e;
     --text: #fff;
     --text-muted: rgba(235, 235, 245, 0.6);
     --text-tertiary: rgba(235, 235, 245, 0.3);
@@ -50,7 +49,6 @@
        the inverse of dark mode, which is how iOS does it. */
     --bg: #f2f2f7;
     --grouped-bg: #fff;
-    --grouped-bg-2: #fff;
     --text: #000;
     --text-muted: rgba(60, 60, 67, 0.6);
     --text-tertiary: rgba(60, 60, 67, 0.3);
@@ -541,19 +539,6 @@
     gap: 0.45rem;
     flex-wrap: wrap;
   }
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin: 1.1rem 0 0.45rem;
-  }
-  .section-head .section-title {
-    margin: 0;
-  }
-  .section-head .section-title {
-    flex: none;
-  }
   #mood-label.loaded {
     display: block;
   }
@@ -564,20 +549,6 @@
   #mood-label.indoor {
     background: var(--mood-indoor-bg);
     color: var(--mood-indoor-fg);
-  }
-  .subtitle {
-    margin: -0.4rem 0 0.9rem;
-    color: var(--muted, #888);
-    font-size: 0.9rem;
-  }
-  .section-title {
-    font-size: 1.05rem;
-    margin: 1.6rem 0 0.2rem;
-  }
-  .section-note {
-    margin: 0 0 0.6rem;
-    color: var(--muted, #888);
-    font-size: 0.85rem;
   }
   /* iOS segmented control: one choice of two, always both visible. */
   .segmented {
@@ -1252,15 +1223,15 @@ function syncCarousel(total) {
   }
 }
 
-function markSetChips(ids) {
-  for (const id of ids) {
+function markSetChips() {
+  for (const id of FILTER_IDS) {
     const el = document.getElementById(id);
     if (el) el.classList.toggle('set', el.value !== defaultFor(id));
   }
 }
 
-const EVENTS_SHOWN = 6;
-const FALLBACK_SHOWN = 3;
+// How many rows either list shows before the expander appears.
+const ROWS_SHOWN = 6;
 let showAllFeed = false;
 
 function filterValues() {
@@ -1491,8 +1462,7 @@ function renderFeed() {
 
   const activitiesMode = mode === 'activities';
 
-  markSetChips(FILTER_IDS);
-  syncCarousel();
+  markSetChips();
 
   document.getElementById('mode-events').setAttribute('aria-selected', String(!activitiesMode));
   document.getElementById('mode-activities').setAttribute('aria-selected', String(activitiesMode));
@@ -1513,12 +1483,13 @@ function renderFeed() {
   // In Activities mode the places are the list. In Events mode they
   // still stand in when nothing at all is scheduled, because an empty
   // screen is a worse answer than a library.
-  const placesAreTheAnswer = activitiesMode || events.length === 0;
-  const includePlaces = placesAreTheAnswer;
+  // Places are the list in Activities mode, and the fallback in Events
+  // mode when nothing at all is scheduled.
+  const showPlaces = activitiesMode || events.length === 0;
 
-  const shownEvents = activitiesMode ? [] : (showAllFeed ? events : events.slice(0, EVENTS_SHOWN));
-  const shownPlaces = !includePlaces ? []
-    : (showAllFeed ? places : places.slice(0, EVENTS_SHOWN));
+  const shownEvents = activitiesMode ? [] : (showAllFeed ? events : events.slice(0, ROWS_SHOWN));
+  const shownPlaces = !showPlaces ? []
+    : (showAllFeed ? places : places.slice(0, ROWS_SHOWN));
 
   list.innerHTML = '';
 
@@ -1552,13 +1523,15 @@ function renderFeed() {
   // Activities mode it was counting events while showing places.
   const total = activitiesMode ? places.length : events.length;
   const shown = activitiesMode ? shownPlaces.length : shownEvents.length;
-  const noun = activitiesMode ? 'places' : 'events';
+  const noun = activitiesMode
+    ? (total === 1 ? 'place' : 'places')
+    : (total === 1 ? 'event' : 'events');
 
   btn.classList.toggle('visible', total - shown > 0 || showAllFeed);
   // Both states name what you get, rather than one naming a count and
   // the other a vague direction.
   btn.textContent = showAllFeed
-    ? `Top ${EVENTS_SHOWN} only`
+    ? `Top ${ROWS_SHOWN} only`
     : `All ${total} ${noun}`;
 
 
