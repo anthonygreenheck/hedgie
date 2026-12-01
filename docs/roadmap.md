@@ -2,6 +2,15 @@
 
 Current priorities for Hedgie, maintained by the Product Manager role. Newest priorities at the top.
 
+## Shipped (2026-12-01, code audit)
+
+- **Finished events no longer show.** "This month" has no date window, and the source keeps a month's past events, so on Dec 1 it listed 56 finished November events. Any event whose last date is before today is now dropped.
+- **Gemini tags are now used.** Events the audit marks `kid_suitable: false` (bar crawls, adult shows) are hidden. A time read off the event's own page fills in when the listing has none. The one-line reason shows as the description. All of this is display only: filters still run on the scraped facts.
+- **Tags survive a failed audit.** The daily scrape used to wipe every tag before Gemini ran. It now carries the last tags forward, so a failed or skipped run leaves yesterday's answers in place instead of none. Tested.
+- **One broken data file no longer blanks the page.** Places and events load independently.
+- **`/status` shows the Gemini audit**: how old it is, the model, calls last run, tagged count, and how many events were hidden. Values from the pipeline are now HTML-escaped.
+- Places with no known distance are kept under a distance filter, the same rule events follow. Removed some duplicate CSS.
+
 ## Shipped (2026-11-30 to 12-01)
 
 Thirty-plus PRs across two sessions. The app went from a list of scraped events to a filtered, two-mode planner.

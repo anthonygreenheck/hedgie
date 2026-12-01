@@ -4,7 +4,7 @@
 // masquerade as a scraped fact. No network, no key, no quota.
 import {
   selectForEnrichment, buildBatches, promptFor, parseEnrichment,
-  applyEnrichment, enrichKey, needsEnrichment, ENRICH_VERSION,
+  applyEnrichment, enrichKey, needsEnrichment, ENRICH_VERSION, carryForward,
 } from './lib/enrich.js';
 
 let pass = 0, fail = 0;
@@ -69,6 +69,19 @@ check('unmatched result applies to nothing', applyEnrichment([ev('Z')], [{ key: 
 
 check('key ignores case', enrichKey(ev('Tree Lighting')), enrichKey(ev('tree lighting')));
 check('needsEnrichment on a fresh event', needsEnrichment(ev('A')), true);
+
+// --- carry forward ---
+{
+  const prev = [ev('Tree Lighting', { inferred: { version: 1, kid_suitable: true } })];
+  const fresh = [ev('tree lighting'), ev('New Thing')];
+  check('carryForward re-attaches by key', carryForward(fresh, prev), 1);
+  check('carried tags land on the match', fresh[0].inferred.kid_suitable, true);
+  check('unmatched event stays untagged', fresh[1].inferred, undefined);
+  const tagged = [ev('Tree Lighting', { inferred: { version: 1, kid_suitable: false } })];
+  carryForward(tagged, prev);
+  check('carryForward never overwrites a newer tag', tagged[0].inferred.kid_suitable, false);
+  check('carryForward tolerates no previous file', carryForward([ev('A')], undefined), 0);
+}
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

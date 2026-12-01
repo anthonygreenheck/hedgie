@@ -137,3 +137,22 @@ export function applyEnrichment(events, results) {
   }
   return applied;
 }
+
+// The scrape rewrites events.json from scratch, which used to drop every
+// tag before the audit ran — so a failed or skipped Gemini run left the
+// day with none. Re-attach yesterday's answers first; a successful audit
+// then overwrites them. Stale tags beat no tags.
+export function carryForward(items, previousItems) {
+  const byKey = new Map();
+  for (const e of previousItems || []) {
+    if (e && e.inferred && e.name) byKey.set(enrichKey(e), e.inferred);
+  }
+  let carried = 0;
+  for (const event of items) {
+    const inferred = byKey.get(enrichKey(event));
+    if (!inferred || event.inferred) continue;
+    event.inferred = inferred;
+    carried += 1;
+  }
+  return carried;
+}
