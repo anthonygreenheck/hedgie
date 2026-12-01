@@ -167,6 +167,10 @@
   .row-link:active {
     background: var(--fill);
   }
+  .row-emoji {
+    font-size: 15px;
+    line-height: 1;
+  }
   .row-title {
     display: flex;
     align-items: baseline;
@@ -456,6 +460,32 @@
     justify-content: space-between;
     gap: 0.75rem;
   }
+  /* iOS segmented control: one choice of two, always both visible. */
+  .segmented {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    margin: 0 0 0.6rem;
+    background: var(--fill);
+    border-radius: 9px;
+  }
+  .segmented button {
+    flex: 1;
+    height: 30px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .segmented button[aria-selected="true"] {
+    background: var(--grouped-bg);
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  }
+
   /* Horizontally scrolling category row, the pattern Meetup and the
      App Store both use for browsing by kind. */
   .carousel {
@@ -468,6 +498,11 @@
     scroll-snap-type: x proximity;
   }
   .carousel::-webkit-scrollbar {
+    display: none;
+  }
+  /* display:flex above outranks the UA rule for [hidden], so hiding
+     the carousel needs saying explicitly. */
+  .carousel[hidden] {
     display: none;
   }
   .carousel button {
@@ -560,6 +595,10 @@
   </a>
   <div id="forecast"></div>
   <section>
+  <div class="segmented" role="tablist" aria-label="Events or activities">
+    <button type="button" id="mode-events" role="tab" aria-selected="true">Events</button>
+    <button type="button" id="mode-activities" role="tab" aria-selected="false">Activities</button>
+  </div>
   <div class="controls" id="feed-controls">
     <button id="reset-filters" type="button" aria-label="Clear all filters" title="Clear all filters">&times;</button>
     <button id="happening-now" type="button" aria-pressed="false">⚡ Now</button>
@@ -600,7 +639,6 @@
     <button type="button" data-type="food" aria-pressed="false">🍔 Food &amp; drink</button>
     <button type="button" data-type="active" aria-pressed="false">⚽ Active &amp; sport</button>
     <button type="button" data-type="other" aria-pressed="false">✨ Everything else</button>
-    <button type="button" data-places="1" aria-pressed="false">🏛 Always open</button>
   </div>
   <ul id="feed"></ul>
   <button id="show-all-feed" type="button"></button>
@@ -993,6 +1031,35 @@ const FILTER_IDS = ['date-filter', 'time-filter', 'cost-filter', 'distance-filte
 // Type lives in the carousel rather than a chip, so it is held here.
 let typeFilter = '';
 
+// Events and activities are different questions. "Events" is what is
+// on; "Activities" is where you can always go. One at a time.
+let mode = 'events';
+
+// The source's categories, mapped to a glyph so a row's kind reads at
+// a glance instead of having to be spelled out in the facts line.
+const CATEGORY_EMOJI = {
+  'festival, art fair': '🎪',
+  'parade, lights': '✨',
+  'music': '🎵',
+  'play, musical, show': '🎭',
+  'dance': '💃',
+  'film': '🎬',
+  'food, beverage': '🍔',
+  'run/walk, bike, swim': '🏃',
+  'spectator sport': '⚽',
+  'conference, expo': '🏢',
+  'party, bar events': '🥂',
+  'auto, boat, RV show': '🚗',
+  'other': '📍',
+};
+
+const PLACE_EMOJI = {
+  library: '📚', museum: '🏛', aquarium: '🐠', zoo: '🦁', park: '🌲',
+  playground: '🛝', beach: '🏖', garden: '🌸', pool: '🏊',
+  'wading pool': '💦', splash: '💦', 'indoor play': '🤸',
+  'community center': '🏢', market: '🛍',
+};
+
 // Chips that open on a value rather than empty. Anything over 15 miles
 // is not a last-minute outing, so the list should not be padded with
 // them until asked.
@@ -1028,7 +1095,7 @@ function minutesNow() {
 
 function saveFilters() {
   try {
-    const state = { typeFilter, showPlaces };
+    const state = { typeFilter, mode };
     for (const id of FILTER_IDS) state[id] = document.getElementById(id).value;
     localStorage.setItem(FILTER_KEY, JSON.stringify(state));
   } catch {}
@@ -1041,7 +1108,7 @@ function restoreFilters() {
       if (state[id] != null) document.getElementById(id).value = state[id];
     }
     typeFilter = state.typeFilter || '';
-    showPlaces = !!state.showPlaces;
+    mode = state.mode === 'activities' ? 'activities' : 'events';
   } catch {}
 }
 
@@ -1049,9 +1116,7 @@ function restoreFilters() {
 // prompt, or the row reads as five unused dropdowns.
 function syncCarousel() {
   for (const btn of document.querySelectorAll('#type-carousel button')) {
-    const pressed = btn.dataset.places
-      ? showPlaces
-      : btn.dataset.type === typeFilter;
+    const pressed = btn.dataset.type === typeFilter;
     btn.setAttribute('aria-pressed', String(pressed));
   }
 }
@@ -1066,7 +1131,6 @@ function markSetChips(ids) {
 const EVENTS_SHOWN = 6;
 const FALLBACK_SHOWN = 3;
 let showAllFeed = false;
-let showPlaces = false;
 
 function filterValues() {
   const get = id => document.getElementById(id).value;
@@ -1075,6 +1139,7 @@ function filterValues() {
     date: happeningNow ? 'today' : get('date-filter'),
     time: happeningNow ? '' : get('time-filter'),
     type: typeFilter,
+    mode,
     cost: get('cost-filter'),
     distance: get('distance-filter'),
   };
@@ -1158,7 +1223,7 @@ function mapsUrl(query) {
     : `https://maps.google.com/?q=${q}`;
 }
 
-function row({ href, name, kind, free, facts, description }) {
+function row({ href, name, kind, free, facts, description, emoji }) {
   const li = document.createElement('li');
 
   // The whole cell is the tap target, not just the title — bigger
@@ -1171,6 +1236,14 @@ function row({ href, name, kind, free, facts, description }) {
 
   const title = document.createElement('div');
   title.className = 'row-title';
+
+  if (emoji) {
+    const glyph = document.createElement('span');
+    glyph.className = 'row-emoji';
+    glyph.setAttribute('aria-hidden', 'true');
+    glyph.textContent = emoji;
+    title.appendChild(glyph);
+  }
 
   const nameEl = document.createElement('span');
   nameEl.className = 'name';
@@ -1254,6 +1327,7 @@ function eventRow(e, range) {
     name: e.name,
     free: e.is_free,
     kind: fleetingTag(e.date_text),
+    emoji: CATEGORY_EMOJI[e.category] || '📍',
     facts: [when, date, [e.neighborhood, miles != null ? `${miles} mi` : null].filter(Boolean).join(' — ')]
       .filter(Boolean).join(' \u00b7 '),
     description: e.description,
@@ -1266,6 +1340,7 @@ function placeRow(p) {
   return row({
     href: mapsUrl(p.maps_query),
     name: p.name,
+    emoji: PLACE_EMOJI[p.category] || (p.indoor ? '🏛' : '🌲'),
     facts: [
       [p.neighborhood, p.miles != null ? `${p.miles} mi` : null].filter(Boolean).join(' — '),
       p.indoor ? 'indoor' : 'outdoor',
@@ -1284,11 +1359,17 @@ function renderFeed() {
   const btn = document.getElementById('show-all-feed');
   if (!list) return;
 
+  const activitiesMode = mode === 'activities';
+
   markSetChips(FILTER_IDS);
   syncCarousel();
 
+  document.getElementById('mode-events').setAttribute('aria-selected', String(!activitiesMode));
+  document.getElementById('mode-activities').setAttribute('aria-selected', String(activitiesMode));
+  document.getElementById('type-carousel').hidden = activitiesMode;
+
   // The reset only earns its space once there is something to reset.
-  const anySet = happeningNow || typeFilter || showPlaces || FILTER_IDS.some(
+  const anySet = happeningNow || typeFilter || mode !== 'events' || FILTER_IDS.some(
     id => document.getElementById(id).value !== defaultFor(id)
   );
   document.getElementById('reset-filters').classList.toggle('visible', anySet);
@@ -1299,10 +1380,13 @@ function renderFeed() {
 
   // With nothing scheduled the places are the answer, so they show
   // without being asked for. Otherwise they are opt-in.
-  const placesAreTheAnswer = events.length === 0;
-  const includePlaces = placesAreTheAnswer || showPlaces;
+  // In Activities mode the places are the list. In Events mode they
+  // still stand in when nothing at all is scheduled, because an empty
+  // screen is a worse answer than a library.
+  const placesAreTheAnswer = activitiesMode || events.length === 0;
+  const includePlaces = placesAreTheAnswer;
 
-  const shownEvents = showAllFeed ? events : events.slice(0, EVENTS_SHOWN);
+  const shownEvents = activitiesMode ? [] : (showAllFeed ? events : events.slice(0, EVENTS_SHOWN));
   const shownPlaces = !includePlaces ? []
     : (showAllFeed ? places : places.slice(0, EVENTS_SHOWN));
 
@@ -1326,14 +1410,17 @@ function renderFeed() {
   for (const e of shownEvents) list.appendChild(eventRow(e, f.date));
   for (const p of shownPlaces) list.appendChild(placeRow(p));
 
-  const whenWord = happeningNow
-    ? 'happening now'
-    : ({ today: 'today', tomorrow: 'tomorrow', week: 'this week', '': 'this month' }[f.date] || 'today');
-  // A default is not a choice — only say "match your filters" when the
-  // reader has actually narrowed something.
-  note.textContent = events.length
-    ? `${events.length} event${events.length === 1 ? '' : 's'} ${whenWord}`
-    : `Nothing scheduled ${whenWord}`;
+  if (activitiesMode) {
+    // Activities are not dated, so a "this week" count would be a lie.
+    note.textContent = `${places.length} place${places.length === 1 ? '' : 's'} open today`;
+  } else {
+    const whenWord = happeningNow
+      ? 'happening now'
+      : ({ today: 'today', tomorrow: 'tomorrow', week: 'this week', '': 'this month' }[f.date] || 'today');
+    note.textContent = events.length
+      ? `${events.length} event${events.length === 1 ? '' : 's'} ${whenWord}`
+      : `Nothing scheduled ${whenWord}`;
+  }
 
   const hiddenEvents = events.length - shownEvents.length;
   btn.classList.toggle('visible', hiddenEvents > 0 || showAllFeed);
@@ -1394,15 +1481,20 @@ async function loadFeed(weather) {
       showAllFeed = !showAllFeed;
       renderFeed();
     });
+    for (const [id, value] of [['mode-events', 'events'], ['mode-activities', 'activities']]) {
+      document.getElementById(id).addEventListener('click', () => {
+        mode = value;
+        showAllFeed = false;
+        saveFilters();
+        renderFeed();
+      });
+    }
+
     for (const btn of document.querySelectorAll('#type-carousel button')) {
       btn.addEventListener('click', () => {
-        if (btn.dataset.places) {
-          showPlaces = !showPlaces;
-        } else {
-          // Tapping the active category clears it, so the row doubles
-          // as its own way back to All.
-          typeFilter = btn.dataset.type === typeFilter ? '' : btn.dataset.type;
-        }
+        // Tapping the active category clears it, so the row doubles
+        // as its own way back to All.
+        typeFilter = btn.dataset.type === typeFilter ? '' : btn.dataset.type;
         showAllFeed = false;
         saveFilters();
         renderFeed();
@@ -1417,8 +1509,8 @@ async function loadFeed(weather) {
       happeningNow = false;
       document.getElementById('happening-now').setAttribute('aria-pressed', 'false');
       showAllFeed = false;
-      showPlaces = false;
       typeFilter = '';
+      mode = 'events';
       saveFilters();
       renderFeed();
     });
