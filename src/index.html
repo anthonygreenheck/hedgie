@@ -931,6 +931,42 @@ function hasEnded(dateText, today) {
   return info.end < today;
 }
 
+// For ordering, not filtering: which day of a multi-day run counts as
+// "its" day. A long-running event's listed start can be weeks in the
+// past — it is still showing because it has not ended — so anchor it to
+// today rather than its original start, or it would always sort first
+// regardless of time, ahead of things actually happening this morning.
+function eventDateAnchor(dateText, today) {
+  const info = parseDateInfo(dateText);
+  if (!info) return Infinity;
+  if (info.type === "discrete") {
+    const upcoming = info.dates.filter((d) => d >= today);
+    return (upcoming.length ? upcoming[0] : info.dates[0]).getTime();
+  }
+  return Math.max(info.start.getTime(), today.getTime());
+}
+
+// Earliest first: the day it falls on, then its start time — the order
+// a parent would actually work through a day's plan in. An event with
+// no stated time can't be placed within the day, so it sorts after the
+// ones that can; distance only breaks a tie between two such unknowns.
+function compareEventSchedule(a, b, today) {
+  const ad = eventDateAnchor(a.date_text, today);
+  const bd = eventDateAnchor(b.date_text, today);
+  if (ad !== bd) return ad - bd;
+
+  const at = parseEventTime(a.date_text);
+  const bt = parseEventTime(b.date_text);
+  if (at && bt) return at.start - bt.start;
+  if (!!at !== !!bt) return at ? -1 : 1;
+
+  const am = eventMiles(a), bm = eventMiles(b);
+  if (am == null && bm == null) return 0;
+  if (am == null) return 1;
+  if (bm == null) return -1;
+  return am - bm;
+}
+
 // US EPA AQI category colors (https://www.airnow.gov/aqi/aqi-basics/).
 const AQI_COLORS = {
   'Good': { bg: '#d4edda', fg: '#1e7e34' },
@@ -1376,15 +1412,11 @@ function selectedEvents(f) {
     // An event with no listed time is never dropped — the source simply
     // did not say, and hiding it would invent a fact. But it should not
     // dilute the filter either, so anything that does state a time and
-    // misses the window goes, and the unknowns sort to the back.
+    // misses the window goes; the final sort below puts the unknowns last.
     events = events.filter(e => {
       const t = parseEventTime(e.date_text);
       return !t || (t.start < to && t.end > from);
     });
-    events = [
-      ...events.filter(e => parseEventTime(e.date_text)),
-      ...events.filter(e => !parseEventTime(e.date_text)),
-    ];
   }
   if (f.distance) {
     const cap = Number(f.distance);
@@ -1392,13 +1424,7 @@ function selectedEvents(f) {
     // the scrape lacked a field would be a silent lie.
     events = events.filter(e => { const m = eventMiles(e); return m == null || m <= cap; });
   }
-  return [...events].sort((a, b) => {
-    const am = eventMiles(a), bm = eventMiles(b);
-    if (am == null && bm == null) return 0;
-    if (am == null) return 1;
-    if (bm == null) return -1;
-    return am - bm;
-  });
+  return [...events].sort((a, b) => compareEventSchedule(a, b, today));
 }
 
 function selectedPlaces(f) {
