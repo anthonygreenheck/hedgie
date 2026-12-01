@@ -164,6 +164,49 @@
     background-size: 0.6rem;
   }
   /* An active filter should look active — the chip carries its value. */
+  .chip-with-icon {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+  }
+  .chip-icon {
+    position: absolute;
+    left: 0.7rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    pointer-events: none;
+  }
+  .chip-with-icon select {
+    padding-left: 2.1rem;
+  }
+  .controls button {
+    flex: none;
+    min-height: 44px;
+    padding: 0 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--panel-bg);
+    color: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  /* The live filter is the one worth making loud. */
+  #happening-now[aria-pressed="true"] {
+    border-color: var(--link);
+    color: var(--link);
+    font-weight: 600;
+  }
+  #reset-filters {
+    display: none;
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 0 0.8rem;
+    color: var(--text-muted);
+  }
+  #reset-filters.visible {
+    display: block;
+  }
   .controls select.set {
     border-color: var(--link);
     color: var(--link);
@@ -410,17 +453,30 @@
   <div id="forecast"></div>
   <section>
   <div class="controls" id="feed-controls">
+    <button id="reset-filters" type="button" aria-label="Clear all filters" title="Clear all filters">&times;</button>
     <select id="date-filter" aria-label="When">
       <option value="today" selected>Today</option>
       <option value="tomorrow">Tomorrow</option>
       <option value="week">This week</option>
       <option value="">This month</option>
     </select>
-    <select id="time-filter" aria-label="Time of day">
-      <option value="">Any time</option>
-      <option value="morning">Morning</option>
-      <option value="afternoon">Afternoon</option>
-      <option value="evening">Evening</option>
+    <button id="happening-now" type="button" aria-pressed="false">⚡ Now</button>
+    <span class="chip-with-icon">
+      <span class="chip-icon" aria-hidden="true">🕐</span>
+      <select id="time-filter" aria-label="Time of day">
+        <option value="">Any time</option>
+        <option value="morning">Morning</option>
+        <option value="afternoon">Afternoon</option>
+        <option value="evening">Evening</option>
+      </select>
+    </span>
+    <select id="type-filter" aria-label="Type of event">
+      <option value="">All types</option>
+      <option value="festivals">Festivals &amp; lights</option>
+      <option value="shows">Music &amp; shows</option>
+      <option value="food">Food &amp; drink</option>
+      <option value="active">Active &amp; sport</option>
+      <option value="other">Everything else</option>
     </select>
     <select id="age-filter" aria-label="Age range">
       <option value="">Age</option>
@@ -442,7 +498,7 @@
       <option value="">Distance</option>
       <option value="3">&le;3 mi</option>
       <option value="6">&le;6 mi</option>
-      <option value="15">&le;15 mi</option>
+      <option value="15" selected>&le;15 mi</option>
     </select>
   </div>
   <div class="summary">
@@ -838,7 +894,40 @@ let weatherSummary = null;
 
 // Filters are a morning convenience, so remember them per browser.
 const FILTER_KEY = 'hedgie.filters';
-const FILTER_IDS = ['date-filter', 'time-filter', 'age-filter', 'cost-filter', 'setting-filter', 'distance-filter'];
+const FILTER_IDS = ['date-filter', 'time-filter', 'type-filter', 'age-filter', 'cost-filter', 'setting-filter', 'distance-filter'];
+
+// Chips that open on a value rather than empty. Anything over 15 miles
+// is not a last-minute outing, so the list should not be padded with
+// them until asked.
+const FILTER_DEFAULTS = { 'date-filter': 'today', 'distance-filter': '15' };
+const defaultFor = (id) => FILTER_DEFAULTS[id] ?? '';
+
+// "Happening now" is a momentary mode, not a preference — it is not
+// persisted, so returning tomorrow does not leave you stuck in it.
+let happeningNow = false;
+
+// The source's thirteen raw categories are its taxonomy, not anything a
+// parent thinks in. Group them into buckets worth tapping.
+const TYPE_GROUPS = {
+  festivals: ['festival, art fair', 'parade, lights'],
+  shows: ['music', 'play, musical, show', 'dance', 'film'],
+  food: ['food, beverage'],
+  active: ['run/walk, bike, swim', 'spectator sport'],
+};
+
+function typeMatches(event, group) {
+  if (!group) return true;
+  const known = TYPE_GROUPS[group];
+  if (known) return known.includes(event.category);
+  // "Everything else" is whatever no named bucket claimed.
+  const claimed = Object.values(TYPE_GROUPS).flat();
+  return !claimed.includes(event.category);
+}
+
+function minutesNow() {
+  const d = new Date();
+  return d.getHours() * 60 + d.getMinutes();
+}
 
 function saveFilters() {
   try {
@@ -871,7 +960,7 @@ function ageMatches(place, band) {
 function markSetChips(ids) {
   for (const id of ids) {
     const el = document.getElementById(id);
-    if (el) el.classList.toggle('set', !!el.value && el.id !== 'date-filter');
+    if (el) el.classList.toggle('set', el.value !== defaultFor(id));
   }
 }
 
@@ -883,8 +972,10 @@ let showPlaces = false;
 function filterValues() {
   const get = id => document.getElementById(id).value;
   return {
-    date: get('date-filter'),
-    time: get('time-filter'),
+    // Happening now is today by definition, whatever the date chip says.
+    date: happeningNow ? 'today' : get('date-filter'),
+    time: happeningNow ? '' : get('time-filter'),
+    type: get('type-filter'),
     age: get('age-filter'),
     cost: get('cost-filter'),
     setting: get('setting-filter'),
@@ -908,7 +999,21 @@ function selectedEvents(f) {
   let events = eventsData.items;
   const window = dateWindow(f.date);
   if (window) events = events.filter(e => isEventInWindow(e.date_text, window[0], window[1]));
+  if (f.type) events = events.filter(e => typeMatches(e, f.type));
   if (f.cost === 'free') events = events.filter(e => e.is_free);
+
+  // Running right now: the stated window has to contain this minute.
+  // An event with no listed time is dropped here rather than sorted
+  // last — "happening now" is a claim, and we cannot make it without a
+  // time. That is the one filter where silence means no.
+  if (happeningNow) {
+    const now = minutesNow();
+    events = events.filter(e => {
+      const t = parseEventTime(e.date_text);
+      return t && t.start <= now && t.end > now;
+    });
+  }
+
   if (f.time && TIME_WINDOWS[f.time]) {
     const [from, to] = TIME_WINDOWS[f.time];
     // An event with no listed time is never dropped — the source simply
@@ -1078,6 +1183,13 @@ function renderFeed() {
   if (!list) return;
 
   markSetChips(FILTER_IDS);
+
+  // The reset only earns its space once there is something to reset.
+  const anySet = happeningNow || FILTER_IDS.some(
+    id => document.getElementById(id).value !== defaultFor(id)
+  );
+  document.getElementById('reset-filters').classList.toggle('visible', anySet);
+
   const f = filterValues();
   const events = selectedEvents(f);
   const places = selectedPlaces(f);
@@ -1096,7 +1208,9 @@ function renderFeed() {
   if (!events.length && !places.length) {
     const li = document.createElement('li');
     li.className = 'empty';
-    li.textContent = 'Nothing matches those filters. Try widening them.';
+    li.textContent = happeningNow
+      ? 'Nothing listed as running right now. Try the always-open places.'
+      : 'Nothing matches those filters. Try widening them.';
     list.appendChild(li);
     note.textContent = '';
     btn.classList.remove('visible');
@@ -1110,8 +1224,14 @@ function renderFeed() {
   for (const e of shownEvents) list.appendChild(eventRow(e, f.date));
   for (const p of shownPlaces) list.appendChild(placeRow(p));
 
-  const whenWord = { today: 'today', tomorrow: 'tomorrow', week: 'this week', '': 'this month' }[f.date] || 'today';
-  const narrowed = f.time || f.cost || f.distance;
+  const whenWord = happeningNow
+    ? 'happening now'
+    : ({ today: 'today', tomorrow: 'tomorrow', week: 'this week', '': 'this month' }[f.date] || 'today');
+  // A default is not a choice — only say "match your filters" when the
+  // reader has actually narrowed something.
+  const narrowed = FILTER_IDS.some(
+    id => id !== 'date-filter' && document.getElementById(id).value !== defaultFor(id)
+  );
   note.textContent = events.length
     ? `${events.length} event${events.length === 1 ? '' : 's'} ${whenWord}${narrowed ? ' match your filters' : ''}`
     : `Nothing scheduled ${whenWord}`;
@@ -1172,6 +1292,27 @@ async function loadFeed(weather) {
     });
     document.getElementById('show-places').addEventListener('click', () => {
       showPlaces = !showPlaces;
+      renderFeed();
+    });
+
+    const resetBtn = document.getElementById('reset-filters');
+    resetBtn.addEventListener('click', () => {
+      for (const id of FILTER_IDS) {
+        document.getElementById(id).value = defaultFor(id);
+      }
+      happeningNow = false;
+      document.getElementById('happening-now').setAttribute('aria-pressed', 'false');
+      showAllFeed = false;
+      showPlaces = false;
+      saveFilters();
+      renderFeed();
+    });
+
+    const nowBtn = document.getElementById('happening-now');
+    nowBtn.addEventListener('click', () => {
+      happeningNow = !happeningNow;
+      nowBtn.setAttribute('aria-pressed', String(happeningNow));
+      showAllFeed = false;
       renderFeed();
     });
 
