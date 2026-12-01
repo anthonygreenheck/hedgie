@@ -162,7 +162,33 @@
       "category": "museum",
       "conditions": {},
       "maps_query": "Pacific Science Center, Seattle WA",
-      "description": "Butterfly house and tide pools. Plan on 2-3 hours."
+      "description": "Butterfly house and tide pools. Plan on 2-3 hours.",
+      "hours": {
+        "mon": null,
+        "tue": null,
+        "wed": [
+          600,
+          1020
+        ],
+        "thu": [
+          600,
+          1020
+        ],
+        "fri": [
+          600,
+          1020
+        ],
+        "sat": [
+          600,
+          1020
+        ],
+        "sun": [
+          600,
+          1020
+        ]
+      },
+      "hours_source": "https://pacificsciencecenter.org/visit/",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "seattle-children-s-museum",
@@ -196,7 +222,36 @@
       "category": "museum",
       "conditions": {},
       "maps_query": "MoPOP, Seattle WA",
-      "description": "Sound Lab is the draw for older kids."
+      "description": "Sound Lab is the draw for older kids.",
+      "hours": {
+        "mon": [
+          600,
+          1020
+        ],
+        "tue": [
+          600,
+          1020
+        ],
+        "wed": [
+          600,
+          1020
+        ],
+        "thu": null,
+        "fri": [
+          600,
+          1020
+        ],
+        "sat": [
+          600,
+          1020
+        ],
+        "sun": [
+          600,
+          1020
+        ]
+      },
+      "hours_source": "https://www.mopop.org/visit/",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "seattle-aquarium",
@@ -213,7 +268,39 @@
       "category": "aquarium",
       "conditions": {},
       "maps_query": "Seattle Aquarium, Seattle WA",
-      "description": "Touch pools near the entrance. Busy midday on weekends."
+      "description": "Touch pools near the entrance. Busy midday on weekends.",
+      "hours": {
+        "mon": [
+          570,
+          1080
+        ],
+        "tue": [
+          570,
+          1080
+        ],
+        "wed": [
+          570,
+          1080
+        ],
+        "thu": [
+          570,
+          1080
+        ],
+        "fri": [
+          570,
+          1080
+        ],
+        "sat": [
+          570,
+          1080
+        ],
+        "sun": [
+          570,
+          1080
+        ]
+      },
+      "hours_source": "https://www.seattleaquarium.org/visit/",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "burke-museum",
@@ -230,7 +317,36 @@
       "category": "museum",
       "conditions": {},
       "maps_query": "Burke Museum, Seattle WA",
-      "description": "Dinosaurs and a visible working lab."
+      "description": "Dinosaurs and a visible working lab.",
+      "hours": {
+        "mon": null,
+        "tue": [
+          600,
+          1020
+        ],
+        "wed": [
+          600,
+          1020
+        ],
+        "thu": [
+          600,
+          1020
+        ],
+        "fri": [
+          600,
+          1020
+        ],
+        "sat": [
+          600,
+          1020
+        ],
+        "sun": [
+          600,
+          1020
+        ]
+      },
+      "hours_source": "https://www.burkemuseum.org/visit",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "museum-of-flight",
@@ -247,7 +363,39 @@
       "category": "museum",
       "conditions": {},
       "maps_query": "Museum of Flight, Seattle WA",
-      "description": "Walk-through jets outside; big indoor gallery."
+      "description": "Walk-through jets outside; big indoor gallery.",
+      "hours": {
+        "mon": [
+          600,
+          1020
+        ],
+        "tue": [
+          600,
+          1020
+        ],
+        "wed": [
+          600,
+          1020
+        ],
+        "thu": [
+          600,
+          1020
+        ],
+        "fri": [
+          600,
+          1020
+        ],
+        "sat": [
+          600,
+          1020
+        ],
+        "sun": [
+          600,
+          1020
+        ]
+      },
+      "hours_source": "https://www.museumofflight.org/Plan-Your-Visit",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "seattle-bouldering-project",
@@ -332,7 +480,39 @@
       "category": "market",
       "conditions": {},
       "maps_query": "Pike Place Market, Seattle WA",
-      "description": "Mostly covered. Go early to avoid the crush."
+      "description": "Mostly covered. Go early to avoid the crush.",
+      "hours": {
+        "mon": [
+          600,
+          1020
+        ],
+        "tue": [
+          600,
+          1020
+        ],
+        "wed": [
+          600,
+          1020
+        ],
+        "thu": [
+          600,
+          1020
+        ],
+        "fri": [
+          600,
+          1020
+        ],
+        "sat": [
+          600,
+          1020
+        ],
+        "sun": [
+          600,
+          1020
+        ]
+      },
+      "hours_source": "https://www.pikeplacemarket.org/visit/",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "woodland-park-zoo",
@@ -352,7 +532,39 @@
         "max_rain_chance": 70
       },
       "maps_query": "Woodland Park Zoo, Seattle WA",
-      "description": "Open year-round; much of it is sheltered."
+      "description": "Open year-round; much of it is sheltered.",
+      "hours": {
+        "mon": [
+          570,
+          960
+        ],
+        "tue": [
+          570,
+          960
+        ],
+        "wed": [
+          570,
+          960
+        ],
+        "thu": [
+          570,
+          960
+        ],
+        "fri": [
+          570,
+          960
+        ],
+        "sat": [
+          570,
+          960
+        ],
+        "sun": [
+          570,
+          960
+        ]
+      },
+      "hours_source": "https://www.zoo.org/visit",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "discovery-park",
@@ -372,7 +584,39 @@
         "max_rain_chance": 55
       },
       "maps_query": "Discovery Park, Seattle WA",
-      "description": "Real hiking. Loop trail is about 3 miles."
+      "description": "Real hiking. Loop trail is about 3 miles.",
+      "hours": {
+        "mon": [
+          240,
+          1410
+        ],
+        "tue": [
+          240,
+          1410
+        ],
+        "wed": [
+          240,
+          1410
+        ],
+        "thu": [
+          240,
+          1410
+        ],
+        "fri": [
+          240,
+          1410
+        ],
+        "sat": [
+          240,
+          1410
+        ],
+        "sun": [
+          240,
+          1410
+        ]
+      },
+      "hours_source": "https://library.municode.com/wa/seattle/codes/municipal_code (SMC 18.12.245)",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "green-lake-park",
@@ -392,7 +636,39 @@
         "max_rain_chance": 55
       },
       "maps_query": "Green Lake Park, Seattle WA",
-      "description": "Flat 2.8-mile paved loop \u2014 good for scooters and strollers."
+      "description": "Flat 2.8-mile paved loop \u2014 good for scooters and strollers.",
+      "hours": {
+        "mon": [
+          240,
+          1410
+        ],
+        "tue": [
+          240,
+          1410
+        ],
+        "wed": [
+          240,
+          1410
+        ],
+        "thu": [
+          240,
+          1410
+        ],
+        "fri": [
+          240,
+          1410
+        ],
+        "sat": [
+          240,
+          1410
+        ],
+        "sun": [
+          240,
+          1410
+        ]
+      },
+      "hours_source": "https://library.municode.com/wa/seattle/codes/municipal_code (SMC 18.12.245)",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "gas-works-park",
@@ -412,7 +688,39 @@
         "max_rain_chance": 45
       },
       "maps_query": "Gas Works Park, Seattle WA",
-      "description": "The hill is the whole point. Great kite spot."
+      "description": "The hill is the whole point. Great kite spot.",
+      "hours": {
+        "mon": [
+          240,
+          1410
+        ],
+        "tue": [
+          240,
+          1410
+        ],
+        "wed": [
+          240,
+          1410
+        ],
+        "thu": [
+          240,
+          1410
+        ],
+        "fri": [
+          240,
+          1410
+        ],
+        "sat": [
+          240,
+          1410
+        ],
+        "sun": [
+          240,
+          1410
+        ]
+      },
+      "hours_source": "https://library.municode.com/wa/seattle/codes/municipal_code (SMC 18.12.245)",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "magnuson-park",
@@ -432,7 +740,39 @@
         "max_rain_chance": 55
       },
       "maps_query": "Magnuson Park, Seattle WA",
-      "description": "Big playground plus a fenced off-leash area."
+      "description": "Big playground plus a fenced off-leash area.",
+      "hours": {
+        "mon": [
+          240,
+          1410
+        ],
+        "tue": [
+          240,
+          1410
+        ],
+        "wed": [
+          240,
+          1410
+        ],
+        "thu": [
+          240,
+          1410
+        ],
+        "fri": [
+          240,
+          1410
+        ],
+        "sat": [
+          240,
+          1410
+        ],
+        "sun": [
+          240,
+          1410
+        ]
+      },
+      "hours_source": "https://library.municode.com/wa/seattle/codes/municipal_code (SMC 18.12.245)",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "carkeek-park",
@@ -452,7 +792,39 @@
         "max_rain_chance": 50
       },
       "maps_query": "Carkeek Park, Seattle WA",
-      "description": "The salmon slide is worth the drive."
+      "description": "The salmon slide is worth the drive.",
+      "hours": {
+        "mon": [
+          240,
+          1410
+        ],
+        "tue": [
+          240,
+          1410
+        ],
+        "wed": [
+          240,
+          1410
+        ],
+        "thu": [
+          240,
+          1410
+        ],
+        "fri": [
+          240,
+          1410
+        ],
+        "sat": [
+          240,
+          1410
+        ],
+        "sun": [
+          240,
+          1410
+        ]
+      },
+      "hours_source": "https://library.municode.com/wa/seattle/codes/municipal_code (SMC 18.12.245)",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "seward-park",
@@ -472,7 +844,39 @@
         "max_rain_chance": 55
       },
       "maps_query": "Seward Park, Seattle WA",
-      "description": "Old-growth loop with water on three sides."
+      "description": "Old-growth loop with water on three sides.",
+      "hours": {
+        "mon": [
+          240,
+          1410
+        ],
+        "tue": [
+          240,
+          1410
+        ],
+        "wed": [
+          240,
+          1410
+        ],
+        "thu": [
+          240,
+          1410
+        ],
+        "fri": [
+          240,
+          1410
+        ],
+        "sat": [
+          240,
+          1410
+        ],
+        "sun": [
+          240,
+          1410
+        ]
+      },
+      "hours_source": "https://library.municode.com/wa/seattle/codes/municipal_code (SMC 18.12.245)",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "washington-park-arboretum",
@@ -512,7 +916,39 @@
         "max_rain_chance": 50
       },
       "maps_query": "Kubota Garden, Seattle WA",
-      "description": "Bridges and koi ponds. Small enough for short legs."
+      "description": "Bridges and koi ponds. Small enough for short legs.",
+      "hours": {
+        "mon": [
+          240,
+          1410
+        ],
+        "tue": [
+          240,
+          1410
+        ],
+        "wed": [
+          240,
+          1410
+        ],
+        "thu": [
+          240,
+          1410
+        ],
+        "fri": [
+          240,
+          1410
+        ],
+        "sat": [
+          240,
+          1410
+        ],
+        "sun": [
+          240,
+          1410
+        ]
+      },
+      "hours_source": "https://library.municode.com/wa/seattle/codes/municipal_code (SMC 18.12.245)",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "volunteer-park",
@@ -532,7 +968,39 @@
         "max_rain_chance": 50
       },
       "maps_query": "Volunteer Park, Seattle WA",
-      "description": "Water tower views and a big open lawn."
+      "description": "Water tower views and a big open lawn.",
+      "hours": {
+        "mon": [
+          240,
+          1410
+        ],
+        "tue": [
+          240,
+          1410
+        ],
+        "wed": [
+          240,
+          1410
+        ],
+        "thu": [
+          240,
+          1410
+        ],
+        "fri": [
+          240,
+          1410
+        ],
+        "sat": [
+          240,
+          1410
+        ],
+        "sun": [
+          240,
+          1410
+        ]
+      },
+      "hours_source": "https://library.municode.com/wa/seattle/codes/municipal_code (SMC 18.12.245)",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "cal-anderson-park",
@@ -552,7 +1020,39 @@
         "max_rain_chance": 45
       },
       "maps_query": "Cal Anderson Park, Seattle WA",
-      "description": "Central and quick \u2014 good for burning 45 minutes."
+      "description": "Central and quick \u2014 good for burning 45 minutes.",
+      "hours": {
+        "mon": [
+          240,
+          1410
+        ],
+        "tue": [
+          240,
+          1410
+        ],
+        "wed": [
+          240,
+          1410
+        ],
+        "thu": [
+          240,
+          1410
+        ],
+        "fri": [
+          240,
+          1410
+        ],
+        "sat": [
+          240,
+          1410
+        ],
+        "sun": [
+          240,
+          1410
+        ]
+      },
+      "hours_source": "https://library.municode.com/wa/seattle/codes/municipal_code (SMC 18.12.245)",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "jefferson-park",
@@ -572,7 +1072,39 @@
         "max_rain_chance": 45
       },
       "maps_query": "Jefferson Park, Seattle WA",
-      "description": "Skyline views and a huge play structure."
+      "description": "Skyline views and a huge play structure.",
+      "hours": {
+        "mon": [
+          240,
+          1410
+        ],
+        "tue": [
+          240,
+          1410
+        ],
+        "wed": [
+          240,
+          1410
+        ],
+        "thu": [
+          240,
+          1410
+        ],
+        "fri": [
+          240,
+          1410
+        ],
+        "sat": [
+          240,
+          1410
+        ],
+        "sun": [
+          240,
+          1410
+        ]
+      },
+      "hours_source": "https://library.municode.com/wa/seattle/codes/municipal_code (SMC 18.12.245)",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "olympic-sculpture-park",
@@ -640,7 +1172,39 @@
         ]
       },
       "maps_query": "Alki Beach, Seattle WA",
-      "description": "Sand, skyline, and plenty of food nearby."
+      "description": "Sand, skyline, and plenty of food nearby.",
+      "hours": {
+        "mon": [
+          240,
+          1410
+        ],
+        "tue": [
+          240,
+          1410
+        ],
+        "wed": [
+          240,
+          1410
+        ],
+        "thu": [
+          240,
+          1410
+        ],
+        "fri": [
+          240,
+          1410
+        ],
+        "sat": [
+          240,
+          1410
+        ],
+        "sun": [
+          240,
+          1410
+        ]
+      },
+      "hours_source": "https://library.municode.com/wa/seattle/codes/municipal_code (SMC 18.12.245)",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "golden-gardens-beach",
@@ -668,7 +1232,39 @@
         ]
       },
       "maps_query": "Golden Gardens Beach, Seattle WA",
-      "description": "Fire pits fill up fast on warm evenings."
+      "description": "Fire pits fill up fast on warm evenings.",
+      "hours": {
+        "mon": [
+          240,
+          1410
+        ],
+        "tue": [
+          240,
+          1410
+        ],
+        "wed": [
+          240,
+          1410
+        ],
+        "thu": [
+          240,
+          1410
+        ],
+        "fri": [
+          240,
+          1410
+        ],
+        "sat": [
+          240,
+          1410
+        ],
+        "sun": [
+          240,
+          1410
+        ]
+      },
+      "hours_source": "https://library.municode.com/wa/seattle/codes/municipal_code (SMC 18.12.245)",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "lincoln-park",
@@ -688,7 +1284,39 @@
         "max_rain_chance": 45
       },
       "maps_query": "Lincoln Park, Seattle WA",
-      "description": "Beach walk below, forest trails above."
+      "description": "Beach walk below, forest trails above.",
+      "hours": {
+        "mon": [
+          240,
+          1410
+        ],
+        "tue": [
+          240,
+          1410
+        ],
+        "wed": [
+          240,
+          1410
+        ],
+        "thu": [
+          240,
+          1410
+        ],
+        "fri": [
+          240,
+          1410
+        ],
+        "sat": [
+          240,
+          1410
+        ],
+        "sun": [
+          240,
+          1410
+        ]
+      },
+      "hours_source": "https://library.municode.com/wa/seattle/codes/municipal_code (SMC 18.12.245)",
+      "hours_checked": "2026-12-01"
     },
     {
       "id": "colman-pool",
