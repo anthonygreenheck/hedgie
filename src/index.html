@@ -1091,9 +1091,13 @@ async function loadFeed(weather) {
     placesData = (await placesRes.json()).items;
     eventsData = await eventsRes.json();
 
-    const eventAge = daysSince(eventsData.generated_at);
+    // Events refresh daily now, so the same reasoning as the weather
+    // applies: warn on hours, not calendar days. A 5am fetch is
+    // legitimately "yesterday" by the next morning while only ~26 hours
+    // old, and a notice that fires every morning is one nobody reads.
+    const eventAge = hoursSince(eventsData.generated_at);
     meta.textContent = `${eventsData.items.length} events · updated ${describeAge(eventsData.generated_at)}`;
-    if (eventAge != null && eventAge > 35) {
+    if (eventAge != null && eventAge > 30) {
       meta.classList.add('stale');
       meta.textContent += ' · may be out of date';
     }
