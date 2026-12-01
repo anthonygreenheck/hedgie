@@ -18,54 +18,72 @@
   })();
 </script>
 <style>
+  /* iOS system colours. Dark is the default here, as before. Names
+     follow Apple's so the intent of each is obvious. */
   :root {
     color-scheme: dark light;
-    --bg: #16181c;
-    --text: #e6e6e6;
-    --text-muted: #999;
-    --border: #333;
-    --link: #6cb2ff;
-    --free: #4fd167;
-    --facts-text: #b0b0b0;
-    --panel-bg: #23262b;
-    --forecast-label: #ddd;
-    --forecast-lo: #999;
-    --mood-outdoor-bg: #4a3c00;
-    --mood-outdoor-fg: #ffe27a;
-    --mood-indoor-bg: #1f3a52;
-    --mood-indoor-fg: #9cc6f0;
-    --toggle-bg: #23262b;
-    --toggle-fg: #e6e6e6;
+    --bg: #000;
+    --grouped-bg: #1c1c1e;
+    --grouped-bg-2: #2c2c2e;
+    --text: #fff;
+    --text-muted: rgba(235, 235, 245, 0.6);
+    --text-tertiary: rgba(235, 235, 245, 0.3);
+    --separator: rgba(84, 84, 88, 0.65);
+    --link: #0a84ff;
+    --free: #30d158;
+    --facts-text: rgba(235, 235, 245, 0.6);
+    --border: rgba(84, 84, 88, 0.65);
+    --panel-bg: #1c1c1e;
+    --fill: rgba(120, 120, 128, 0.24);
+    --forecast-label: rgba(235, 235, 245, 0.6);
+    --forecast-lo: rgba(235, 235, 245, 0.3);
+    --mood-outdoor-bg: rgba(255, 214, 10, 0.18);
+    --mood-outdoor-fg: #ffd60a;
+    --mood-indoor-bg: rgba(10, 132, 255, 0.18);
+    --mood-indoor-fg: #0a84ff;
+    --toggle-bg: rgba(120, 120, 128, 0.24);
+    --toggle-fg: #fff;
+    --stale-fg: #ff9f0a;
   }
   :root[data-theme="light"] {
-    --bg: #fff;
-    --text: #222;
-    --text-muted: #666;
-    --border: #ddd;
-    --link: #06c;
-    --free: #080;
-    --facts-text: #444;
-    --panel-bg: #f4f7fa;
-    --forecast-label: #333;
-    --forecast-lo: #777;
-    --mood-outdoor-bg: #fff3cd;
-    --mood-outdoor-fg: #7a5c00;
-    --mood-indoor-bg: #e3edf7;
-    --mood-indoor-fg: #2c5282;
-    --toggle-bg: #f4f7fa;
-    --toggle-fg: #222;
+    /* systemGroupedBackground: content sits on grey, cards are white —
+       the inverse of dark mode, which is how iOS does it. */
+    --bg: #f2f2f7;
+    --grouped-bg: #fff;
+    --grouped-bg-2: #fff;
+    --text: #000;
+    --text-muted: rgba(60, 60, 67, 0.6);
+    --text-tertiary: rgba(60, 60, 67, 0.3);
+    --separator: rgba(60, 60, 67, 0.29);
+    --link: #007aff;
+    --free: #34c759;
+    --facts-text: rgba(60, 60, 67, 0.6);
+    --border: rgba(60, 60, 67, 0.29);
+    --panel-bg: #fff;
+    --fill: rgba(120, 120, 128, 0.12);
+    --forecast-label: rgba(60, 60, 67, 0.6);
+    --forecast-lo: rgba(60, 60, 67, 0.3);
+    --mood-outdoor-bg: rgba(255, 204, 0, 0.18);
+    --mood-outdoor-fg: #b25000;
+    --mood-indoor-bg: rgba(0, 122, 255, 0.12);
+    --mood-indoor-fg: #007aff;
+    --toggle-bg: rgba(120, 120, 128, 0.12);
+    --toggle-fg: #000;
+    --stale-fg: #c93400;
   }
   body {
-    margin: 0;
-    padding: 1rem;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    padding: 0 1rem 2rem;
+    /* 17px is the iOS body size; everything else is a step off it. */
+    font: 17px/1.35 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
     color: var(--text);
     background: var(--bg);
     max-width: 40rem;
     margin: 0 auto;
   }
   h1 {
-    font-size: 1.25rem;
+    font-size: 22px;
+    letter-spacing: -0.02em;
     margin: 0.4rem 0 0.6rem;
     display: flex;
     align-items: center;
@@ -80,9 +98,11 @@
   #theme-toggle {
     font-size: 1rem;
     line-height: 1;
-    padding: 0.35rem 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: 0.4rem;
+    padding: 0;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 999px;
     background: var(--toggle-bg);
     color: var(--toggle-fg);
     cursor: pointer;
@@ -97,34 +117,77 @@
     margin: 0;
     padding: 0;
   }
+  #feed {
+    background: var(--grouped-bg);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  #feed:empty {
+    display: none;
+  }
   li {
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--border);
+    padding: 0;
+  }
+  li + li .row-link,
+  li + li.empty {
+    /* Hairline, inset to where the text starts — iOS never runs a
+       separator to the edge of a grouped cell. */
+    box-shadow: inset 0 0.5px 0 var(--separator);
+  }
+  .row-link {
+    display: block;
+    padding: 11px 16px;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+  }
+  /* The whole cell is the target, not just the title, and the chevron
+     says so. */
+  .row-link::after {
+    content: "›";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-tertiary);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .row-link:active {
+    background: var(--fill);
+  }
+  .row-title {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding-right: 1rem;
   }
   .name {
-    font-weight: bold;
-    text-decoration: none;
-    color: var(--link);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
   }
   .free {
     color: var(--free);
-    font-weight: bold;
-    font-size: 0.8rem;
-    margin-left: 0.4rem;
+    font-weight: 600;
+    font-size: 13px;
   }
   .facts .when {
     font-weight: 600;
     color: var(--text);
   }
   .facts {
-    font-size: 0.85rem;
+    font-size: 15px;
     color: var(--facts-text);
-    margin: 0.2rem 0;
+    margin: 2px 0 0;
+    padding-right: 1rem;
   }
   .description {
-    margin: 0.2rem 0 0;
-    font-size: 0.9rem;
-    color: var(--facts-text);
+    margin: 2px 0 0;
+    font-size: 15px;
+    color: var(--text-muted);
+    padding-right: 1rem;
   }
   .controls {
     position: sticky;
@@ -150,11 +213,12 @@
   }
   .controls select {
     flex: none;
-    min-height: 44px;
-    padding: 0 1.45rem 0 0.7rem;
-    border: 1px solid var(--border);
+    min-height: 34px;
+    padding: 0 1.45rem 0 0.75rem;
+    border: none;
     border-radius: 999px;
-    background-color: var(--panel-bg);
+    font-weight: 500;
+    background-color: var(--fill);
     color: inherit;
     font-size: 0.85rem;
     appearance: none;
@@ -183,19 +247,20 @@
   }
   .controls button {
     flex: none;
-    min-height: 44px;
+    min-height: 34px;
     padding: 0 0.85rem;
-    border: 1px solid var(--border);
+    border: none;
     border-radius: 999px;
-    background: var(--panel-bg);
+    background: var(--fill);
     color: inherit;
     font-size: 0.85rem;
+    font-weight: 500;
     cursor: pointer;
   }
   /* The live filter is the one worth making loud. */
   #happening-now[aria-pressed="true"] {
-    border-color: var(--link);
-    color: var(--link);
+    background: var(--link);
+    color: #fff;
     font-weight: 600;
   }
   #reset-filters {
@@ -209,7 +274,10 @@
     display: block;
   }
   .controls select.set {
-    border-color: var(--link);
+    /* Fallback first: color-mix needs Safari 16.4+, and without it the
+       active chip would have no tint at all. */
+    background-color: var(--fill);
+    background-color: color-mix(in srgb, var(--link) 18%, transparent);
     color: var(--link);
     font-weight: 600;
   }
@@ -229,10 +297,10 @@
     color: inherit;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.5rem 0.7rem;
+    padding: 12px 16px;
     margin-bottom: 0.55rem;
-    background: var(--panel-bg);
-    border-radius: 0.5rem;
+    border-radius: 12px;
+    background: var(--grouped-bg);
   }
   #weather.loaded {
     display: flex;
@@ -271,6 +339,7 @@
     display: flex;
   }
   #forecast .day {
+    border-radius: 10px;
     text-decoration: none;
     color: inherit;
     flex: 0 0 auto;
@@ -338,7 +407,9 @@
     flex: none;
   }
   #feed-note {
-    margin: 0.1rem 0 0.3rem;
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: var(--text-muted);
   }
   #mood-label.loaded {
     display: block;
@@ -389,11 +460,12 @@
     min-height: 44px;
     margin: 0;
     padding: 0.6rem;
-    border: 1px solid var(--border, #444);
-    border-radius: 0.5rem;
-    background: var(--panel-bg, transparent);
-    color: var(--link, inherit);
-    font-size: 0.95rem;
+    border: none;
+    border-radius: 12px;
+    background: var(--grouped-bg);
+    color: var(--link);
+    font-size: 15px;
+    font-weight: 500;
     cursor: pointer;
   }
   #show-all-feed.visible,
@@ -426,15 +498,16 @@
     color: var(--text-muted);
   }
   #meta {
-    margin: 0.1rem 0 0.3rem;
+    margin: 0 0 6px;
+    font-size: 13px;
     white-space: nowrap;
     font-size: 0.8rem;
     color: var(--text-muted);
   }
   .empty {
     color: var(--text-muted);
-    padding: 1rem 0;
-    border-bottom: none;
+    padding: 16px;
+    font-size: 15px;
   }
   .ages {
     white-space: nowrap;
@@ -1071,38 +1144,49 @@ function mapsUrl(query) {
 function row({ href, name, kind, free, facts, description }) {
   const li = document.createElement('li');
 
+  // The whole cell is the tap target, not just the title — bigger
+  // target, and it is what the chevron promises.
   const link = document.createElement('a');
-  link.className = 'name';
+  link.className = 'row-link';
   link.href = href || '#';
   link.target = '_blank';
   link.rel = 'noopener';
-  link.textContent = name;
-  li.appendChild(link);
+
+  const title = document.createElement('div');
+  title.className = 'row-title';
+
+  const nameEl = document.createElement('span');
+  nameEl.className = 'name';
+  nameEl.textContent = name;
+  title.appendChild(nameEl);
 
   if (free) {
     const tag = document.createElement('span');
     tag.className = 'free';
     tag.textContent = 'FREE';
-    li.appendChild(tag);
+    title.appendChild(tag);
   }
   if (kind) {
     const tag = document.createElement('span');
     tag.className = 'kind fleeting';
     tag.textContent = kind;
-    li.appendChild(tag);
+    title.appendChild(tag);
   }
+  link.appendChild(title);
 
   const factsEl = document.createElement('div');
   factsEl.className = 'facts';
   factsEl.textContent = facts;
-  li.appendChild(factsEl);
+  link.appendChild(factsEl);
 
   if (description) {
     const desc = document.createElement('div');
     desc.className = 'description';
     desc.textContent = description;
-    li.appendChild(desc);
+    link.appendChild(desc);
   }
+
+  li.appendChild(link);
   return li;
 }
 
