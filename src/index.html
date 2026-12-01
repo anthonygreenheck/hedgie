@@ -708,16 +708,41 @@ function renderForecast(range) {
   });
 }
 
+// The local date as the data writes it, so entries can be matched by
+// value rather than by position.
+function localDateKey(date = new Date()) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
 async function loadWeather() {
   const weatherEl = document.getElementById('weather');
   try {
     const res = await fetch('data/weather.json');
     const data = await res.json();
-    const today = data.items[0];
-    if (!today) return;
+
+    // items[0] is only today if the file was written today. The fetch
+    // lands early afternoon Pacific, so from midnight until it runs,
+    // items[0] is yesterday — which is the whole morning, the hours
+    // this app is actually used in. Match on the date instead.
+    const todayKey = localDateKey();
+    const todayIndex = data.items.findIndex(d => d.date === todayKey);
+    const today = todayIndex >= 0 ? data.items[todayIndex] : null;
+
+    // No entry for today means the forecast is genuinely out of date.
+    // Showing yesterday's weather as today's is worse than showing none.
+    if (!today) {
+      const warn = document.createElement('p');
+      warn.className = 'weather-age stale';
+      warn.textContent = `No forecast for today — last updated ${describeAge(data.generated_at)}`;
+      weatherEl.insertAdjacentElement('afterend', warn);
+      return null;
+    }
 
     weatherEl.querySelector('.icon').textContent = today.icon || '🌡️';
-    weatherEl.querySelector('.temp').textContent = `${Math.round(today.temp_f)}°F`;
+    // temp_f is the live reading, recorded only for the day the fetch
+    // ran. For any other day the high is the honest stand-in.
+    weatherEl.querySelector('.temp').textContent =
+      `${Math.round(today.temp_f ?? today.high_f)}°F`;
     weatherEl.querySelector('.condition').textContent = today.condition;
 
     const aqiEl = weatherEl.querySelector('.aqi');
@@ -741,7 +766,10 @@ async function loadWeather() {
     moodEl.textContent = isOutdoorWeather ? '☀️ Outdoor day' : '🏠 Indoor day';
     moodEl.classList.add('loaded', isOutdoorWeather ? 'outdoor' : 'indoor');
 
-    forecastDays = data.items;
+    // Drop days already past so the strip starts at today. Day cards
+    // index straight into weather.com's day-1, day-2 numbering, which
+    // is relative to today — an off-by-one here links to the wrong day.
+    forecastDays = data.items.slice(todayIndex);
     forecastHours = data.hourly || [];
     renderForecast(document.getElementById('date-filter').value);
 
