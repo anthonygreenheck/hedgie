@@ -465,6 +465,13 @@
   #weather.loaded {
     display: flex;
   }
+  #weather[hidden],
+  #weather-note[hidden] {
+    display: none;
+  }
+  #weather-note {
+    margin: 0 0 0.55rem;
+  }
   #weather .icon {
     font-size: 2.2rem;
     line-height: 1;
@@ -727,6 +734,7 @@
       <div class="wx-day"></div>
     </div>
   </a>
+  <p id="weather-note" class="weather-age" hidden></p>
   <div id="forecast" class="skeleton"></div>
   <section>
   <div class="segmented" role="tablist" aria-label="Events or activities">
@@ -1083,6 +1091,102 @@ function localDateKey(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
+// Every day the forecast file covers, kept so the card can be redrawn
+// for whichever day the date filter is asking about.
+let weatherDays = [];
+
+// The single day a filter is about, or null for a span ("This week")
+// — a span has no one day's weather, so the card stays on today.
+function dayKeyForRange(range) {
+  if (mode === 'activities') return null;
+  if (range === 'today') return localDateKey();
+  if (range === 'tomorrow') {
+    const t = new Date(); t.setDate(t.getDate() + 1);
+    return localDateKey(t);
+  }
+  if (range === 'pick') return document.getElementById('date-picker').value || null;
+  return null;
+}
+
+// Draws the card for one day of the forecast. temp_f is the live
+// reading, recorded only for the day the fetch ran; for any other day
+// the high is the honest stand-in, and AQI is only ever today's.
+function renderWeatherCard(day) {
+  const weatherEl = document.getElementById('weather');
+  const isToday = day.date === localDateKey();
+
+  weatherEl.querySelector('.icon').textContent = day.icon || '🌡️';
+  weatherEl.querySelector('.temp').textContent =
+    `${Math.round(isToday ? (day.temp_f ?? day.high_f) : day.high_f)}°F`;
+  weatherEl.querySelector('.condition').textContent = day.condition;
+
+  const aqiEl = weatherEl.querySelector('.aqi');
+  if (day.aqi != null && day.aqi_category && day.aqi_category !== 'Good') {
+    const colors = AQI_COLORS[day.aqi_category] || { bg: '#eee', fg: '#333' };
+    aqiEl.textContent = `AQI ${day.aqi} · ${day.aqi_category}`;
+    aqiEl.style.background = colors.bg;
+    aqiEl.style.color = colors.fg;
+  } else {
+    aqiEl.textContent = '';
+    aqiEl.style.background = '';
+    aqiEl.style.color = '';
+  }
+
+  const [dy, dm, dd] = day.date.split('-').map(Number);
+  const when = new Date(dy, dm - 1, dd);
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+  const prefix = isToday ? 'Today, ' : day.date === localDateKey(tomorrow) ? 'Tomorrow, ' : '';
+  const dayEl = weatherEl.querySelector('.wx-day');
+  if (dayEl) {
+    dayEl.textContent = prefix +
+      when.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
+  }
+
+  // Link to that day's hour-by-hour page, numbered from today as 1.
+  const midnight = new Date(new Date().setHours(0, 0, 0, 0));
+  const dayNumber = Math.round((when - midnight) / 86400000) + 1;
+  weatherEl.href = isToday ? `${WEATHER_SITE}/today` : `${WEATHER_SITE}/hourbyhour/day-${dayNumber}`;
+
+  weatherEl.querySelector('.details').textContent =
+    `H ${Math.round(day.high_f)}° · L ${Math.round(day.low_f)}° · ` +
+    `${day.precipitation_probability_max}% rain`;
+  weatherEl.classList.add('loaded');
+
+  const RAINY_ICONS = ['🌧️', '🌦️', '🌨️', '⛈️'];
+  const TOO_COLD_F = 55;
+  const isOutdoorWeather = !RAINY_ICONS.includes(day.icon) && day.high_f >= TOO_COLD_F;
+
+  const moodEl = document.getElementById('mood-label');
+  moodEl.textContent = isOutdoorWeather ? '☀️ Outdoor day' : '🏠 Indoor day';
+  moodEl.classList.remove('outdoor', 'indoor');
+  moodEl.classList.add('loaded', isOutdoorWeather ? 'outdoor' : 'indoor');
+
+  return { isOutdoorWeather };
+}
+
+// Follows the date filter. A picked day beyond the 7-day forecast gets
+// a plain note instead of a card — showing today's weather under that
+// date would be a wrong answer dressed as a right one.
+function syncWeatherCard(range) {
+  if (!weatherDays.length) return;
+  const weatherEl = document.getElementById('weather');
+  const note = document.getElementById('weather-note');
+  const key = dayKeyForRange(range) || localDateKey();
+  const day = weatherDays.find(d => d.date === key);
+
+  if (day) {
+    renderWeatherCard(day);
+    weatherEl.hidden = false;
+    note.hidden = true;
+    return;
+  }
+  const [y, m, d] = key.split('-').map(Number);
+  weatherEl.hidden = true;
+  note.hidden = false;
+  note.textContent = `No forecast yet for ${new Date(y, m - 1, d)
+    .toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })} — it covers the next 7 days.`;
+}
+
 async function loadWeather() {
   const weatherEl = document.getElementById('weather');
   try {
@@ -1107,42 +1211,8 @@ async function loadWeather() {
       return null;
     }
 
-    weatherEl.querySelector('.icon').textContent = today.icon || '🌡️';
-    // temp_f is the live reading, recorded only for the day the fetch
-    // ran. For any other day the high is the honest stand-in.
-    weatherEl.querySelector('.temp').textContent =
-      `${Math.round(today.temp_f ?? today.high_f)}°F`;
-    weatherEl.querySelector('.condition').textContent = today.condition;
-
-    const aqiEl = weatherEl.querySelector('.aqi');
-    if (today.aqi != null && today.aqi_category && today.aqi_category !== 'Good') {
-      const colors = AQI_COLORS[today.aqi_category] || { bg: '#eee', fg: '#333' };
-      aqiEl.textContent = `AQI ${today.aqi} · ${today.aqi_category}`;
-      aqiEl.style.background = colors.bg;
-      aqiEl.style.color = colors.fg;
-    }
-
-    const dayEl = weatherEl.querySelector('.wx-day');
-    if (dayEl) {
-      const [dy, dm, dd] = today.date.split('-').map(Number);
-      const when = new Date(dy, dm - 1, dd);
-      const isToday = today.date === localDateKey();
-      dayEl.textContent = (isToday ? 'Today, ' : '') +
-        when.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
-    }
-
-    weatherEl.querySelector('.details').textContent =
-      `H ${Math.round(today.high_f)}° · L ${Math.round(today.low_f)}° · ` +
-      `${today.precipitation_probability_max}% rain`;
-    weatherEl.classList.add('loaded');
-
-    const RAINY_ICONS = ['🌧️', '🌦️', '🌨️', '⛈️'];
-    const TOO_COLD_F = 55;
-    const isOutdoorWeather = !RAINY_ICONS.includes(today.icon) && today.high_f >= TOO_COLD_F;
-
-    const moodEl = document.getElementById('mood-label');
-    moodEl.textContent = isOutdoorWeather ? '☀️ Outdoor day' : '🏠 Indoor day';
-    moodEl.classList.add('loaded', isOutdoorWeather ? 'outdoor' : 'indoor');
+    weatherDays = data.items;
+    const { isOutdoorWeather } = renderWeatherCard(today);
 
     // Drop days already past so the strip starts at today. Day cards
     // index straight into weather.com's day-1, day-2 numbering, which
@@ -1670,6 +1740,10 @@ function renderFeed() {
   document.getElementById('reset-filters').classList.toggle('visible', anySet);
 
   const f = filterValues();
+  // Weather follows the day being asked about. Done before the early
+  // return below, so an empty list still updates the card.
+  syncWeatherCard(f.date);
+  renderForecast(f.date);
   const events = selectedEvents(f);
   const places = selectedPlaces(f);
 
@@ -1712,8 +1786,6 @@ function renderFeed() {
     : selectedEvents({ ...f, type: '' }).length;
   syncCarousel(allCount);
 
-
-  renderForecast(f.date);
 }
 
 async function loadFeed(weather) {
@@ -1888,7 +1960,7 @@ function showWeatherPref() {
 // The weather block is three elements; hiding it means hiding all of
 // them, not just the card.
 function applyWeatherPref(on) {
-  for (const sel of ['#weather', '#forecast', '#mood-label']) {
+  for (const sel of ['#weather', '#weather-note', '#forecast', '#mood-label']) {
     const el = document.querySelector(sel);
     if (el) el.classList.toggle('pref-hidden', !on);
   }

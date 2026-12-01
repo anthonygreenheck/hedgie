@@ -2,6 +2,10 @@
 
 Current priorities for Hedgie, maintained by the Product Manager role. Newest priorities at the top.
 
+## Shipped (2026-12-01, weather card follows the date)
+
+- **The top weather card now shows the day you are planning.** Today, Tomorrow and a picked date each redraw the card with that day's forecast (its high, condition, rain chance and indoor/outdoor verdict), label it ("Tomorrow, Wednesday, Dec 2"), and link to that day on weather.com. Spans like "This week" and the Activities tab stay on today. A picked date past the 7-day forecast gets a plain "no forecast yet" note rather than today's weather under the wrong date.
+
 ## Shipped (2026-12-01, code audit)
 
 - **Finished events no longer show.** "This month" has no date window, and the source keeps a month's past events, so on Dec 1 it listed 56 finished November events. Any event whose last date is before today is now dropped.
