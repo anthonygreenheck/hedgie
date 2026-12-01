@@ -394,7 +394,7 @@
 </head>
 <body>
   <h1><span>Hedgie 🦔 <span class="where">Seattle</span></span><button id="theme-toggle" type="button" aria-label="Toggle dark mode"></button></h1>
-  <a id="weather" href="https://open-meteo.com/" target="_blank" rel="noopener">
+  <a id="weather" href="https://weather.com/us/washington/city/seattle/today" target="_blank" rel="noopener">
     <span class="icon"></span>
     <div class="wx">
       <div class="wx-top">
@@ -733,7 +733,6 @@ async function loadWeather() {
 
     forecastDays = data.items;
     forecastHours = data.hourly || [];
-    if (data.source_url) weatherEl.href = data.source_url;
     renderForecast(document.getElementById('date-filter').value);
 
     // Weather refreshes daily. If it has not, say so — a stale forecast
