@@ -10,6 +10,7 @@ const SOURCE_URL =
   `https://api.open-meteo.com/v1/forecast?latitude=${LATITUDE}&longitude=${LONGITUDE}` +
   "&current=temperature_2m,weather_code,precipitation" +
   "&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max" +
+  "&hourly=temperature_2m,weather_code,precipitation_probability" +
   "&temperature_unit=fahrenheit&timezone=America%2FLos_Angeles&forecast_days=7";
 const AQI_URL =
   `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LATITUDE}&longitude=${LONGITUDE}` +
@@ -140,6 +141,18 @@ async function fetchWeather() {
     aqi_category: i === 0 ? aqi.aqi_category : null,
   }));
 
+  // Hourly detail for today and tomorrow only. A week of hours is 168
+  // rows nobody reads, and the question an hourly strip answers — "will
+  // it clear up this afternoon?" — is only ever about the next day or
+  // two.
+  const hourly = (data.hourly?.time || []).slice(0, 48).map((time, i) => ({
+    time,
+    temp_f: data.hourly.temperature_2m[i],
+    icon: iconForWeatherCode(data.hourly.weather_code[i]),
+    condition: describeWeatherCode(data.hourly.weather_code[i]),
+    precipitation_probability: data.hourly.precipitation_probability[i],
+  }));
+
   const outPath = new URL("../data/weather.json", import.meta.url);
   await mkdir(new URL("../data/", import.meta.url), { recursive: true });
   await writeFile(
@@ -150,13 +163,17 @@ async function fetchWeather() {
         source: `Open-Meteo forecast for Seattle, WA (${LATITUDE}, ${LONGITUDE})`,
         status: "ok",
         items,
+        hourly,
       },
       null,
       2
     ) + "\n"
   );
 
-  console.log(`Fetched ${items.length}-day forecast; today: ${items[0].temp_f}°F, ${items[0].condition}`);
+  console.log(
+    `Fetched ${items.length}-day forecast and ${hourly.length} hours; ` +
+    `today: ${items[0].temp_f}°F, ${items[0].condition}`
+  );
 }
 
 fetchWeather().catch((err) => {
