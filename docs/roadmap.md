@@ -40,6 +40,7 @@ Removed again after trying them: swipe gestures, the age filter, the indoor/outd
 
 ## Shipped
 
+- **2026-12-01 — Late-night "Today" backfills tomorrow's hours instead of showing just one.** Past 8pm the hourly strip already stretched to midnight, but that often left a single hour (e.g. 11pm) to scroll through. It now rolls into tomorrow's 7am-8pm daytime hours too, so there's still a real strip to scroll. Covered in `scripts/test-forecast.mjs`.
 - **2026-12-01 — A picked date now shows the hourly forecast, not just a daily card.** Only "Today" and "Tomorrow" got the hourly strip; a specific calendar pick fell straight to a single daily high/low card even when hourly data for that day existed. `hoursForDate` moved to `src/lib/forecast.js` (first unit-tested frontend logic — `scripts/test-forecast.mjs`) and is now reused for the picked-date case too; a pick outside the forecast's hourly reach still falls back to the daily card.
 - **2026-12-01 — Fixed: picking "Pick a date…" from the dropdown did nothing in Chrome.** Choosing that option directly (instead of tapping the 📅 button) set the filter to `pick` but never gave the hidden date input a value or opened the native calendar, so there was no way to actually pick a date. The `date-filter` change handler now opens the picker itself.
 - **2026-11-30 — The site is live.** GitHub Pages was never enabled, so `deploy.yml` had failed every day since at least Nov 26. Repo made public, Pages enabled with the Actions build source, first successful deploy. <https://anthonygreenheck.github.io/hedgie/>

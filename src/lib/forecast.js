@@ -7,6 +7,16 @@
 const DAY_START = 7;
 const DAY_END = 20;
 
+function hoursOnDay(hours, date, startHour, endHour) {
+  return hours.filter(h => {
+    const t = new Date(h.time);
+    if (isNaN(t)) return false;
+    if (t.getFullYear() !== date.getFullYear() || t.getMonth() !== date.getMonth()
+        || t.getDate() !== date.getDate()) return false;
+    return t.getHours() >= startHour && t.getHours() <= endHour;
+  });
+}
+
 export function hoursForDate(hours, target, now = new Date()) {
   if (!hours || !hours.length) return [];
 
@@ -18,12 +28,12 @@ export function hoursForDate(hours, target, now = new Date()) {
   const startHour = isToday ? Math.max(DAY_START, now.getHours()) : DAY_START;
   const endHour = lateInTheDay ? 23 : DAY_END;
 
-  return hours.filter(h => {
-    const t = new Date(h.time);
-    if (isNaN(t)) return false;
-    if (t.getFullYear() !== target.getFullYear() || t.getMonth() !== target.getMonth()
-        || t.getDate() !== target.getDate()) return false;
-    if (t.getHours() < startHour || t.getHours() > endHour) return false;
-    return true;
-  });
+  const todays = hoursOnDay(hours, target, startHour, endHour);
+  if (!lateInTheDay) return todays;
+
+  // Late at night, today's remaining hours are down to one or two before
+  // midnight — not enough to scroll through. Backfill with tomorrow's
+  // daytime hours so the strip keeps going instead of stopping dead.
+  const tomorrow = new Date(target.getFullYear(), target.getMonth(), target.getDate() + 1);
+  return [...todays, ...hoursOnDay(hours, tomorrow, DAY_START, DAY_END)];
 }
