@@ -389,6 +389,22 @@
   .chip-with-icon select {
     padding-left: 2.1rem;
   }
+  .controls input[type="date"] {
+    flex: none;
+    height: 34px;
+    padding: 0 0.75rem;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--fill);
+    background-color: color-mix(in srgb, var(--link) 18%, transparent);
+    color: var(--link);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .controls input[type="date"][hidden] {
+    display: none;
+  }
   .controls button {
     flex: none;
     height: 34px;
@@ -726,7 +742,9 @@
       <option value="week" selected>This week</option>
       <option value="weekend">This weekend</option>
       <option value="">This month</option>
+      <option value="pick">Pick a date…</option>
     </select>
+    <input type="date" id="date-picker" hidden aria-label="Choose a date">
     <span class="chip-with-icon">
       <span class="chip-icon" aria-hidden="true">🕐</span>
       <select id="time-filter" aria-label="Time of day">
@@ -995,7 +1013,10 @@ function renderForecast(range) {
   // Weekend shows only the weekend days, so the strip is selected by
   // date rather than by taking the first N.
   let days;
-  if (range === 'weekend') {
+  if (range === 'pick') {
+    const picked = document.getElementById('date-picker').value;
+    days = picked ? forecastDays.filter(d => d.date === picked) : [];
+  } else if (range === 'weekend') {
     const [from, to] = weekendRange(new Date(new Date().setHours(0, 0, 0, 0)));
     const fromKey = localDateKey(from), toKey = localDateKey(to);
     days = forecastDays.filter(d => d.date >= fromKey && d.date <= toKey);
@@ -1048,7 +1069,7 @@ function localDateKey(date = new Date()) {
 async function loadWeather() {
   const weatherEl = document.getElementById('weather');
   try {
-    const res = await fetch('data/weather.json');
+    const res = await fetch('data/weather.json', { cache: 'no-cache' });
     const data = await res.json();
 
     // items[0] is only today if the file was written today. The fetch
@@ -1226,7 +1247,7 @@ function minutesNow() {
 
 function saveFilters() {
   try {
-    const state = { typeFilter, mode };
+    const state = { typeFilter, mode, pickedDate: document.getElementById('date-picker').value };
     for (const id of FILTER_IDS) state[id] = document.getElementById(id).value;
     localStorage.setItem(FILTER_KEY, JSON.stringify(state));
   } catch {}
@@ -1239,6 +1260,7 @@ function restoreFilters() {
       if (state[id] != null) document.getElementById(id).value = state[id];
     }
     typeFilter = state.typeFilter || '';
+    if (state.pickedDate) document.getElementById('date-picker').value = state.pickedDate;
     mode = state.mode === 'activities' ? 'activities' : 'events';
   } catch {}
 }
@@ -1286,6 +1308,15 @@ function dateWindow(range) {
   if (range === 'tomorrow') return [tomorrow, tomorrow];
   if (range === 'week') return [today, endOfWeek];
   if (range === 'weekend') return weekendRange(today);
+  if (range === 'pick') {
+    const picked = document.getElementById('date-picker').value;
+    if (!picked) return null;
+    // Parse as local parts: new Date("2026-12-25") is parsed as UTC and
+    // lands on the 24th in Pacific time.
+    const [y, m, dd] = picked.split('-').map(Number);
+    const day = new Date(y, m - 1, dd);
+    return [day, day];
+  }
   return null;
 }
 
@@ -1553,6 +1584,9 @@ function renderFeed() {
   document.getElementById('mode-activities').setAttribute('aria-selected', String(activitiesMode));
   document.getElementById('type-carousel').hidden = activitiesMode;
 
+  const picker = document.getElementById('date-picker');
+  picker.hidden = activitiesMode || document.getElementById('date-filter').value !== 'pick';
+
   // Only cost and distance mean anything for places. Places are not
   // dated and carry no opening hours, so the day, the time of day and
   // ⚡ Now have nothing to act on — offering them implies an answer
@@ -1633,8 +1667,8 @@ async function loadFeed(weather) {
 
   try {
     const [placesRes, eventsRes] = await Promise.all([
-      fetch('data/places.json'),
-      fetch('data/events.json'),
+      fetch('data/places.json', { cache: 'no-cache' }),
+      fetch('data/events.json', { cache: 'no-cache' }),
     ]);
     placesData = (await placesRes.json()).items;
     eventsData = await eventsRes.json();
@@ -1657,6 +1691,16 @@ async function loadFeed(weather) {
     restoreFilters();
     for (const id of FILTER_IDS) {
       document.getElementById(id).addEventListener('change', () => {
+        if (id === 'date-filter' && document.getElementById(id).value === 'pick') {
+          const picker = document.getElementById('date-picker');
+          if (!picker.value) picker.value = localDateKey();
+          picker.hidden = false;
+          // Open it straight away where the browser allows it, so the
+          // option and the calendar are one gesture rather than two.
+          if (typeof picker.showPicker === 'function') {
+            try { picker.showPicker(); } catch {}
+          }
+        }
         // Choosing a day or a time is a different question from "what
         // is on right now", so it releases the live filter rather than
         // silently fighting it.
@@ -1691,6 +1735,11 @@ async function loadFeed(weather) {
         renderFeed();
       });
     }
+
+    document.getElementById('date-picker').addEventListener('change', () => {
+      saveFilters();
+      renderFeed();
+    });
 
     const resetBtn = document.getElementById('reset-filters');
     resetBtn.addEventListener('click', () => {
