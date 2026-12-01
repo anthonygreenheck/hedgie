@@ -70,6 +70,13 @@ function hoursSince(iso) {
   return isNaN(t) ? null : (Date.now() - t.getTime()) / 3600000;
 }
 
+// Error strings and labels come from the pipeline, which quotes
+// upstream responses — never hand them to innerHTML raw.
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
 function describeAge(hours) {
   if (hours == null) return 'unknown';
   if (hours < 1) return 'just now';
@@ -109,21 +116,41 @@ async function render() {
             const detail = src.status === 'ok'
               ? `${src.contributed} of ${src.fetched}`
               : (src.error || 'failed');
-            return `<div class="row"><span><span class="dot ${dotClass}"></span>${src.id}</span>` +
-                   `<span>${detail}</span></div>`;
+            return `<div class="row"><span><span class="dot ${dotClass}"></span>${esc(src.id)}</span>` +
+                   `<span>${esc(detail)}</span></div>`;
           }).join('') + '</div>'
         : '';
 
+      // The Gemini audit step. Tags carry forward when a run fails, so
+      // the age here is the thing to watch, and the call count is the
+      // free-tier spend for one run.
+      let enrichRows = '';
+      if (feed.file === 'events.json') {
+        const items = Array.isArray(data.items) ? data.items : [];
+        const tagged = items.filter(e => e.inferred).length;
+        const hidden = items.filter(e => e.inferred && e.inferred.kid_suitable === false).length;
+        const enrichHours = hoursSince(data.enriched_at);
+        const enrichDot = !data.enriched_at ? 'warn'
+          : enrichHours > feed.badHours ? 'bad'
+          : enrichHours > feed.warnHours ? 'warn' : 'ok';
+        enrichRows = '<div class="sources">' +
+          `<div class="row"><span><span class="dot ${enrichDot}"></span>Gemini audit</span>` +
+          `<span>${data.enriched_at ? describeAge(enrichHours) : 'never run'}</span></div>` +
+          `<div class="row"><span>Model · calls last run</span><span>${esc(data.enriched_by || '—')} · ${esc(data.enrich_calls ?? '—')}</span></div>` +
+          `<div class="row"><span>Tagged · hidden as not for kids</span><span>${tagged} of ${count} · ${hidden}</span></div>` +
+          '</div>';
+      }
+
       rows =
         `<div class="row"><span>Last updated</span><span>${describeAge(hours)}</span></div>` +
-        `<div class="row"><span>Timestamp</span><span>${data.generated_at || '—'}</span></div>` +
+        `<div class="row"><span>Timestamp</span><span>${esc(data.generated_at || '—')}</span></div>` +
         `<div class="row"><span>Items</span><span>${count}</span></div>` +
-        `<div class="row"><span>Source</span><span>${data.source || '—'}</span></div>` +
-        `<div class="row"><span>Reported status</span><span>${data.status || '—'}</span></div>` +
+        `<div class="row"><span>Source</span><span>${esc(data.source || '—')}</span></div>` +
+        `<div class="row"><span>Reported status</span><span>${esc(data.status || '—')}</span></div>` +
         `<div class="row"><span>Expected cadence</span><span>${feed.cadence}</span></div>` +
-        sourceRows;
+        sourceRows + enrichRows;
     } catch (err) {
-      rows = `<div class="row"><span>Error</span><span>${err.message}</span></div>`;
+      rows = `<div class="row"><span>Error</span><span>${esc(err.message)}</span></div>`;
     }
 
     el.innerHTML =
