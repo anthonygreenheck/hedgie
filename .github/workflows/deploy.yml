@@ -36,7 +36,11 @@ jobs:
           cp -r src/. dist/
           cp -r data dist/data
 
-      - uses: actions/upload-pages-artifact@v3
+      # v3 uploads through the retired v3 artifact backend, which
+      # deploy-pages@v4 cannot read — it reports "Found 0 artifact(s)"
+      # after a successful upload. A re-run masked it once; it is not
+      # transient.
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
