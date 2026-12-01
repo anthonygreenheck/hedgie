@@ -1050,18 +1050,24 @@ function renderForecast(range) {
 
   // "today: 1" is the fallback when the hourly strip has nothing left
   // to show — better a single day card than an empty row.
-  // Weekend shows only the weekend days, so the strip is selected by
-  // date rather than by taking the first N.
+  // Weekend and tomorrow show only their own day(s), so the strip is
+  // selected by date rather than by taking the first N — slice(0, 2)
+  // for "tomorrow" took today's card along with it.
   let days;
   if (range === 'pick') {
     const picked = document.getElementById('date-picker').value;
     days = picked ? forecastDays.filter(d => d.date === picked) : [];
+  } else if (range === 'tomorrow') {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const tomorrowKey = localDateKey(tomorrow);
+    days = forecastDays.filter(d => d.date === tomorrowKey);
   } else if (range === 'weekend') {
     const [from, to] = weekendRange(new Date(new Date().setHours(0, 0, 0, 0)));
     const fromKey = localDateKey(from), toKey = localDateKey(to);
     days = forecastDays.filter(d => d.date >= fromKey && d.date <= toKey);
   } else {
-    const counts = { today: 1, tomorrow: 2, week: 7, '': forecastDays.length };
+    const counts = { today: 1, week: 7, '': forecastDays.length };
     const count = counts[range] != null ? counts[range] : forecastDays.length;
     days = forecastDays.slice(0, count);
   }
