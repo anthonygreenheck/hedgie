@@ -230,7 +230,8 @@
   .controls select {
     min-height: 44px;
   }
-  #show-all-places {
+  #show-all-places,
+  #show-all-events {
     display: none;
     width: 100%;
     min-height: 44px;
@@ -243,7 +244,8 @@
     font-size: 0.95rem;
     cursor: pointer;
   }
-  #show-all-places.visible {
+  #show-all-places.visible,
+  #show-all-events.visible {
     display: block;
   }
   .stale {
@@ -302,6 +304,12 @@
   <h2 class="section-title">Events</h2>
   <div id="meta">Loading&hellip;</div>
   <div class="controls">
+    <select id="event-distance-filter" aria-label="Maximum distance">
+      <option value="">Any distance</option>
+      <option value="3">Within 3 miles</option>
+      <option value="6">Within 6 miles</option>
+      <option value="15">Within 15 miles</option>
+    </select>
     <select id="category-filter">
       <option value="">All categories</option>
     </select>
@@ -313,6 +321,7 @@
     </select>
   </div>
   <ul id="events"></ul>
+  <button id="show-all-events" type="button"></button>
 
 <script>
 // date_text is a free-text string like "September 1, 2026",
@@ -326,6 +335,15 @@ const MONTHS = {
   aug: 7, august: 7, sep: 8, sept: 8, september: 8,
   oct: 9, october: 9, nov: 10, november: 10, dec: 11, december: 11,
 };
+
+// Distance arrives as free text ("0.4 miles SW") and is sometimes
+// missing entirely. Unknown distance sorts last but is never filtered
+// out — dropping an event because the scrape lacked a field would hide
+// real things with no way for the reader to tell.
+function eventMiles(event) {
+  const m = /([\d.]+)\s*miles?/i.exec(event.distance_from_downtown || '');
+  return m ? parseFloat(m[1]) : null;
+}
 
 function parseMonth(token) {
   const key = token.toLowerCase().replace(/\./g, '');
@@ -691,6 +709,9 @@ async function loadPlaces(weather) {
   }
 }
 
+const EVENTS_SHOWN = 6;
+let showAllEvents = false;
+
 async function main() {
   const res = await fetch('data/events.json');
   const data = await res.json();
@@ -698,6 +719,8 @@ async function main() {
   const list = document.getElementById('events');
   const filter = document.getElementById('category-filter');
   const dateFilter = document.getElementById('date-filter');
+  const eventDistance = document.getElementById('event-distance-filter');
+  const showAllEventsBtn = document.getElementById('show-all-events');
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const tomorrow = new Date(today);
@@ -764,6 +787,13 @@ async function main() {
   function applyFilters() {
     let events = data.items;
     if (filter.value) events = events.filter(e => e.category === filter.value);
+    if (eventDistance.value) {
+      const cap = Number(eventDistance.value);
+      events = events.filter(e => {
+        const miles = eventMiles(e);
+        return miles == null || miles <= cap;
+      });
+    }
     if (dateFilter.value === 'today') {
       events = events.filter(e => isEventInWindow(e.date_text, today, today));
     } else if (dateFilter.value === 'tomorrow') {
@@ -771,14 +801,39 @@ async function main() {
     } else if (dateFilter.value === 'week') {
       events = events.filter(e => isEventInWindow(e.date_text, today, endOfWeek));
     }
-    render(events);
+    // Nearest first, unknown distances last.
+    events = [...events].sort((a, b) => {
+      const am = eventMiles(a), bm = eventMiles(b);
+      if (am == null && bm == null) return 0;
+      if (am == null) return 1;
+      if (bm == null) return -1;
+      return am - bm;
+    });
+
+    const total = events.length;
+    showAllEventsBtn.classList.toggle('visible', total > EVENTS_SHOWN);
+    showAllEventsBtn.textContent = showAllEvents
+      ? 'Show fewer'
+      : `Show all ${total} events`;
+
+    render(showAllEvents ? events : events.slice(0, EVENTS_SHOWN));
     renderForecast(dateFilter.value);
   }
 
   applyFilters();
 
-  filter.addEventListener('change', applyFilters);
-  dateFilter.addEventListener('change', applyFilters);
+  // Any change to the question collapses the list back to the short answer.
+  for (const el of [filter, dateFilter, eventDistance]) {
+    el.addEventListener('change', () => {
+      showAllEvents = false;
+      applyFilters();
+    });
+  }
+
+  showAllEventsBtn.addEventListener('click', () => {
+    showAllEvents = !showAllEvents;
+    applyFilters();
+  });
 }
 
 function initThemeToggle() {
