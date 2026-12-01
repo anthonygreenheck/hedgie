@@ -5,6 +5,10 @@
 //
 // This does NOT call Gemini. Description generation is a separate step,
 // added once GEMINI_API_KEY is wired up.
+//
+// Runs once a day. The User-Agent says so and identifies the project, so
+// the site's operator can see exactly who is asking and block or contact
+// us if they would rather we did not.
 import { writeFile, mkdir } from "node:fs/promises";
 import * as cheerio from "cheerio";
 
@@ -15,7 +19,7 @@ import * as cheerio from "cheerio";
 // forever, with zero hardcoded month names.
 const SOURCE_URL = "https://www.events12.com/seattle/";
 
-const USER_AGENT = "HedgieBot/1.0 (+personal hobby project, monthly run)";
+const USER_AGENT = "HedgieBot/1.0 (+personal hobby project, one request per day)";
 
 // The site's own category taxonomy, from its filter checkboxes (e.g. class
 // "q7" on an <article> means the "music" filter applies to it). q20/q21/q22
