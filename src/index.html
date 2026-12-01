@@ -335,6 +335,31 @@
     color: var(--muted, #888);
     margin: -0.4rem 0 0.8rem;
   }
+  .kind {
+    font-size: 0.68rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.3rem;
+    margin-left: 0.4rem;
+    vertical-align: 0.1em;
+    background: var(--panel-bg);
+    color: var(--text-muted);
+  }
+  #meta {
+    margin: 0.9rem 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .group {
+    border-bottom: none;
+    padding: 1rem 0 0.2rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
   .empty {
     color: var(--text-muted);
     padding: 1rem 0;
@@ -362,9 +387,15 @@
   <section>
   <div class="section-head">
     <h2 class="section-title">Good today</h2>
-    <p class="section-note" id="places-note"></p>
+    <p class="section-note" id="feed-note"></p>
   </div>
-  <div class="controls" id="place-controls">
+  <div class="controls" id="feed-controls">
+    <select id="date-filter" aria-label="When">
+      <option value="today" selected>Today</option>
+      <option value="tomorrow">Tomorrow</option>
+      <option value="week">This week</option>
+      <option value="">This month</option>
+    </select>
     <select id="age-filter" aria-label="Age range">
       <option value="">Age</option>
       <option value="0-2">0-2</option>
@@ -385,37 +416,12 @@
       <option value="">Distance</option>
       <option value="3">&le;3 mi</option>
       <option value="6">&le;6 mi</option>
-      <option value="10">&le;10 mi</option>
-    </select>
-  </div>
-  <ul id="places"></ul>
-  <button id="show-all-places" type="button"></button>
-  </section>
-
-  <section>
-  <div class="section-head">
-    <h2 class="section-title">Events</h2>
-    <div id="meta">Loading&hellip;</div>
-  </div>
-  <div class="controls">
-    <select id="event-distance-filter" aria-label="Maximum distance">
-      <option value="">Distance</option>
-      <option value="3">&le;3 mi</option>
-      <option value="6">&le;6 mi</option>
       <option value="15">&le;15 mi</option>
     </select>
-    <select id="category-filter">
-      <option value="">Category</option>
-    </select>
-    <select id="date-filter">
-      <option value="today" selected>Today</option>
-      <option value="tomorrow">Tomorrow</option>
-      <option value="week">This week</option>
-      <option value="">This month</option>
-    </select>
   </div>
-  <ul id="events"></ul>
-  <button id="show-all-events" type="button"></button>
+  <ul id="feed"></ul>
+  <button id="show-all-feed" type="button"></button>
+  <p id="meta">Loading&hellip;</p>
   </section>
 
 <script>
@@ -649,13 +655,12 @@ function placeMatches(place, weather) {
 }
 
 let placesData = [];
+let eventsData = null;
 let weatherSummary = null;
 
 // Filters are a morning convenience, so remember them per browser.
-// Any storage failure (private window, blocked site data) just means
-// the filters start empty, which is a fine default.
-const FILTER_KEY = 'hedgie.place-filters';
-const FILTER_IDS = ['age-filter', 'cost-filter', 'setting-filter', 'distance-filter'];
+const FILTER_KEY = 'hedgie.filters';
+const FILTER_IDS = ['date-filter', 'age-filter', 'cost-filter', 'setting-filter', 'distance-filter'];
 
 function saveFilters() {
   try {
@@ -669,13 +674,13 @@ function restoreFilters() {
   try {
     const state = JSON.parse(localStorage.getItem(FILTER_KEY) || '{}');
     for (const id of FILTER_IDS) {
-      if (state[id]) document.getElementById(id).value = state[id];
+      if (state[id] != null) document.getElementById(id).value = state[id];
     }
   } catch {}
 }
 
-// Age bands match when they overlap the place's range at all — a 3-5
-// pick should still surface a spot listed for ages 0-8.
+// Age bands match on overlap — a 3-5 pick should still surface a spot
+// listed for ages 0-8.
 function ageMatches(place, band) {
   if (!band) return true;
   const [lo, hi] = band.split('-').map(Number);
@@ -683,16 +688,74 @@ function ageMatches(place, band) {
   return plo <= hi && phi >= lo;
 }
 
-// A busy dad wants an answer, not a catalogue. Show a handful and let
-// him ask for the rest.
-const PLACES_SHOWN = 6;
-let showAllPlaces = false;
+// A chip showing a value should look different from one showing a
+// prompt, or the row reads as five unused dropdowns.
+function markSetChips(ids) {
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('set', !!el.value && el.id !== 'date-filter');
+  }
+}
+
+const EVENTS_SHOWN = 6;
+const FALLBACK_SHOWN = 3;
+let showAllFeed = false;
+
+function filterValues() {
+  const get = id => document.getElementById(id).value;
+  return {
+    date: get('date-filter'),
+    age: get('age-filter'),
+    cost: get('cost-filter'),
+    setting: get('setting-filter'),
+    distance: get('distance-filter'),
+  };
+}
+
+function dateWindow(range) {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
+  const endOfWeek = new Date(today); endOfWeek.setDate(today.getDate() + (6 - today.getDay()));
+  if (range === 'today') return [today, today];
+  if (range === 'tomorrow') return [tomorrow, tomorrow];
+  if (range === 'week') return [today, endOfWeek];
+  return null;
+}
+
+function selectedEvents(f) {
+  if (!eventsData) return [];
+  let events = eventsData.items;
+  const window = dateWindow(f.date);
+  if (window) events = events.filter(e => isEventInWindow(e.date_text, window[0], window[1]));
+  if (f.cost === 'free') events = events.filter(e => e.is_free);
+  if (f.distance) {
+    const cap = Number(f.distance);
+    // Unknown distance is never filtered out — hiding an event because
+    // the scrape lacked a field would be a silent lie.
+    events = events.filter(e => { const m = eventMiles(e); return m == null || m <= cap; });
+  }
+  return [...events].sort((a, b) => {
+    const am = eventMiles(a), bm = eventMiles(b);
+    if (am == null && bm == null) return 0;
+    if (am == null) return 1;
+    if (bm == null) return -1;
+    return am - bm;
+  });
+}
+
+function selectedPlaces(f) {
+  let places = placesData.filter(p => placeMatches(p, weatherSummary));
+  if (f.age) places = places.filter(p => ageMatches(p, f.age));
+  if (f.cost === 'free') places = places.filter(p => p.is_free);
+  if (f.setting === 'indoor') places = places.filter(p => p.indoor);
+  if (f.setting === 'outdoor') places = places.filter(p => !p.indoor);
+  if (f.distance) places = places.filter(p => p.miles <= Number(f.distance));
+  return [...places].sort((a, b) => (a.miles || 0) - (b.miles || 0));
+}
 
 // The constraint is that a pin opens whatever maps app the device
-// already uses — not that it opens Google's. Apple platforms get
-// maps.apple.com, which hands off to Apple Maps; everything else gets
-// a Google query URL, which Android hands to Google Maps and desktop
-// opens in a tab. No API, no embed, no key.
+// already uses — not that it opens Google's.
 function mapsUrl(query) {
   const q = encodeURIComponent(query);
   const isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
@@ -701,267 +764,174 @@ function mapsUrl(query) {
     : `https://maps.google.com/?q=${q}`;
 }
 
-// A chip showing a value should look different from one showing a
-// prompt, or the row reads as four unused dropdowns.
-function markSetChips(ids) {
-  for (const id of ids) {
-    const el = document.getElementById(id);
-    if (el) el.classList.toggle('set', !!el.value);
+function row({ href, name, kind, free, facts, description }) {
+  const li = document.createElement('li');
+
+  const link = document.createElement('a');
+  link.className = 'name';
+  link.href = href || '#';
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = name;
+  li.appendChild(link);
+
+  if (free) {
+    const tag = document.createElement('span');
+    tag.className = 'free';
+    tag.textContent = 'FREE';
+    li.appendChild(tag);
   }
+  if (kind) {
+    const tag = document.createElement('span');
+    tag.className = 'kind';
+    tag.textContent = kind;
+    li.appendChild(tag);
+  }
+
+  const factsEl = document.createElement('div');
+  factsEl.className = 'facts';
+  factsEl.textContent = facts;
+  li.appendChild(factsEl);
+
+  if (description) {
+    const desc = document.createElement('div');
+    desc.className = 'description';
+    desc.textContent = description;
+    li.appendChild(desc);
+  }
+  return li;
 }
 
-function renderPlaces() {
-  const list = document.getElementById('places');
-  const showAllBtn = document.getElementById('show-all-places');
-  const note = document.getElementById('places-note');
-  const age = document.getElementById('age-filter').value;
-  const cost = document.getElementById('cost-filter').value;
-  const setting = document.getElementById('setting-filter').value;
-  const distance = document.getElementById('distance-filter').value;
+function eventRow(e) {
+  const miles = eventMiles(e);
+  return row({
+    href: e.source_url,
+    name: e.name,
+    free: e.is_free,
+    facts: [e.date_text, [e.neighborhood, miles != null ? `${miles} mi` : null].filter(Boolean).join(' — ')]
+      .filter(Boolean).join(' \u00b7 '),
+    description: e.description,
+  });
+}
+
+function placeRow(p) {
+  const [lo, hi] = p.ages || [];
+  // No FREE badge here: nearly everything in the fallback is free, so
+  // the badge is noise rather than signal.
+  return row({
+    href: mapsUrl(p.maps_query),
+    name: p.name,
+    facts: [
+      [p.neighborhood, p.miles != null ? `${p.miles} mi` : null].filter(Boolean).join(' — '),
+      p.indoor ? 'indoor' : 'outdoor',
+      lo != null ? `ages ${lo}-${hi}` : null,
+    ].filter(Boolean).join(' \u00b7 '),
+    description: p.description,
+  });
+}
+
+function groupHeading(text) {
+  const li = document.createElement('li');
+  li.className = 'group';
+  li.textContent = text;
+  return li;
+}
+
+// Events lead because they are the part that is actually happening
+// today. The curated places are a safety net for when nothing is on —
+// a library is a fine answer, but it is not news, and it should not be
+// what greets you every morning.
+function renderFeed() {
+  const list = document.getElementById('feed');
+  const note = document.getElementById('feed-note');
+  const btn = document.getElementById('show-all-feed');
+  if (!list) return;
 
   markSetChips(FILTER_IDS);
+  const f = filterValues();
+  const events = selectedEvents(f);
+  const places = selectedPlaces(f);
 
-  let places = placesData.filter(p => placeMatches(p, weatherSummary));
-  if (age) places = places.filter(p => ageMatches(p, age));
-  if (cost === 'free') places = places.filter(p => p.is_free);
-  if (setting === 'indoor') places = places.filter(p => p.indoor);
-  if (setting === 'outdoor') places = places.filter(p => !p.indoor);
-  if (distance) places = places.filter(p => p.miles <= Number(distance));
+  // When plenty is on, the fallback shrinks to a short tail.
+  const fallbackCount = events.length === 0
+    ? Math.min(places.length, EVENTS_SHOWN)
+    : FALLBACK_SHOWN;
 
-  // Nearest first — distance is the main cost of a last-minute outing.
-  places = [...places].sort((a, b) => (a.miles || 0) - (b.miles || 0));
+  const shownEvents = showAllFeed ? events : events.slice(0, EVENTS_SHOWN);
+  const shownPlaces = showAllFeed ? places : places.slice(0, fallbackCount);
 
-  // On an indoor day, lead with the indoor options.
-  if (weatherSummary && !weatherSummary.isOutdoorWeather && !setting) {
-    places = [...places.filter(p => p.indoor), ...places.filter(p => !p.indoor)];
-  }
+  list.innerHTML = '';
 
-  const total = places.length;
-  const hidden = Math.max(0, total - PLACES_SHOWN);
-  if (!showAllPlaces) places = places.slice(0, PLACES_SHOWN);
-
-  showAllBtn.classList.toggle('visible', hidden > 0);
-  showAllBtn.textContent = showAllPlaces
-    ? 'Show fewer'
-    : `Show all ${total} spots`;
-
-  const filtered = age || cost || setting || distance;
-
-  // An empty result belongs where the results would have been, not
-  // squeezed into the count beside the heading.
-  if (!places.length) {
-    note.textContent = '';
-    showAllBtn.classList.remove('visible');
+  if (!events.length && !places.length) {
     const li = document.createElement('li');
     li.className = 'empty';
-    li.textContent = filtered
-      ? 'Nothing matches those filters today. Try widening them.'
-      : 'Nothing outdoors suits today\u2019s weather.';
-    list.innerHTML = '';
+    li.textContent = 'Nothing matches those filters. Try widening them.';
     list.appendChild(li);
+    note.textContent = '';
+    btn.classList.remove('visible');
     return;
   }
 
-  // The weather pill already states the verdict; this is just a count.
-  note.textContent = total > places.length
-    ? `${places.length} of ${total}`
-    : `${places.length} ${places.length === 1 ? 'spot' : 'spots'}`;
-
-  {
-    list.innerHTML = '';
-    for (const place of places) {
-      const li = document.createElement('li');
-
-      const link = document.createElement('a');
-      link.className = 'name';
-      link.href = mapsUrl(place.maps_query);
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.textContent = place.name;
-      li.appendChild(link);
-
-      if (place.is_free) {
-        const free = document.createElement('span');
-        free.className = 'free';
-        free.textContent = 'FREE';
-        li.appendChild(free);
-      }
-
-      const facts = document.createElement('div');
-      facts.className = 'facts';
-      const [lo, hi] = place.ages || [];
-      const miles = place.miles != null ? `${place.miles} mi` : null;
-      facts.textContent = [
-        [place.neighborhood, miles].filter(Boolean).join(' — '),
-        place.indoor ? 'indoor' : 'outdoor',
-        lo != null ? `ages ${lo}-${hi}` : null,
-      ].filter(Boolean).join(' \u00b7 ');
-      li.appendChild(facts);
-
-      if (place.description) {
-        const desc = document.createElement('div');
-        desc.className = 'description';
-        desc.textContent = place.description;
-        li.appendChild(desc);
-      }
-
-      list.appendChild(li);
-    }
+  if (shownEvents.length) {
+    for (const e of shownEvents) list.appendChild(eventRow(e));
   }
+
+  if (shownPlaces.length) {
+    list.appendChild(groupHeading(
+      events.length ? 'Or somewhere that is always here' : 'Nothing scheduled — these are always here'
+    ));
+    for (const p of shownPlaces) list.appendChild(placeRow(p));
+  }
+
+  note.textContent = events.length
+    ? `${events.length} on ${f.date === 'today' ? 'today' : 'then'}`
+    : 'nothing scheduled';
+
+  const more = (events.length - shownEvents.length) + (places.length - shownPlaces.length);
+  btn.classList.toggle('visible', more > 0 || showAllFeed);
+  btn.textContent = showAllFeed ? 'Show fewer' : `Show all ${events.length + places.length}`;
+
+  renderForecast(f.date);
 }
 
-async function loadPlaces(weather) {
+async function loadFeed(weather) {
   weatherSummary = weather;
+  const meta = document.getElementById('meta');
+
   try {
-    const res = await fetch('data/places.json');
-    const data = await res.json();
-    placesData = data.items;
+    const [placesRes, eventsRes] = await Promise.all([
+      fetch('data/places.json'),
+      fetch('data/events.json'),
+    ]);
+    placesData = (await placesRes.json()).items;
+    eventsData = await eventsRes.json();
+
+    const eventAge = daysSince(eventsData.generated_at);
+    meta.textContent = `${eventsData.items.length} events · updated ${describeAge(eventsData.generated_at)}`;
+    if (eventAge != null && eventAge > 35) {
+      meta.classList.add('stale');
+      meta.textContent += ' · may be out of date';
+    }
 
     restoreFilters();
-    document.getElementById('show-all-places').addEventListener('click', () => {
-      showAllPlaces = !showAllPlaces;
-      renderPlaces();
-    });
     for (const id of FILTER_IDS) {
       document.getElementById(id).addEventListener('change', () => {
         saveFilters();
-        showAllPlaces = false;
-        renderPlaces();
+        showAllFeed = false;
+        renderFeed();
       });
     }
-    renderPlaces();
-  } catch {
-    document.getElementById('places-note').textContent = 'Places are unavailable right now.';
+    document.getElementById('show-all-feed').addEventListener('click', () => {
+      showAllFeed = !showAllFeed;
+      renderFeed();
+    });
+
+    renderFeed();
+  } catch (err) {
+    meta.textContent = 'Could not load today\u2019s data: ' + err.message;
   }
 }
 
-const EVENTS_SHOWN = 6;
-let showAllEvents = false;
-
-async function main() {
-  const res = await fetch('data/events.json');
-  const data = await res.json();
-  const meta = document.getElementById('meta');
-  const list = document.getElementById('events');
-  const filter = document.getElementById('category-filter');
-  const dateFilter = document.getElementById('date-filter');
-  const eventDistance = document.getElementById('event-distance-filter');
-  const showAllEventsBtn = document.getElementById('show-all-events');
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const tomorrow = new Date(today);
-  tomorrow.setDate(today.getDate() + 1);
-  // "This week" = today through the coming Saturday (weeks run Sun–Sat),
-  // i.e. the rest of the current calendar week, not days already past.
-  const endOfWeek = new Date(today);
-  endOfWeek.setDate(today.getDate() + (6 - today.getDay()));
-
-  // Events refresh monthly, so a few weeks is normal; past ~5 weeks
-  // means a run was missed and the list should not be trusted as-is.
-  const eventAge = daysSince(data.generated_at);
-  meta.textContent = `${data.items.length} events · updated ${describeAge(data.generated_at)}`;
-  if (eventAge != null && eventAge > 35) {
-    meta.classList.add('stale');
-    meta.textContent += ' · may be out of date';
-  }
-
-  const categories = [...new Set(data.items.map(e => e.category).filter(Boolean))].sort();
-  for (const cat of categories) {
-    const opt = document.createElement('option');
-    opt.value = cat;
-    opt.textContent = cat;
-    filter.appendChild(opt);
-  }
-
-  function render(events) {
-    list.innerHTML = '';
-    for (const event of events) {
-      const li = document.createElement('li');
-
-      const link = document.createElement('a');
-      link.className = 'name';
-      link.href = event.source_url || '#';
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.textContent = event.name;
-      li.appendChild(link);
-
-      if (event.is_free) {
-        const free = document.createElement('span');
-        free.className = 'free';
-        free.textContent = 'FREE';
-        li.appendChild(free);
-      }
-
-      const facts = document.createElement('div');
-      facts.className = 'facts';
-      const location = [event.neighborhood, event.distance_from_downtown].filter(Boolean).join(' — ');
-      facts.textContent = [event.date_text, location, event.category].filter(Boolean).join(' · ');
-      li.appendChild(facts);
-
-      if (event.description) {
-        const desc = document.createElement('div');
-        desc.className = 'description';
-        desc.textContent = event.description;
-        li.appendChild(desc);
-      }
-
-      list.appendChild(li);
-    }
-  }
-
-  function applyFilters() {
-    markSetChips(['category-filter', 'event-distance-filter']);
-    let events = data.items;
-    if (filter.value) events = events.filter(e => e.category === filter.value);
-    if (eventDistance.value) {
-      const cap = Number(eventDistance.value);
-      events = events.filter(e => {
-        const miles = eventMiles(e);
-        return miles == null || miles <= cap;
-      });
-    }
-    if (dateFilter.value === 'today') {
-      events = events.filter(e => isEventInWindow(e.date_text, today, today));
-    } else if (dateFilter.value === 'tomorrow') {
-      events = events.filter(e => isEventInWindow(e.date_text, tomorrow, tomorrow));
-    } else if (dateFilter.value === 'week') {
-      events = events.filter(e => isEventInWindow(e.date_text, today, endOfWeek));
-    }
-    // Nearest first, unknown distances last.
-    events = [...events].sort((a, b) => {
-      const am = eventMiles(a), bm = eventMiles(b);
-      if (am == null && bm == null) return 0;
-      if (am == null) return 1;
-      if (bm == null) return -1;
-      return am - bm;
-    });
-
-    const total = events.length;
-    showAllEventsBtn.classList.toggle('visible', total > EVENTS_SHOWN);
-    showAllEventsBtn.textContent = showAllEvents
-      ? 'Show fewer'
-      : `Show all ${total} events`;
-
-    render(showAllEvents ? events : events.slice(0, EVENTS_SHOWN));
-    renderForecast(dateFilter.value);
-  }
-
-  applyFilters();
-
-  // Any change to the question collapses the list back to the short answer.
-  for (const el of [filter, dateFilter, eventDistance]) {
-    el.addEventListener('change', () => {
-      showAllEvents = false;
-      applyFilters();
-    });
-  }
-
-  showAllEventsBtn.addEventListener('click', () => {
-    showAllEvents = !showAllEvents;
-    applyFilters();
-  });
-}
 
 function initThemeToggle() {
   const button = document.getElementById('theme-toggle');
@@ -1021,10 +991,7 @@ function initStickyControls() {
 
 initStickyControls();
 initThemeToggle();
-loadWeather().then(loadPlaces);
-main().catch(err => {
-  document.getElementById('meta').textContent = 'Failed to load events: ' + err.message;
-});
+loadWeather().then(loadFeed);
 </script>
 </body>
 </html>
