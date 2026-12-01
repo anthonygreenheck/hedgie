@@ -1745,6 +1745,16 @@ async function loadFeed(weather) {
           happeningNow = false;
           document.getElementById('happening-now').setAttribute('aria-pressed', 'false');
         }
+        // Picking "Pick a date…" straight from the dropdown (rather than
+        // via the 📅 button) still needs to open the native calendar —
+        // otherwise the option sets the filter with no way to act on it.
+        if (id === 'date-filter' && document.getElementById('date-filter').value === 'pick') {
+          const picker = document.getElementById('date-picker');
+          if (!picker.value) picker.value = localDateKey();
+          if (typeof picker.showPicker === 'function') {
+            try { picker.showPicker(); } catch {}
+          }
+        }
         saveFilters();
         renderFeed();
       });

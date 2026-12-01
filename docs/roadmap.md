@@ -40,5 +40,6 @@ Removed again after trying them: swipe gestures, the age filter, the indoor/outd
 
 ## Shipped
 
+- **2026-12-01 — Fixed: picking "Pick a date…" from the dropdown did nothing in Chrome.** Choosing that option directly (instead of tapping the 📅 button) set the filter to `pick` but never gave the hidden date input a value or opened the native calendar, so there was no way to actually pick a date. The `date-filter` change handler now opens the picker itself.
 - **2026-11-30 — The site is live.** GitHub Pages was never enabled, so `deploy.yml` had failed every day since at least Nov 26. Repo made public, Pages enabled with the Actions build source, first successful deploy. <https://anthonygreenheck.github.io/hedgie/>
 - **2026-09-09 — Team automation scaffolding.** `CLAUDE.md`, three scheduled workflows, `ci-checks.yml`, starter docs.
