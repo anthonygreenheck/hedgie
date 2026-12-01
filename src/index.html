@@ -335,8 +335,13 @@
     color: var(--muted, #888);
     margin: -0.4rem 0 0.8rem;
   }
+  .kind.fleeting {
+    background: var(--mood-outdoor-bg);
+    color: var(--mood-outdoor-fg);
+  }
   .kind {
     font-size: 0.68rem;
+    white-space: nowrap;
     font-weight: bold;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -783,7 +788,7 @@ function row({ href, name, kind, free, facts, description }) {
   }
   if (kind) {
     const tag = document.createElement('span');
-    tag.className = 'kind';
+    tag.className = 'kind fleeting';
     tag.textContent = kind;
     li.appendChild(tag);
   }
@@ -802,12 +807,41 @@ function row({ href, name, kind, free, facts, description }) {
   return li;
 }
 
+// A six-week light display and a one-afternoon festival are both "on
+// today", but only one of them is a reason to move. Flag the fleeting
+// ones rather than reordering: a long run can still be the right
+// outing, it just is not news.
+function fleetingTag(dateText) {
+  const info = parseDateInfo(dateText);
+  if (!info) return null;
+
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const endOfWeekend = new Date(today);
+  // Weeks run Sun-Sat; the coming weekend ends on Saturday.
+  endOfWeekend.setDate(today.getDate() + (6 - today.getDay()));
+
+  if (info.type === 'discrete') {
+    const upcoming = info.dates.filter(d => d >= today);
+    if (!upcoming.length) return null;
+    if (upcoming.length === 1 && upcoming[0].getTime() === today.getTime()) return 'today only';
+    return upcoming.every(d => d <= endOfWeekend) ? 'this weekend' : null;
+  }
+
+  const days = Math.round((info.end - info.start) / 86400000) + 1;
+  if (days <= 1) return info.start.getTime() === today.getTime() ? 'today only' : 'one day';
+  if (info.end <= endOfWeekend) return 'ends soon';
+  if (days <= 3) return 'ends soon';
+  return null;
+}
+
 function eventRow(e) {
   const miles = eventMiles(e);
   return row({
     href: e.source_url,
     name: e.name,
     free: e.is_free,
+    kind: fleetingTag(e.date_text),
     facts: [e.date_text, [e.neighborhood, miles != null ? `${miles} mi` : null].filter(Boolean).join(' — ')]
       .filter(Boolean).join(' \u00b7 '),
     description: e.description,
