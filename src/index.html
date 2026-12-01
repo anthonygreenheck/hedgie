@@ -1024,8 +1024,15 @@ function renderForecast(range) {
     const [from, to] = weekendRange(new Date(new Date().setHours(0, 0, 0, 0)));
     const fromKey = localDateKey(from), toKey = localDateKey(to);
     days = forecastDays.filter(d => d.date >= fromKey && d.date <= toKey);
+  } else if (range === 'today' || range === 'tomorrow') {
+    // Only the day that was asked for. "tomorrow: 2" used to show today
+    // alongside it, so asking for tomorrow answered with today first.
+    const day = new Date();
+    if (range === 'tomorrow') day.setDate(day.getDate() + 1);
+    const key = localDateKey(day);
+    days = forecastDays.filter(d => d.date === key);
   } else {
-    const counts = { today: 1, tomorrow: 2, week: 7, '': forecastDays.length };
+    const counts = { week: 7, '': forecastDays.length };
     const count = counts[range] != null ? counts[range] : forecastDays.length;
     days = forecastDays.slice(0, count);
   }
