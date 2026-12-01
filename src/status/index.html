@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hedgie · status</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fff; --text: #222; --muted: #666; --border: #ddd;
+    --ok: #1a7f37; --warn: #b4690e; --bad: #b42318; --panel: #fafafa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141414; --text: #eee; --muted: #999; --border: #333;
+      --ok: #4ac26b; --warn: #e3a008; --bad: #f97066; --panel: #1d1d1d;
+    }
+  }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, sans-serif;
+    margin: 0 auto; padding: 1.5rem 1rem; max-width: 46rem;
+  }
+  h1 { font-size: 1.3rem; margin: 0 0 0.2rem; }
+  .sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 1.5rem; }
+  .feed {
+    border: 1px solid var(--border); border-radius: 0.6rem;
+    background: var(--panel); padding: 0.9rem 1rem; margin-bottom: 0.8rem;
+  }
+  .feed h2 { font-size: 1rem; margin: 0 0 0.4rem; display: flex; align-items: center; gap: 0.5rem; }
+  .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; flex: none; }
+  .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); }
+  .row { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; padding: 0.15rem 0; }
+  .row span:last-child { color: var(--muted); text-align: right; }
+  .verdict { margin-top: 0.5rem; font-size: 0.9rem; }
+  .verdict.ok { color: var(--ok); } .verdict.warn { color: var(--warn); } .verdict.bad { color: var(--bad); }
+  a { color: inherit; }
+  footer { margin-top: 1.5rem; font-size: 0.85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+  <h1>Hedgie status</h1>
+  <p class="sub">Freshness of the JSON the site reads. Not linked from the app.</p>
+  <div id="feeds"></div>
+  <footer><a href="../">&larr; Back to Hedgie</a></footer>
+<script>
+// Each feed declares the cadence it is supposed to keep, so "late" is
+// judged against that rather than one global number. Thresholds match
+// the ones the main page uses.
+const FEEDS = [
+  { file: 'weather.json', label: 'Weather', cadence: 'Daily', warnHours: 30, badHours: 72 },
+  { file: 'events.json', label: 'Events', cadence: 'Monthly (1st)', warnHours: 35 * 24, badHours: 60 * 24 },
+  { file: 'places.json', label: 'Places', cadence: 'Curated — changes by hand', warnHours: Infinity, badHours: Infinity },
+];
+
+function hoursSince(iso) {
+  const t = new Date(iso);
+  return isNaN(t) ? null : (Date.now() - t.getTime()) / 3600000;
+}
+
+function describeAge(hours) {
+  if (hours == null) return 'unknown';
+  if (hours < 1) return 'just now';
+  if (hours < 24) return `${Math.floor(hours)}h ago`;
+  const days = Math.floor(hours / 24);
+  return days === 1 ? 'yesterday' : `${days} days ago`;
+}
+
+async function render() {
+  const root = document.getElementById('feeds');
+  for (const feed of FEEDS) {
+    const el = document.createElement('div');
+    el.className = 'feed';
+    let dot = 'bad', verdict = 'bad', message = 'Could not be loaded.';
+    let rows = '';
+
+    try {
+      const res = await fetch(`../data/${feed.file}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const hours = hoursSince(data.generated_at);
+      const count = Array.isArray(data.items) ? data.items.length : 0;
+
+      if (hours == null) { dot = 'warn'; verdict = 'warn'; message = 'No usable timestamp.'; }
+      else if (hours > feed.badHours) { dot = 'bad'; verdict = 'bad'; message = 'Overdue — a scheduled run has probably failed.'; }
+      else if (hours > feed.warnHours) { dot = 'warn'; verdict = 'warn'; message = 'Later than expected for this cadence.'; }
+      else { dot = 'ok'; verdict = 'ok'; message = 'Fresh for its cadence.'; }
+
+      rows =
+        `<div class="row"><span>Last updated</span><span>${describeAge(hours)}</span></div>` +
+        `<div class="row"><span>Timestamp</span><span>${data.generated_at || '—'}</span></div>` +
+        `<div class="row"><span>Items</span><span>${count}</span></div>` +
+        `<div class="row"><span>Source</span><span>${data.source || '—'}</span></div>` +
+        `<div class="row"><span>Reported status</span><span>${data.status || '—'}</span></div>` +
+        `<div class="row"><span>Expected cadence</span><span>${feed.cadence}</span></div>`;
+    } catch (err) {
+      rows = `<div class="row"><span>Error</span><span>${err.message}</span></div>`;
+    }
+
+    el.innerHTML =
+      `<h2><span class="dot ${dot}"></span>${feed.label}</h2>${rows}` +
+      `<div class="verdict ${verdict}">${message}</div>`;
+    root.appendChild(el);
+  }
+}
+
+render();
+</script>
+</body>
+</html>
