@@ -64,11 +64,17 @@
     margin: 0 auto;
   }
   h1 {
-    font-size: 1.4rem;
-    margin: 0.5rem 0 0.25rem;
+    font-size: 1.25rem;
+    margin: 0.4rem 0 0.6rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
+  }
+  h1 .where {
+    font-size: 0.85rem;
+    font-weight: normal;
+    color: var(--text-muted);
+    margin-left: 0.45rem;
   }
   #theme-toggle {
     font-size: 1rem;
@@ -91,7 +97,7 @@
     padding: 0;
   }
   li {
-    padding: 0.75rem 0;
+    padding: 0.6rem 0;
     border-bottom: 1px solid var(--border);
   }
   .name {
@@ -111,14 +117,44 @@
     margin: 0.2rem 0;
   }
   .description {
-    margin: 0.3rem 0 0;
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    color: var(--facts-text);
   }
   .controls {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
+    gap: 0.3rem;
+    margin-bottom: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .controls::-webkit-scrollbar {
+    display: none;
+  }
+  .controls select {
+    flex: none;
+    min-height: 44px;
+    padding: 0 1.45rem 0 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--panel-bg);
+    color: inherit;
+    font-size: 0.85rem;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23999' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.6rem center;
+    background-size: 0.6rem;
+  }
+  /* An active filter should look active — the chip carries its value. */
+  .controls select.set {
+    border-color: var(--link);
+    color: var(--link);
+    font-weight: 600;
   }
   select {
     font-size: 1rem;
@@ -133,9 +169,9 @@
   #weather {
     display: none;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.6rem 0.8rem;
-    margin-bottom: 1rem;
+    gap: 0.6rem;
+    padding: 0.5rem 0.7rem;
+    margin-bottom: 0.2rem;
     background: var(--panel-bg);
     border-radius: 0.5rem;
   }
@@ -147,10 +183,11 @@
     line-height: 1;
   }
   #weather .temp {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     font-weight: bold;
   }
   #weather .details {
+    display: inline;
     font-size: 0.8rem;
     color: var(--text-muted);
   }
@@ -196,11 +233,44 @@
   }
   #mood-label {
     display: none;
-    font-size: 1.2rem;
+    font-size: 0.78rem;
     font-weight: bold;
-    padding: 0.5rem 0.8rem;
-    border-radius: 0.5rem;
-    margin-bottom: 0.75rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  #mood-label.loaded {
+    display: inline-block;
+  }
+  .wx {
+    min-width: 0;
+    flex: 1;
+  }
+  .wx-top {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 1.1rem 0 0.45rem;
+  }
+  .section-head .section-title {
+    margin: 0;
+  }
+  .section-head .section-title {
+    flex: none;
+  }
+  .section-head .section-note {
+    margin: 0;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   #mood-label.loaded {
     display: block;
@@ -256,62 +326,73 @@
     color: var(--muted, #888);
     margin: -0.4rem 0 0.8rem;
   }
+  .empty {
+    color: var(--text-muted);
+    padding: 1rem 0;
+    border-bottom: none;
+  }
   .ages {
     white-space: nowrap;
   }
 </style>
 </head>
 <body>
-  <h1>Hedgie <button id="theme-toggle" type="button" aria-label="Toggle dark mode"></button></h1>
-  <p class="subtitle">Seattle &middot; plan the best day with your kids</p>
-  <div id="mood-label"></div>
+  <h1><span>Hedgie <span class="where">Seattle</span></span><button id="theme-toggle" type="button" aria-label="Toggle dark mode"></button></h1>
   <div id="weather">
     <span class="icon"></span>
-    <div>
-      <span class="temp"></span> <span class="condition"></span> <span class="aqi"></span>
+    <div class="wx">
+      <div class="wx-top">
+        <span class="temp"></span> <span class="condition"></span>
+        <span id="mood-label"></span>
+      </div>
       <div class="details"></div>
+      <span class="aqi"></span>
     </div>
   </div>
   <div id="forecast"></div>
-  <h2 class="section-title">Good today</h2>
+  <div class="section-head">
+    <h2 class="section-title">Good today</h2>
+    <p class="section-note" id="places-note"></p>
+  </div>
   <div class="controls" id="place-controls">
     <select id="age-filter" aria-label="Age range">
-      <option value="">Any age</option>
-      <option value="0-2">Ages 0-2</option>
-      <option value="3-5">Ages 3-5</option>
-      <option value="6-9">Ages 6-9</option>
-      <option value="10-12">Ages 10-12</option>
+      <option value="">Age</option>
+      <option value="0-2">0-2</option>
+      <option value="3-5">3-5</option>
+      <option value="6-9">6-9</option>
+      <option value="10-12">10-12</option>
     </select>
     <select id="cost-filter" aria-label="Cost">
-      <option value="">Free or paid</option>
-      <option value="free">Free only</option>
+      <option value="">Cost</option>
+      <option value="free">Free</option>
     </select>
     <select id="setting-filter" aria-label="Indoor or outdoor">
-      <option value="">Indoor or outdoor</option>
+      <option value="">Where</option>
       <option value="indoor">Indoor</option>
       <option value="outdoor">Outdoor</option>
     </select>
     <select id="distance-filter" aria-label="Maximum distance">
-      <option value="">Any distance</option>
-      <option value="3">Within 3 miles</option>
-      <option value="6">Within 6 miles</option>
-      <option value="10">Within 10 miles</option>
+      <option value="">Distance</option>
+      <option value="3">&le;3 mi</option>
+      <option value="6">&le;6 mi</option>
+      <option value="10">&le;10 mi</option>
     </select>
   </div>
-  <p class="section-note" id="places-note"></p>
   <ul id="places"></ul>
   <button id="show-all-places" type="button"></button>
-  <h2 class="section-title">Events</h2>
-  <div id="meta">Loading&hellip;</div>
+  <div class="section-head">
+    <h2 class="section-title">Events</h2>
+    <div id="meta">Loading&hellip;</div>
+  </div>
   <div class="controls">
     <select id="event-distance-filter" aria-label="Maximum distance">
-      <option value="">Any distance</option>
-      <option value="3">Within 3 miles</option>
-      <option value="6">Within 6 miles</option>
-      <option value="15">Within 15 miles</option>
+      <option value="">Distance</option>
+      <option value="3">&le;3 mi</option>
+      <option value="6">&le;6 mi</option>
+      <option value="15">&le;15 mi</option>
     </select>
     <select id="category-filter">
-      <option value="">All categories</option>
+      <option value="">Category</option>
     </select>
     <select id="date-filter">
       <option value="today" selected>Today</option>
@@ -471,7 +552,7 @@ async function loadWeather() {
     weatherEl.querySelector('.condition').textContent = today.condition;
 
     const aqiEl = weatherEl.querySelector('.aqi');
-    if (today.aqi != null) {
+    if (today.aqi != null && today.aqi_category && today.aqi_category !== 'Good') {
       const colors = AQI_COLORS[today.aqi_category] || { bg: '#eee', fg: '#333' };
       aqiEl.textContent = `AQI ${today.aqi} · ${today.aqi_category}`;
       aqiEl.style.background = colors.bg;
@@ -479,8 +560,8 @@ async function loadWeather() {
     }
 
     weatherEl.querySelector('.details').textContent =
-      `High ${Math.round(today.high_f)}° · Low ${Math.round(today.low_f)}° · ` +
-      `${today.precipitation_probability_max}% chance of rain`;
+      `H ${Math.round(today.high_f)}° · L ${Math.round(today.low_f)}° · ` +
+      `${today.precipitation_probability_max}% rain`;
     weatherEl.classList.add('loaded');
 
     const RAINY_ICONS = ['🌧️', '🌦️', '🌨️', '⛈️'];
@@ -488,7 +569,7 @@ async function loadWeather() {
     const isOutdoorWeather = !RAINY_ICONS.includes(today.icon) && today.high_f >= TOO_COLD_F;
 
     const moodEl = document.getElementById('mood-label');
-    moodEl.textContent = isOutdoorWeather ? 'Outdoor play day! ☀️' : "Let's play inside! 🏠";
+    moodEl.textContent = isOutdoorWeather ? '☀️ Outdoor day' : '🏠 Indoor day';
     moodEl.classList.add('loaded', isOutdoorWeather ? 'outdoor' : 'indoor');
 
     forecastDays = data.items;
@@ -606,6 +687,15 @@ function mapsUrl(query) {
     : `https://maps.google.com/?q=${q}`;
 }
 
+// A chip showing a value should look different from one showing a
+// prompt, or the row reads as four unused dropdowns.
+function markSetChips(ids) {
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('set', !!el.value);
+  }
+}
+
 function renderPlaces() {
   const list = document.getElementById('places');
   const showAllBtn = document.getElementById('show-all-places');
@@ -614,6 +704,8 @@ function renderPlaces() {
   const cost = document.getElementById('cost-filter').value;
   const setting = document.getElementById('setting-filter').value;
   const distance = document.getElementById('distance-filter').value;
+
+  markSetChips(FILTER_IDS);
 
   let places = placesData.filter(p => placeMatches(p, weatherSummary));
   if (age) places = places.filter(p => ageMatches(p, age));
@@ -640,18 +732,26 @@ function renderPlaces() {
     : `Show all ${total} spots`;
 
   const filtered = age || cost || setting || distance;
+
+  // An empty result belongs where the results would have been, not
+  // squeezed into the count beside the heading.
   if (!places.length) {
-    note.textContent = filtered
-      ? 'Nothing matches those filters today — try widening them.'
-      : 'Nothing fits today\u2019s weather.';
-  } else if (weatherSummary) {
-    const n = `${places.length} ${places.length === 1 ? 'spot' : 'spots'}`;
-    note.textContent = weatherSummary.isOutdoorWeather
-      ? `${n} that suit today\u2019s weather`
-      : `${n} that work in this weather \u2014 indoor first`;
-  } else {
-    note.textContent = `${places.length} ${places.length === 1 ? 'spot' : 'spots'}`;
+    note.textContent = '';
+    showAllBtn.classList.remove('visible');
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = filtered
+      ? 'Nothing matches those filters today. Try widening them.'
+      : 'Nothing outdoors suits today\u2019s weather.';
+    list.innerHTML = '';
+    list.appendChild(li);
+    return;
   }
+
+  // The weather pill already states the verdict; this is just a count.
+  note.textContent = total > places.length
+    ? `${places.length} of ${total}`
+    : `${places.length} ${places.length === 1 ? 'spot' : 'spots'}`;
 
   {
     list.innerHTML = '';
@@ -676,11 +776,11 @@ function renderPlaces() {
       const facts = document.createElement('div');
       facts.className = 'facts';
       const [lo, hi] = place.ages || [];
+      const miles = place.miles != null ? `${place.miles} mi` : null;
       facts.textContent = [
-        [place.neighborhood, place.distance_from_downtown].filter(Boolean).join(' — '),
+        [place.neighborhood, miles].filter(Boolean).join(' — '),
         place.indoor ? 'indoor' : 'outdoor',
         lo != null ? `ages ${lo}-${hi}` : null,
-        place.category,
       ].filter(Boolean).join(' \u00b7 ');
       li.appendChild(facts);
 
@@ -797,6 +897,7 @@ async function main() {
   }
 
   function applyFilters() {
+    markSetChips(['category-filter', 'event-distance-filter']);
     let events = data.items;
     if (filter.value) events = events.filter(e => e.category === filter.value);
     if (eventDistance.value) {
