@@ -8,7 +8,8 @@
   },
   "scripts": {
     "scrape:events": "node scripts/scrape-events.js",
-    "test": "node scripts/test-merge.mjs"
+    "test": "node scripts/test-merge.mjs && node scripts/test-enrich.mjs",
+    "enrich:events": "node scripts/enrich-events.js"
   },
   "dependencies": {
     "cheerio": "^1.0.0"
