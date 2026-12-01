@@ -254,7 +254,14 @@
   li.swipeable.dragging .row-link {
     transition: none;
   }
+  li.swipeable.dragging .swipe-hint {
+    opacity: 1;
+  }
   .swipe-hint {
+    /* Only painted while a drag is in progress. Sitting permanently
+       behind every row, they bled a coloured sliver at the rounded
+       edge on fractional pixel ratios. */
+    opacity: 0;
     position: absolute;
     top: 0;
     bottom: 0;
@@ -642,15 +649,20 @@
     border: none;
     border-radius: 7px;
     background: transparent;
-    color: var(--text);
+    /* Unselected is muted so the selected one reads as the live choice
+       rather than both looking equally available. */
+    color: var(--text-muted);
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
   }
+  /* The iOS thumb is a near-white tile on a grey track, which in dark
+     mode here meant #1c1c1e on #2b2b2e — all but invisible. Use the
+     accent instead, matching how ⚡ Now and the carousel show active. */
   .segmented button[aria-selected="true"] {
-    background: var(--grouped-bg);
+    background: var(--link);
+    color: #fff;
     font-weight: 600;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
   }
 
   /* Horizontally scrolling category row, the pattern Meetup and the
