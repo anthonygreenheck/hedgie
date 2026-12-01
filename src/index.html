@@ -473,6 +473,11 @@
     font-size: 1.35rem;
     font-weight: bold;
   }
+  .wx-day {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
   #weather .details {
     display: inline;
     font-size: 0.8rem;
@@ -719,6 +724,7 @@
       </div>
       <div class="details"></div>
       <span class="aqi"></span>
+      <div class="wx-day"></div>
     </div>
   </a>
   <div id="forecast" class="skeleton"></div>
@@ -1114,6 +1120,15 @@ async function loadWeather() {
       aqiEl.textContent = `AQI ${today.aqi} · ${today.aqi_category}`;
       aqiEl.style.background = colors.bg;
       aqiEl.style.color = colors.fg;
+    }
+
+    const dayEl = weatherEl.querySelector('.wx-day');
+    if (dayEl) {
+      const [dy, dm, dd] = today.date.split('-').map(Number);
+      const when = new Date(dy, dm - 1, dd);
+      const isToday = today.date === localDateKey();
+      dayEl.textContent = (isToday ? 'Today, ' : '') +
+        when.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
     }
 
     weatherEl.querySelector('.details').textContent =
