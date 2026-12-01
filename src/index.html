@@ -111,6 +111,10 @@
     font-size: 0.8rem;
     margin-left: 0.4rem;
   }
+  .facts .when {
+    font-weight: 600;
+    color: var(--text);
+  }
   .facts {
     font-size: 0.85rem;
     color: var(--facts-text);
@@ -282,12 +286,8 @@
   .section-head .section-title {
     flex: none;
   }
-  .section-head .section-note {
-    margin: 0;
-    text-align: right;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  #feed-note {
+    margin: 0.1rem 0 0.3rem;
   }
   #mood-label.loaded {
     display: block;
@@ -384,7 +384,7 @@
 </style>
 </head>
 <body>
-  <h1><span>Hedgie <span class="where">Seattle</span></span><button id="theme-toggle" type="button" aria-label="Toggle dark mode"></button></h1>
+  <h1><span>Hedgie 🦔 <span class="where">Seattle</span></span><button id="theme-toggle" type="button" aria-label="Toggle dark mode"></button></h1>
   <div id="weather">
     <span class="icon"></span>
     <div class="wx">
@@ -398,16 +398,18 @@
   </div>
   <div id="forecast"></div>
   <section>
-  <div class="section-head">
-    <h2 class="section-title">Good today</h2>
-    <p class="section-note" id="feed-note"></p>
-  </div>
   <div class="controls" id="feed-controls">
     <select id="date-filter" aria-label="When">
       <option value="today" selected>Today</option>
       <option value="tomorrow">Tomorrow</option>
       <option value="week">This week</option>
       <option value="">This month</option>
+    </select>
+    <select id="time-filter" aria-label="Time of day">
+      <option value="">Any time</option>
+      <option value="morning">Morning</option>
+      <option value="afternoon">Afternoon</option>
+      <option value="evening">Evening</option>
     </select>
     <select id="age-filter" aria-label="Age range">
       <option value="">Age</option>
@@ -432,6 +434,7 @@
       <option value="15">&le;15 mi</option>
     </select>
   </div>
+  <p class="section-note" id="feed-note"></p>
   <ul id="feed"></ul>
   <button id="show-all-feed" type="button"></button>
   <p id="meta">Loading&hellip;</p>
@@ -454,6 +457,57 @@ const MONTHS = {
 // missing entirely. Unknown distance sorts last but is never filtered
 // out — dropping an event because the scrape lacked a field would hide
 // real things with no way for the reader to tell.
+// Times arrive inside the date text, in the shapes the source actually
+// uses: "10 a.m. to 5 p.m.", "6 to 9 p.m." (start meridiem implied by
+// the end), "5:30 to 9 p.m.", "3 p.m.", "24 hours". Anything else —
+// "Sat. & Sun.", "SOLD OUT" — is not a time and yields null.
+const TIME_RANGE = /(\d{1,2})(?::(\d{2}))?\s*(a\.m\.|p\.m\.)?\s*(?:to|–|-)\s*(\d{1,2})(?::(\d{2}))?\s*(a\.m\.|p\.m\.)/i;
+const TIME_SINGLE = /(\d{1,2})(?::(\d{2}))?\s*(a\.m\.|p\.m\.)/i;
+
+function toMinutes(hour, minute, meridiem) {
+  let h = Number(hour) % 12;
+  if (/p/i.test(meridiem)) h += 12;
+  return h * 60 + Number(minute || 0);
+}
+
+function formatClock(mins) {
+  const h = Math.floor(mins / 60), m = mins % 60;
+  const suffix = h < 12 ? 'am' : 'pm';
+  const display = h % 12 === 0 ? 12 : h % 12;
+  return m ? `${display}:${String(m).padStart(2, '0')}${suffix}` : `${display}${suffix}`;
+}
+
+function parseEventTime(dateText) {
+  const inner = /\(([^)]*)\)/.exec(dateText || '');
+  if (!inner) return null;
+  const text = inner[1];
+
+  if (/24\s*hours/i.test(text)) return { start: 0, end: 24 * 60, label: 'all day' };
+
+  const range = TIME_RANGE.exec(text);
+  if (range) {
+    const [, h1, m1, mer1, h2, m2, mer2] = range;
+    // "6 to 9 p.m." — the start inherits the end's meridiem.
+    const start = toMinutes(h1, m1, mer1 || mer2);
+    const end = toMinutes(h2, m2, mer2);
+    return { start, end, label: `${formatClock(start)}\u2013${formatClock(end)}` };
+  }
+
+  const single = TIME_SINGLE.exec(text);
+  if (single) {
+    const start = toMinutes(single[1], single[2], single[3]);
+    return { start, end: start + 120, label: formatClock(start) };
+  }
+  return null;
+}
+
+// Parts of the day as a parent actually thinks about them.
+const TIME_WINDOWS = {
+  morning: [0, 12 * 60],
+  afternoon: [12 * 60, 17 * 60],
+  evening: [17 * 60, 24 * 60],
+};
+
 function eventMiles(event) {
   const m = /([\d.]+)\s*miles?/i.exec(event.distance_from_downtown || '');
   return m ? parseFloat(m[1]) : null;
@@ -732,7 +786,7 @@ let weatherSummary = null;
 
 // Filters are a morning convenience, so remember them per browser.
 const FILTER_KEY = 'hedgie.filters';
-const FILTER_IDS = ['date-filter', 'age-filter', 'cost-filter', 'setting-filter', 'distance-filter'];
+const FILTER_IDS = ['date-filter', 'time-filter', 'age-filter', 'cost-filter', 'setting-filter', 'distance-filter'];
 
 function saveFilters() {
   try {
@@ -777,6 +831,7 @@ function filterValues() {
   const get = id => document.getElementById(id).value;
   return {
     date: get('date-filter'),
+    time: get('time-filter'),
     age: get('age-filter'),
     cost: get('cost-filter'),
     setting: get('setting-filter'),
@@ -801,6 +856,21 @@ function selectedEvents(f) {
   const window = dateWindow(f.date);
   if (window) events = events.filter(e => isEventInWindow(e.date_text, window[0], window[1]));
   if (f.cost === 'free') events = events.filter(e => e.is_free);
+  if (f.time && TIME_WINDOWS[f.time]) {
+    const [from, to] = TIME_WINDOWS[f.time];
+    // An event with no listed time is never dropped — the source simply
+    // did not say, and hiding it would invent a fact. But it should not
+    // dilute the filter either, so anything that does state a time and
+    // misses the window goes, and the unknowns sort to the back.
+    events = events.filter(e => {
+      const t = parseEventTime(e.date_text);
+      return !t || (t.start < to && t.end > from);
+    });
+    events = [
+      ...events.filter(e => parseEventTime(e.date_text)),
+      ...events.filter(e => !parseEventTime(e.date_text)),
+    ];
+  }
   if (f.distance) {
     const cap = Number(f.distance);
     // Unknown distance is never filtered out — hiding an event because
@@ -902,14 +972,26 @@ function fleetingTag(dateText) {
   return null;
 }
 
-function eventRow(e) {
+function eventRow(e, range) {
   const miles = eventMiles(e);
+  const time = parseEventTime(e.date_text);
+
+  // Looking at a single day, the date is already answered by the filter
+  // — the useful fact is what time. Across a week or a month the date
+  // still carries its weight, so keep it.
+  const singleDay = range === 'today' || range === 'tomorrow';
+  const info = parseDateInfo(e.date_text);
+  const isRun = info && info.type === 'range' && info.end > info.start;
+
+  const when = time ? time.label : (singleDay && !isRun ? 'time not listed' : null);
+  const date = singleDay && (time || !isRun) ? null : e.date_text;
+
   return row({
     href: e.source_url,
     name: e.name,
     free: e.is_free,
     kind: fleetingTag(e.date_text),
-    facts: [e.date_text, [e.neighborhood, miles != null ? `${miles} mi` : null].filter(Boolean).join(' — ')]
+    facts: [when, date, [e.neighborhood, miles != null ? `${miles} mi` : null].filter(Boolean).join(' — ')]
       .filter(Boolean).join(' \u00b7 '),
     description: e.description,
   });
@@ -974,7 +1056,7 @@ function renderFeed() {
   }
 
   if (shownEvents.length) {
-    for (const e of shownEvents) list.appendChild(eventRow(e));
+    for (const e of shownEvents) list.appendChild(eventRow(e, f.date));
   }
 
   if (shownPlaces.length) {
@@ -984,9 +1066,11 @@ function renderFeed() {
     for (const p of shownPlaces) list.appendChild(placeRow(p));
   }
 
+  const whenWord = { today: 'today', tomorrow: 'tomorrow', week: 'this week', '': 'this month' }[f.date] || 'today';
+  const narrowed = f.time || f.cost || f.distance;
   note.textContent = events.length
-    ? `${events.length} on ${f.date === 'today' ? 'today' : 'then'}`
-    : 'nothing scheduled';
+    ? `${events.length} event${events.length === 1 ? '' : 's'} ${whenWord}${narrowed ? ' match your filters' : ''}`
+    : `Nothing scheduled ${whenWord}`;
 
   const more = (events.length - shownEvents.length) + (places.length - shownPlaces.length);
   btn.classList.toggle('visible', more > 0 || showAllFeed);
