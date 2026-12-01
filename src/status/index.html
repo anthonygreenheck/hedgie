@@ -33,6 +33,16 @@
   .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); }
   .row { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; padding: 0.15rem 0; }
   .row span:last-child { color: var(--muted); text-align: right; }
+  .sources {
+    margin-top: 0.6rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .sources .row span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
   .verdict { margin-top: 0.5rem; font-size: 0.9rem; }
   .verdict.ok { color: var(--ok); } .verdict.warn { color: var(--warn); } .verdict.bad { color: var(--bad); }
   a { color: inherit; }
@@ -85,7 +95,23 @@ async function render() {
       if (hours == null) { dot = 'warn'; verdict = 'warn'; message = 'No usable timestamp.'; }
       else if (hours > feed.badHours) { dot = 'bad'; verdict = 'bad'; message = 'Overdue — a scheduled run has probably failed.'; }
       else if (hours > feed.warnHours) { dot = 'warn'; verdict = 'warn'; message = 'Later than expected for this cadence.'; }
+      else if (data.status === 'partial') {
+        dot = 'warn'; verdict = 'warn';
+        message = 'Fresh, but at least one source failed — the list is incomplete.';
+      }
       else { dot = 'ok'; verdict = 'ok'; message = 'Fresh for its cadence.'; }
+
+      const sources = Array.isArray(data.sources) ? data.sources : [];
+      const sourceRows = sources.length
+        ? '<div class="sources">' + sources.map(src => {
+            const dotClass = src.status === 'ok' ? 'ok' : 'bad';
+            const detail = src.status === 'ok'
+              ? `${src.contributed} of ${src.fetched}`
+              : (src.error || 'failed');
+            return `<div class="row"><span><span class="dot ${dotClass}"></span>${src.id}</span>` +
+                   `<span>${detail}</span></div>`;
+          }).join('') + '</div>'
+        : '';
 
       rows =
         `<div class="row"><span>Last updated</span><span>${describeAge(hours)}</span></div>` +
@@ -93,7 +119,8 @@ async function render() {
         `<div class="row"><span>Items</span><span>${count}</span></div>` +
         `<div class="row"><span>Source</span><span>${data.source || '—'}</span></div>` +
         `<div class="row"><span>Reported status</span><span>${data.status || '—'}</span></div>` +
-        `<div class="row"><span>Expected cadence</span><span>${feed.cadence}</span></div>`;
+        `<div class="row"><span>Expected cadence</span><span>${feed.cadence}</span></div>` +
+        sourceRows;
     } catch (err) {
       rows = `<div class="row"><span>Error</span><span>${err.message}</span></div>`;
     }
