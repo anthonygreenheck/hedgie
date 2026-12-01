@@ -2,21 +2,21 @@
 
 Current priorities for Hedgie, maintained by the Product Manager role. Newest priorities at the top.
 
-## In review (2026-11-30)
+## Shipped (2026-11-30 to 12-01)
 
-Seven stacked PRs from one working session, all branched in order — review from the bottom up.
+Thirty-plus PRs across two sessions. The app went from a list of scraped events to a filtered, two-mode planner.
 
-| PR | Change | Role |
-|---|---|---|
-| #1 | Curated places + forecast follows the date filter + "Seattle" in the header | Frontend / Data Science |
-| #2 | Age, cost, setting and distance filters for places | Frontend / UX |
-| #3 | Plain-language data age, cadence-aware staleness flags | Backend / UX |
-| #4 | Nearest-first places, closest six, 44px tap targets | UX |
-| #5 | The hidden `/status` page | Backend |
-| #6 | Nearest-first events, closest six, distance cap | UX |
-| #7 | Place links open the device's own maps app | Frontend |
+- **Places** — 35 curated spots with conditional weather and season rules, so there is an answer on an ordinary day.
+- **Events vs Activities** — a segmented control, not one mixed list. Events lead because they are what is actually happening; places are the fallback.
+- **Filters** — when, time of day, type carousel, free/paid, distance (15 miles by default), and a live "⚡ Now".
+- **Event times** parsed out of the source's date text, with fleeting events flagged (`today only`, `ends soon`).
+- **Hourly weather** for Today and Tomorrow, matched to the real date rather than whatever is first in the file.
+- **iOS design pass** — system palette, inset grouped list, whole-row tap targets.
+- **Skeleton loading** — cumulative layout shift from 0.1167 to under 0.08.
+- **Daily event refresh** instead of monthly, with cadence-aware staleness on `/status`.
+- **Multi-source pipeline** — source adapters plus merge and dedupe, with the repo's first tests in CI.
 
-The through-line is the mission test — faster and more trustworthy for a busy dad planning today. Before this session the app answered "what dated events exist this month"; after it, it answers "what should we do today" and says how much to trust the answer.
+Removed again after trying them: swipe gestures, the age filter, the indoor/outdoor filter.
 
 ## Next up
 
