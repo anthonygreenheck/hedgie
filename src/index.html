@@ -625,23 +625,6 @@
     color: #fff;
     font-weight: 600;
   }
-  #show-all-feed {
-    display: none;
-    width: 100%;
-    min-height: 44px;
-    margin: 0.5rem 0 0;
-    padding: 0.6rem;
-    border: none;
-    border-radius: 12px;
-    background: var(--grouped-bg);
-    color: var(--link);
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-  }
-  #show-all-feed.visible {
-    display: block;
-  }
   .stale {
     color: var(--stale-fg, #b4690e);
   }
@@ -774,7 +757,6 @@
   </div>
   <p id="activities-note" hidden>Opening hours aren’t listed — check before you go.</p>
   <ul id="feed" class="skeleton-list"></ul>
-  <button id="show-all-feed" type="button"></button>
   <p id="meta">Loading&hellip;</p>
   </section>
 
@@ -1281,9 +1263,6 @@ function markSetChips() {
   }
 }
 
-// How many rows either list shows before the expander appears.
-const ROWS_SHOWN = 6;
-let showAllFeed = false;
 
 function filterValues() {
   const get = id => document.getElementById(id).value;
@@ -1564,7 +1543,6 @@ function placeRow(p) {
 // what greets you every morning.
 function renderFeed() {
   const list = document.getElementById('feed');
-  const btn = document.getElementById('show-all-feed');
   if (!list) return;
 
   const activitiesMode = mode === 'activities';
@@ -1615,9 +1593,8 @@ function renderFeed() {
   // mode when nothing at all is scheduled.
   const showPlaces = activitiesMode || events.length === 0;
 
-  const shownEvents = activitiesMode ? [] : (showAllFeed ? events : events.slice(0, ROWS_SHOWN));
-  const shownPlaces = !showPlaces ? []
-    : (showAllFeed ? places : places.slice(0, ROWS_SHOWN));
+  const shownEvents = activitiesMode ? [] : events;
+  const shownPlaces = showPlaces ? places : [];
 
   list.innerHTML = '';
 
@@ -1628,7 +1605,6 @@ function renderFeed() {
       ? 'Nothing listed as running right now. Try the always-open places.'
       : 'Nothing matches those filters. Try widening them.';
     list.appendChild(li);
-    btn.classList.remove('visible');
     return;
   }
 
@@ -1646,22 +1622,6 @@ function renderFeed() {
     ? places.length
     : selectedEvents({ ...f, type: '' }).length;
   syncCarousel(allCount);
-
-  // The expander governs whichever list is actually on screen. In
-  // Activities mode it was counting events while showing places.
-  const total = activitiesMode ? places.length : events.length;
-  const shown = activitiesMode ? shownPlaces.length : shownEvents.length;
-  const noun = activitiesMode
-    ? (total === 1 ? 'place' : 'places')
-    : (total === 1 ? 'event' : 'events');
-
-  btn.classList.toggle('visible', total - shown > 0 || showAllFeed);
-  // Both states name what you get, rather than one naming a count and
-  // the other a vague direction.
-  btn.textContent = showAllFeed
-    ? `Top ${ROWS_SHOWN} only`
-    : `All ${total} ${noun}`;
-
 
 
   renderForecast(f.date);
@@ -1705,14 +1665,9 @@ async function loadFeed(weather) {
           document.getElementById('happening-now').setAttribute('aria-pressed', 'false');
         }
         saveFilters();
-        showAllFeed = false;
         renderFeed();
       });
     }
-    document.getElementById('show-all-feed').addEventListener('click', () => {
-      showAllFeed = !showAllFeed;
-      renderFeed();
-    });
     for (const [id, value] of [['mode-events', 'events'], ['mode-activities', 'activities']]) {
       document.getElementById(id).addEventListener('click', () => {
         mode = value;
@@ -1722,7 +1677,6 @@ async function loadFeed(weather) {
           happeningNow = false;
           document.getElementById('happening-now').setAttribute('aria-pressed', 'false');
         }
-        showAllFeed = false;
         saveFilters();
         renderFeed();
       });
@@ -1733,7 +1687,6 @@ async function loadFeed(weather) {
         // Tapping the active category clears it, so the row doubles
         // as its own way back to All.
         typeFilter = btn.dataset.type === typeFilter ? '' : btn.dataset.type;
-        showAllFeed = false;
         saveFilters();
         renderFeed();
       });
@@ -1746,7 +1699,6 @@ async function loadFeed(weather) {
       }
       happeningNow = false;
       document.getElementById('happening-now').setAttribute('aria-pressed', 'false');
-      showAllFeed = false;
       typeFilter = '';
       mode = 'events';
       saveFilters();
@@ -1767,7 +1719,6 @@ async function loadFeed(weather) {
         saveFilters();
       }
 
-      showAllFeed = false;
       renderFeed();
     });
 
