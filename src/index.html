@@ -719,6 +719,7 @@
       <option value="today">Today</option>
       <option value="tomorrow">Tomorrow</option>
       <option value="week" selected>This week</option>
+      <option value="weekend">This weekend</option>
       <option value="">This month</option>
     </select>
     <span class="chip-with-icon">
@@ -986,23 +987,41 @@ function renderForecast(range) {
 
   // "today: 1" is the fallback when the hourly strip has nothing left
   // to show — better a single day card than an empty row.
-  const counts = { today: 1, tomorrow: 2, week: 7, '': forecastDays.length };
-  const count = counts[range] != null ? counts[range] : forecastDays.length;
-  const days = forecastDays.slice(0, count);
+  // Weekend shows only the weekend days, so the strip is selected by
+  // date rather than by taking the first N.
+  let days;
+  if (range === 'weekend') {
+    const [from, to] = weekendRange(new Date(new Date().setHours(0, 0, 0, 0)));
+    const fromKey = localDateKey(from), toKey = localDateKey(to);
+    days = forecastDays.filter(d => d.date >= fromKey && d.date <= toKey);
+  } else {
+    const counts = { today: 1, tomorrow: 2, week: 7, '': forecastDays.length };
+    const count = counts[range] != null ? counts[range] : forecastDays.length;
+    days = forecastDays.slice(0, count);
+  }
 
   forecastEl.innerHTML = '';
   forecastEl.classList.toggle('loaded', days.length > 0);
   if (!days.length) return;
 
-  days.forEach((day, i) => {
+  const todayKey = localDateKey();
+  const midnight = new Date(new Date().setHours(0, 0, 0, 0));
+  days.forEach((day) => {
     const [y, m, d] = day.date.split('-').map(Number);
-    const label = i === 0 ? 'Today' : new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'short' });
+    const date = new Date(y, m - 1, d);
+    // Label and link by the actual date rather than by position.
+    // Position only equalled the day number while the strip always
+    // started at today, which "this weekend" no longer does.
+    const label = day.date === todayKey
+      ? 'Today'
+      : date.toLocaleDateString(undefined, { weekday: 'short' });
+    const dayNumber = Math.round((date - midnight) / 86400000) + 1;
 
     // forecastDays[0] is always today, and weather.com numbers its
     // hour-by-hour days from 1, so the index maps straight across.
     const card = document.createElement('a');
     card.className = 'day';
-    card.href = `${WEATHER_SITE}/hourbyhour/day-${i + 1}`;
+    card.href = `${WEATHER_SITE}/hourbyhour/day-${dayNumber}`;
     card.target = '_blank';
     card.rel = 'noopener';
     card.innerHTML = `
@@ -1264,7 +1283,27 @@ function dateWindow(range) {
   if (range === 'today') return [today, today];
   if (range === 'tomorrow') return [tomorrow, tomorrow];
   if (range === 'week') return [today, endOfWeek];
+  if (range === 'weekend') return weekendRange(today);
   return null;
+}
+
+// The coming Saturday and Sunday. On a Saturday the weekend has
+// already started, so it runs from today; on a Sunday it is just
+// today — a weekend that is half over is still this weekend.
+function weekendRange(today) {
+  const day = today.getDay();           // 0 Sun … 6 Sat
+  const start = new Date(today);
+  const end = new Date(today);
+
+  if (day === 0) {
+    // Sunday: today only.
+  } else if (day === 6) {
+    end.setDate(today.getDate() + 1);   // Sat → Sun
+  } else {
+    start.setDate(today.getDate() + (6 - day));
+    end.setDate(today.getDate() + (7 - day));
+  }
+  return [start, end];
 }
 
 function selectedEvents(f) {
