@@ -240,61 +240,6 @@
     height: 17px;
   }
 
-  /* Swipe affordances sit behind the row, revealed as it slides. */
-  li.swipeable {
-    position: relative;
-    overflow: hidden;
-    touch-action: pan-y;
-  }
-  li.swipeable .row-link {
-    background: var(--grouped-bg);
-    transition: transform 0.18s ease;
-    will-change: transform;
-  }
-  li.swipeable.dragging .row-link {
-    transition: none;
-  }
-  li.swipeable.dragging .swipe-hint {
-    opacity: 1;
-  }
-  .swipe-hint {
-    /* Only painted while a drag is in progress. Sitting permanently
-       behind every row, they bled a coloured sliver at the rounded
-       edge on fractional pixel ratios. */
-    opacity: 0;
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    padding: 0 1.1rem;
-    font-size: 20px;
-    pointer-events: none;
-  }
-  .swipe-hint.save {
-    left: 0;
-    background: var(--free);
-  }
-  .swipe-hint.dismiss {
-    right: 0;
-    background: #ff453a;
-  }
-  li.saved .row-link {
-    box-shadow: inset 3px 0 0 var(--free);
-  }
-  .saved-star {
-    color: var(--free);
-    font-size: 13px;
-  }
-  /* Dismissed rows collapse rather than vanishing, so the list does
-     not jump under the thumb. */
-  li.removing {
-    transition: height 0.2s ease, opacity 0.2s ease;
-    height: 0 !important;
-    opacity: 0;
-    overflow: hidden;
-  }
-
   .pref-hidden {
     display: none !important;
   }
@@ -1560,8 +1505,8 @@ function renderFeed() {
   document.getElementById('reset-filters').classList.toggle('visible', anySet);
 
   const f = filterValues();
-  const events = selectedEvents(f).filter(e => !dismissed.has(itemKey(e)));
-  const places = selectedPlaces(f).filter(p => !dismissed.has(itemKey(p)));
+  const events = selectedEvents(f);
+  const places = selectedPlaces(f);
 
   // With nothing scheduled the places are the answer, so they show
   // without being asked for. Otherwise they are opt-in.
@@ -1591,20 +1536,8 @@ function renderFeed() {
   // One continuous list — a place row reads differently from an event
   // row on its own (no time, carries indoor/outdoor and an age range),
   // so it does not need a divider announcing it.
-  for (const e of shownEvents) {
-    const li = eventRow(e, f.date);
-    const key = itemKey(e);
-    if (saved.has(key)) li.classList.add('saved');
-    makeSwipeable(li, key);
-    list.appendChild(li);
-  }
-  for (const p of shownPlaces) {
-    const li = placeRow(p);
-    const key = itemKey(p);
-    if (saved.has(key)) li.classList.add('saved');
-    makeSwipeable(li, key);
-    list.appendChild(li);
-  }
+  for (const e of shownEvents) list.appendChild(eventRow(e, f.date));
+  for (const p of shownPlaces) list.appendChild(placeRow(p));
 
   // Now that the counts exist, put the live one on the All pill.
   syncCarousel(activitiesMode ? places.length : events.length);
@@ -1703,8 +1636,6 @@ async function loadFeed(weather) {
       showAllFeed = false;
       typeFilter = '';
       mode = 'events';
-      dismissed = new Set();
-      writeSet(DISMISSED_KEY, dismissed);
       saveFilters();
       renderFeed();
     });
@@ -1828,102 +1759,6 @@ initStickyControls();
 // Draw placeholder rows before any fetch starts, so the list occupies
 // its eventual height from the first paint rather than snapping into
 // place when the data lands.
-// Dismissed and saved rows, kept per browser. Keyed by the same
-// identity the merge step uses, so a row survives a data refresh.
-const DISMISSED_KEY = 'hedgie.dismissed';
-const SAVED_KEY = 'hedgie.saved';
-
-function readSet(key) {
-  try {
-    const raw = JSON.parse(localStorage.getItem(key) || '[]');
-    return new Set(Array.isArray(raw) ? raw : []);
-  } catch {
-    return new Set();
-  }
-}
-
-function writeSet(key, set) {
-  try {
-    localStorage.setItem(key, JSON.stringify([...set]));
-  } catch {}
-}
-
-let dismissed = readSet(DISMISSED_KEY);
-let saved = readSet(SAVED_KEY);
-
-function itemKey(item) {
-  return `${item.name || ''}|${item.date_text || item.id || ''}`.toLowerCase();
-}
-
-// Swipe left to drop a row out of the running, right to keep it.
-// Threshold is a third of the row, so a stray horizontal nudge while
-// scrolling does not throw anything away.
-function makeSwipeable(li, key) {
-  const link = li.querySelector('.row-link');
-  if (!link) return;
-  li.classList.add('swipeable');
-
-  for (const [cls, glyph] of [['save', '★'], ['dismiss', '✕']]) {
-    const hint = document.createElement('div');
-    hint.className = `swipe-hint ${cls}`;
-    hint.textContent = glyph;
-    li.insertBefore(hint, link);
-  }
-
-  let startX = 0, startY = 0, dx = 0, tracking = false, decided = false;
-
-  link.addEventListener('touchstart', (e) => {
-    const t = e.touches[0];
-    startX = t.clientX; startY = t.clientY;
-    dx = 0; tracking = true; decided = false;
-    li.classList.add('dragging');
-  }, { passive: true });
-
-  link.addEventListener('touchmove', (e) => {
-    if (!tracking) return;
-    const t = e.touches[0];
-    const mx = t.clientX - startX;
-    const my = t.clientY - startY;
-
-    // Decide once whether this is a horizontal gesture; otherwise let
-    // the page scroll as normal.
-    if (!decided) {
-      if (Math.abs(my) > Math.abs(mx)) { tracking = false; li.classList.remove('dragging'); return; }
-      decided = true;
-    }
-    dx = mx;
-    link.style.transform = `translateX(${dx}px)`;
-  }, { passive: true });
-
-  function finish() {
-    if (!tracking) return;
-    tracking = false;
-    li.classList.remove('dragging');
-    const threshold = li.getBoundingClientRect().width / 3;
-
-    if (dx < -threshold) {
-      dismissed.add(key);
-      writeSet(DISMISSED_KEY, dismissed);
-      li.style.height = `${li.getBoundingClientRect().height}px`;
-      requestAnimationFrame(() => li.classList.add('removing'));
-      setTimeout(renderFeed, 200);
-      return;
-    }
-
-    if (dx > threshold) {
-      if (saved.has(key)) saved.delete(key); else saved.add(key);
-      writeSet(SAVED_KEY, saved);
-      renderFeed();
-      return;
-    }
-
-    link.style.transform = '';
-  }
-
-  link.addEventListener('touchend', finish, { passive: true });
-  link.addEventListener('touchcancel', finish, { passive: true });
-}
-
 function paintSkeletonRows(count = 6) {
   const list = document.getElementById('feed');
   if (!list.classList.contains('skeleton-list')) return;
