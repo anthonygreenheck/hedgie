@@ -278,12 +278,8 @@
   .section-head .section-title {
     flex: none;
   }
-  .section-head .section-note {
-    margin: 0;
-    text-align: right;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  #feed-note {
+    margin: 0.1rem 0 0.3rem;
   }
   #mood-label.loaded {
     display: block;
@@ -380,7 +376,7 @@
 </style>
 </head>
 <body>
-  <h1><span>Hedgie <span class="where">Seattle</span></span><button id="theme-toggle" type="button" aria-label="Toggle dark mode"></button></h1>
+  <h1><span>🦔 Hedgie <span class="where">Seattle</span></span><button id="theme-toggle" type="button" aria-label="Toggle dark mode"></button></h1>
   <div id="weather">
     <span class="icon"></span>
     <div class="wx">
@@ -394,10 +390,6 @@
   </div>
   <div id="forecast"></div>
   <section>
-  <div class="section-head">
-    <h2 class="section-title">Good today</h2>
-    <p class="section-note" id="feed-note"></p>
-  </div>
   <div class="controls" id="feed-controls">
     <select id="date-filter" aria-label="When">
       <option value="today" selected>Today</option>
@@ -434,6 +426,7 @@
       <option value="15">&le;15 mi</option>
     </select>
   </div>
+  <p class="section-note" id="feed-note"></p>
   <ul id="feed"></ul>
   <button id="show-all-feed" type="button"></button>
   <p id="meta">Loading&hellip;</p>
@@ -1006,9 +999,11 @@ function renderFeed() {
     for (const p of shownPlaces) list.appendChild(placeRow(p));
   }
 
+  const whenWord = { today: 'today', tomorrow: 'tomorrow', week: 'this week', '': 'this month' }[f.date] || 'today';
+  const narrowed = f.time || f.cost || f.distance;
   note.textContent = events.length
-    ? `${events.length} on ${f.date === 'today' ? 'today' : 'then'}`
-    : 'nothing scheduled';
+    ? `${events.length} event${events.length === 1 ? '' : 's'} ${whenWord}${narrowed ? ' match your filters' : ''}`
+    : `Nothing scheduled ${whenWord}`;
 
   const more = (events.length - shownEvents.length) + (places.length - shownPlaces.length);
   btn.classList.toggle('visible', more > 0 || showAllFeed);
