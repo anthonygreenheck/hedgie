@@ -445,20 +445,44 @@
     justify-content: space-between;
     gap: 0.75rem;
   }
-  .actions {
+  /* Horizontally scrolling category row, the pattern Meetup and the
+     App Store both use for browsing by kind. */
+  .carousel {
     display: flex;
     gap: 0.4rem;
-    margin: 0 0 0.6rem;
+    margin: 0 0 0.7rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
   }
-  .actions button {
-    flex: 1;
+  .carousel::-webkit-scrollbar {
+    display: none;
   }
-  #show-all-feed,
-  #show-places {
+  .carousel button {
+    flex: none;
+    scroll-snap-align: start;
+    min-height: 36px;
+    padding: 0 0.9rem;
+    border: none;
+    border-radius: 999px;
+    background: var(--fill);
+    color: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .carousel button[aria-pressed="true"] {
+    background: var(--link);
+    color: #fff;
+    font-weight: 600;
+  }
+  #show-all-feed {
     display: none;
     width: 100%;
     min-height: 44px;
-    margin: 0;
+    margin: 0.5rem 0 0;
     padding: 0.6rem;
     border: none;
     border-radius: 12px;
@@ -468,8 +492,7 @@
     font-weight: 500;
     cursor: pointer;
   }
-  #show-all-feed.visible,
-  #show-places.visible {
+  #show-all-feed.visible {
     display: block;
   }
   .stale {
@@ -530,6 +553,7 @@
   <div id="forecast"></div>
   <section>
   <div class="controls" id="feed-controls">
+    <button id="happening-now" type="button" aria-pressed="false">⚡ Now</button>
     <button id="reset-filters" type="button" aria-label="Clear all filters" title="Clear all filters">&times;</button>
     <select id="date-filter" aria-label="When">
       <option value="today" selected>Today</option>
@@ -537,7 +561,6 @@
       <option value="week">This week</option>
       <option value="">This month</option>
     </select>
-    <button id="happening-now" type="button" aria-pressed="false">⚡ Now</button>
     <span class="chip-with-icon">
       <span class="chip-icon" aria-hidden="true">🕐</span>
       <select id="time-filter" aria-label="Time of day">
@@ -547,14 +570,6 @@
         <option value="evening">Evening</option>
       </select>
     </span>
-    <select id="type-filter" aria-label="Type of event">
-      <option value="">All types</option>
-      <option value="festivals">Festivals &amp; lights</option>
-      <option value="shows">Music &amp; shows</option>
-      <option value="food">Food &amp; drink</option>
-      <option value="active">Active &amp; sport</option>
-      <option value="other">Everything else</option>
-    </select>
     <select id="age-filter" aria-label="Age range">
       <option value="">Age</option>
       <option value="0-2">0-2</option>
@@ -582,11 +597,17 @@
     <p class="section-note" id="feed-note"></p>
     <p id="meta">Loading&hellip;</p>
   </div>
-  <div class="actions">
-    <button id="show-all-feed" type="button"></button>
-    <button id="show-places" type="button"></button>
+  <div class="carousel" id="type-carousel" role="group" aria-label="Browse by type">
+    <button type="button" data-type="" aria-pressed="true">All</button>
+    <button type="button" data-type="festivals" aria-pressed="false">🎪 Festivals &amp; lights</button>
+    <button type="button" data-type="shows" aria-pressed="false">🎭 Music &amp; shows</button>
+    <button type="button" data-type="food" aria-pressed="false">🍔 Food &amp; drink</button>
+    <button type="button" data-type="active" aria-pressed="false">⚽ Active &amp; sport</button>
+    <button type="button" data-type="other" aria-pressed="false">✨ Everything else</button>
+    <button type="button" data-places="1" aria-pressed="false">🏛 Always open</button>
   </div>
   <ul id="feed"></ul>
+  <button id="show-all-feed" type="button"></button>
   </section>
 
 <script>
@@ -971,7 +992,10 @@ let weatherSummary = null;
 
 // Filters are a morning convenience, so remember them per browser.
 const FILTER_KEY = 'hedgie.filters';
-const FILTER_IDS = ['date-filter', 'time-filter', 'type-filter', 'age-filter', 'cost-filter', 'setting-filter', 'distance-filter'];
+const FILTER_IDS = ['date-filter', 'time-filter', 'age-filter', 'cost-filter', 'setting-filter', 'distance-filter'];
+
+// Type lives in the carousel rather than a chip, so it is held here.
+let typeFilter = '';
 
 // Chips that open on a value rather than empty. Anything over 15 miles
 // is not a last-minute outing, so the list should not be padded with
@@ -1008,7 +1032,7 @@ function minutesNow() {
 
 function saveFilters() {
   try {
-    const state = {};
+    const state = { typeFilter, showPlaces };
     for (const id of FILTER_IDS) state[id] = document.getElementById(id).value;
     localStorage.setItem(FILTER_KEY, JSON.stringify(state));
   } catch {}
@@ -1020,6 +1044,8 @@ function restoreFilters() {
     for (const id of FILTER_IDS) {
       if (state[id] != null) document.getElementById(id).value = state[id];
     }
+    typeFilter = state.typeFilter || '';
+    showPlaces = !!state.showPlaces;
   } catch {}
 }
 
@@ -1034,6 +1060,15 @@ function ageMatches(place, band) {
 
 // A chip showing a value should look different from one showing a
 // prompt, or the row reads as five unused dropdowns.
+function syncCarousel() {
+  for (const btn of document.querySelectorAll('#type-carousel button')) {
+    const pressed = btn.dataset.places
+      ? showPlaces
+      : btn.dataset.type === typeFilter;
+    btn.setAttribute('aria-pressed', String(pressed));
+  }
+}
+
 function markSetChips(ids) {
   for (const id of ids) {
     const el = document.getElementById(id);
@@ -1052,7 +1087,7 @@ function filterValues() {
     // Happening now is today by definition, whatever the date chip says.
     date: happeningNow ? 'today' : get('date-filter'),
     time: happeningNow ? '' : get('time-filter'),
-    type: get('type-filter'),
+    type: typeFilter,
     age: get('age-filter'),
     cost: get('cost-filter'),
     setting: get('setting-filter'),
@@ -1267,13 +1302,27 @@ function renderFeed() {
   const list = document.getElementById('feed');
   const note = document.getElementById('feed-note');
   const btn = document.getElementById('show-all-feed');
-  const placesBtn = document.getElementById('show-places');
   if (!list) return;
 
   markSetChips(FILTER_IDS);
+  syncCarousel();
+
+  // Age is a property of places; no event source carries one. With an
+  // events-only list on screen the chip changes nothing it can show, so
+  // it only appears once places are actually in the list.
+  const ageChip = document.getElementById('age-filter');
+  const placesInList = showPlaces || selectedEvents(filterValues()).length === 0;
+  ageChip.closest('.chip-with-icon, .controls') === null
+    ? null
+    : ageChip.style.setProperty('display', placesInList ? '' : 'none');
+  if (!placesInList && ageChip.value) {
+    // Never leave a hidden filter silently narrowing the list.
+    ageChip.value = '';
+    saveFilters();
+  }
 
   // The reset only earns its space once there is something to reset.
-  const anySet = happeningNow || FILTER_IDS.some(
+  const anySet = happeningNow || typeFilter || showPlaces || FILTER_IDS.some(
     id => document.getElementById(id).value !== defaultFor(id)
   );
   document.getElementById('reset-filters').classList.toggle('visible', anySet);
@@ -1302,7 +1351,6 @@ function renderFeed() {
     list.appendChild(li);
     note.textContent = '';
     btn.classList.remove('visible');
-    placesBtn.classList.remove('visible');
     return;
   }
 
@@ -1317,7 +1365,7 @@ function renderFeed() {
     : ({ today: 'today', tomorrow: 'tomorrow', week: 'this week', '': 'this month' }[f.date] || 'today');
   // A default is not a choice — only say "match your filters" when the
   // reader has actually narrowed something.
-  const narrowed = FILTER_IDS.some(
+  const narrowed = !!typeFilter || FILTER_IDS.some(
     id => id !== 'date-filter' && document.getElementById(id).value !== defaultFor(id)
   );
   note.textContent = events.length
@@ -1332,9 +1380,7 @@ function renderFeed() {
     ? `Top ${EVENTS_SHOWN} only`
     : `All ${events.length} events`;
 
-  // No point offering the places when they are already the whole list.
-  placesBtn.classList.toggle('visible', places.length > 0 && !placesAreTheAnswer);
-  placesBtn.textContent = showPlaces ? 'Hide places' : 'Always-open places';
+
 
   renderForecast(f.date);
 }
@@ -1378,10 +1424,20 @@ async function loadFeed(weather) {
       showAllFeed = !showAllFeed;
       renderFeed();
     });
-    document.getElementById('show-places').addEventListener('click', () => {
-      showPlaces = !showPlaces;
-      renderFeed();
-    });
+    for (const btn of document.querySelectorAll('#type-carousel button')) {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.places) {
+          showPlaces = !showPlaces;
+        } else {
+          // Tapping the active category clears it, so the row doubles
+          // as its own way back to All.
+          typeFilter = btn.dataset.type === typeFilter ? '' : btn.dataset.type;
+        }
+        showAllFeed = false;
+        saveFilters();
+        renderFeed();
+      });
+    }
 
     const resetBtn = document.getElementById('reset-filters');
     resetBtn.addEventListener('click', () => {
@@ -1392,6 +1448,7 @@ async function loadFeed(weather) {
       document.getElementById('happening-now').setAttribute('aria-pressed', 'false');
       showAllFeed = false;
       showPlaces = false;
+      typeFilter = '';
       saveFilters();
       renderFeed();
     });
