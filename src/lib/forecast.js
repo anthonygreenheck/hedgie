@@ -38,3 +38,28 @@ export function hoursForDate(hours, target, now = new Date()) {
     return t.getHours() >= DAY_START && t.getHours() <= DAY_END;
   });
 }
+
+// Several Seattle museums waive admission on the first Thursday of the
+// month, which is the single most useful money-saving fact the app can
+// carry — but only if it says which Thursday, and whether that is
+// today. Kept here with the other date maths so it can be tested.
+export function firstThursdayOf(year, month) {
+  const first = new Date(year, month, 1);
+  // 4 = Thursday. Step forward to the first one.
+  const offset = (4 - first.getDay() + 7) % 7;
+  return new Date(year, month, 1 + offset);
+}
+
+// The next first-Thursday that has not already passed — this month's if
+// it is still ahead, otherwise next month's.
+export function nextFirstThursday(now = new Date()) {
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const thisMonth = firstThursdayOf(today.getFullYear(), today.getMonth());
+  if (thisMonth >= today) return thisMonth;
+  return firstThursdayOf(today.getFullYear(), today.getMonth() + 1);
+}
+
+export function isFirstThursday(date, now = new Date()) {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  return d.getTime() === firstThursdayOf(d.getFullYear(), d.getMonth()).getTime();
+}
