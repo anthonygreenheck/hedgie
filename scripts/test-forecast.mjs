@@ -2,7 +2,7 @@
 // fallback card — including for a date picked from the calendar, which
 // used to fall straight to the daily card even when hourly data for that
 // day existed. No network, no fixtures on disk.
-import { hoursForDate } from '../src/lib/forecast.js';
+import { hoursForDate, firstThursdayOf, nextFirstThursday, isFirstThursday } from '../src/lib/forecast.js';
 
 let pass = 0, fail = 0;
 const check = (name, got, want) => {
@@ -66,6 +66,28 @@ check('no hourly data at all returns none',
 check('an unparseable hour is dropped rather than crashing',
   hoursForDate([{ time: 'not-a-date' }, { time: '2026-12-01T09:00', temp_f: 44 }], new Date(2026, 11, 1), new Date(2026, 11, 1, 8, 0)).length,
   1);
+
+// --- first Thursday: the free-museum day ---
+// December 2026 starts on a Tuesday, so the first Thursday is the 3rd.
+check('finds the first Thursday of December 2026',
+  firstThursdayOf(2026, 11).toDateString(), 'Thu Dec 03 2026');
+// January 2027 starts on a Friday — the first Thursday is a week in,
+// which is the case a naive "first week" assumption gets wrong.
+check('finds the first Thursday of January 2027',
+  firstThursdayOf(2027, 0).toDateString(), 'Thu Jan 07 2027');
+
+check('before it, next is this month',
+  nextFirstThursday(new Date(2026, 11, 1, 12)).toDateString(), 'Thu Dec 03 2026');
+check('on the day, next is still today',
+  nextFirstThursday(new Date(2026, 11, 3, 23, 59)).toDateString(), 'Thu Dec 03 2026');
+check('after it, next rolls to the following month',
+  nextFirstThursday(new Date(2026, 11, 4, 0, 1)).toDateString(), 'Thu Jan 07 2027');
+check('late in the month it still rolls forward correctly',
+  nextFirstThursday(new Date(2026, 11, 31, 12)).toDateString(), 'Thu Jan 07 2027');
+
+check('isFirstThursday true on the day', isFirstThursday(new Date(2026, 11, 3)), true);
+check('isFirstThursday false on a later Thursday', isFirstThursday(new Date(2026, 11, 10)), false);
+check('isFirstThursday false on a non-Thursday', isFirstThursday(new Date(2026, 11, 1)), false);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

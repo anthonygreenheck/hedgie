@@ -53,6 +53,28 @@
       "hours_checked": "2026-12-01"
     },
     {
+      "id": "seattle-art-museum",
+      "name": "Seattle Art Museum",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.4 miles",
+      "miles": 0.4,
+      "is_free": false,
+      "indoor": true,
+      "ages": [
+        4,
+        12
+      ],
+      "category": "museum",
+      "conditions": {},
+      "maps_query": "Seattle Art Museum, Downtown, WA",
+      "description": "Big, central, and manageable in an hour.",
+      "free_first_thursday": {
+        "start": 600,
+        "end": 1200
+      },
+      "free_first_thursday_source": "https://www.greaterseattleonthecheap.com/seattle-museums-free-first-thursday/"
+    },
+    {
       "id": "pike-place-market",
       "name": "Pike Place Market",
       "neighborhood": "Downtown",
@@ -185,6 +207,28 @@
       },
       "maps_query": "Seattle Great Wheel, Waterfront, WA",
       "description": "Enclosed gondolas, so weather matters less than you think."
+    },
+    {
+      "id": "wing-luke-museum",
+      "name": "Wing Luke Museum",
+      "neighborhood": "International District",
+      "distance_from_downtown": "0.8 miles",
+      "miles": 0.8,
+      "is_free": false,
+      "indoor": true,
+      "ages": [
+        6,
+        12
+      ],
+      "category": "museum",
+      "conditions": {},
+      "maps_query": "Wing Luke Museum, International District, WA",
+      "description": "Asian Pacific American history, strong on storytelling.",
+      "free_first_thursday": {
+        "start": 1020,
+        "end": 1200
+      },
+      "free_first_thursday_source": "https://www.greaterseattleonthecheap.com/seattle-museums-free-first-thursday/"
     },
     {
       "id": "pacific-science-center",
@@ -483,7 +527,12 @@
       "category": "museum",
       "conditions": {},
       "maps_query": "MOHAI, South Lake Union, WA",
-      "description": "History museum with a periscope kids queue for."
+      "description": "History museum with a periscope kids queue for.",
+      "free_first_thursday": {
+        "start": 1020,
+        "end": 1200
+      },
+      "free_first_thursday_source": "https://www.greaterseattleonthecheap.com/seattle-museums-free-first-thursday/"
     },
     {
       "id": "volunteer-park-conservatory",
@@ -500,7 +549,12 @@
       "category": "garden",
       "conditions": {},
       "maps_query": "Volunteer Park Conservatory, Seattle WA",
-      "description": "Warm, humid, and tiny \u2014 a 30-minute stop."
+      "description": "Warm, humid, and tiny \u2014 a 30-minute stop.",
+      "free_first_thursday": {
+        "start": 600,
+        "end": 960
+      },
+      "free_first_thursday_source": "https://www.greaterseattleonthecheap.com/seattle-museums-free-first-thursday/"
     },
     {
       "id": "volunteer-park",
@@ -578,6 +632,28 @@
       },
       "maps_query": "Volunteer Park Wading Pool, Seattle WA",
       "description": "Shady edges for a picnic blanket."
+    },
+    {
+      "id": "seattle-asian-art-museum",
+      "name": "Seattle Asian Art Museum",
+      "neighborhood": "Capitol Hill",
+      "distance_from_downtown": "2.2 miles",
+      "miles": 2.2,
+      "is_free": false,
+      "indoor": true,
+      "ages": [
+        5,
+        12
+      ],
+      "category": "museum",
+      "conditions": {},
+      "maps_query": "Seattle Asian Art Museum, Capitol Hill, WA",
+      "description": "Small and calm, in Volunteer Park next to the conservatory.",
+      "free_first_thursday": {
+        "start": 600,
+        "end": 1020
+      },
+      "free_first_thursday_source": "https://www.greaterseattleonthecheap.com/seattle-museums-free-first-thursday/"
     },
     {
       "id": "seattle-bouldering-project",
@@ -738,7 +814,12 @@
         "max_rain_chance": 45
       },
       "maps_query": "Seattle Japanese Garden, Madison Park, WA",
-      "description": "Koi and stepping stones. Quiet \u2014 better for calm days."
+      "description": "Koi and stepping stones. Quiet \u2014 better for calm days.",
+      "free_first_thursday": {
+        "start": 720,
+        "end": 1020
+      },
+      "free_first_thursday_source": "https://www.greaterseattleonthecheap.com/seattle-museums-free-first-thursday/"
     },
     {
       "id": "burke-museum",
@@ -784,7 +865,12 @@
         ]
       },
       "hours_source": "https://www.burkemuseum.org/visit",
-      "hours_checked": "2026-12-01"
+      "hours_checked": "2026-12-01",
+      "free_first_thursday": {
+        "start": 600,
+        "end": 1200
+      },
+      "free_first_thursday_source": "https://www.greaterseattleonthecheap.com/seattle-museums-free-first-thursday/"
     },
     {
       "id": "woodland-park-zoo",
@@ -1054,6 +1140,28 @@
       },
       "hours_source": "https://www.spl.org/hours-and-locations",
       "hours_checked": "2026-12-01"
+    },
+    {
+      "id": "national-nordic-museum",
+      "name": "National Nordic Museum",
+      "neighborhood": "Ballard",
+      "distance_from_downtown": "5.8 miles",
+      "miles": 5.8,
+      "is_free": false,
+      "indoor": true,
+      "ages": [
+        4,
+        12
+      ],
+      "category": "museum",
+      "conditions": {},
+      "maps_query": "National Nordic Museum, Ballard, WA",
+      "description": "Viking ship and a boat kids can climb into.",
+      "free_first_thursday": {
+        "start": 600,
+        "end": 1020
+      },
+      "free_first_thursday_source": "https://www.greaterseattleonthecheap.com/seattle-museums-free-first-thursday/"
     },
     {
       "id": "discovery-park",
@@ -1695,7 +1803,12 @@
         ]
       },
       "hours_source": "https://www.museumofflight.org/Plan-Your-Visit",
-      "hours_checked": "2026-12-01"
+      "hours_checked": "2026-12-01",
+      "free_first_thursday": {
+        "start": 1020,
+        "end": 1260
+      },
+      "free_first_thursday_source": "https://www.greaterseattleonthecheap.com/seattle-museums-free-first-thursday/"
     },
     {
       "id": "kidsquest-children-s-museum",
