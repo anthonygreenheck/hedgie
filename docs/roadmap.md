@@ -2,6 +2,13 @@
 
 Current priorities for Hedgie, maintained by the Product Manager role. Newest priorities at the top.
 
+## Shipped (2026-12-01, date picker opens in Chrome)
+
+- **The calendar opens when you tap 📅.** The chip was a button that opened a hidden 1px input through `showPicker()`, which Chrome could refuse, so nothing happened. The chip is now the date input itself, laid invisibly over the glyph, so a tap opens the native calendar directly. Desktop Chrome, which only opens from its own small icon, is asked explicitly on click.
+- **Saved filters can no longer leave the app looking broken.** A date picked yesterday was restored as-is, which emptied the event list and replaced the weather card with a "no forecast" note. A pick now only survives while it is today or later; otherwise the default range comes back. "Pick a date" with no date, and saved values the dropdowns no longer offer, also fall back to the defaults instead of silently meaning "whole month". Past days can't be picked.
+- The data load now starts on DOMContentLoaded, after the `lib/forecast.js` module has run, so the date helpers it exposes are always defined first.
+- **"Another date…" in the When dropdown.** Once a date was picked its option read "Dec 5", and choosing it again fired no change, so the dropdown could not reopen the calendar. The new option appears only after a date is picked.
+
 ## Shipped (2026-12-01, weather card follows the date)
 
 - **The top weather card now shows the day you are planning.** Today, Tomorrow and a picked date each redraw the card with that day's forecast (its high, condition, rain chance and indoor/outdoor verdict), label it ("Tomorrow, Wednesday, Dec 2"), and link to that day on weather.com. Spans like "This week" and the Activities tab stay on today. A picked date past the 7-day forecast gets a plain "no forecast yet" note rather than today's weather under the wrong date.

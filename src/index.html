@@ -397,18 +397,49 @@
   .chip-with-icon select {
     padding-left: 2.1rem;
   }
-  /* Present for the native calendar to anchor to, but never seen —
-     the 📅 button is the control. */
-  .controls input[type="date"] {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
-  }
+  /* The 📅 chip is a real date input laid invisibly over the glyph, so
+     a tap is the browser's own gesture on the input. Opening a hidden
+     input from a button through showPicker() was refused often enough
+     in Chrome that the calendar simply never appeared. */
   #pick-date {
-    font-size: 15px;
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    min-width: 34px;
     padding: 0 0.7rem;
+    box-sizing: border-box;
+    border-radius: 999px;
+    background: var(--fill);
+    font-size: 15px;
+    cursor: pointer;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #pick-date:focus-within {
+    outline: 2px solid var(--link);
+    outline-offset: 1px;
+  }
+  #pick-date input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 16px; /* under 16px, iOS zooms the page on focus */
+  }
+  #pick-date input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    cursor: pointer;
   }
   #pick-date.set {
     background-color: var(--fill);
@@ -764,9 +795,12 @@
       <option value="weekend">This weekend</option>
       <option value="">This month</option>
       <option value="pick" id="picked-option">Pick a date…</option>
+      <option value="choose" id="choose-option" hidden>Another date…</option>
     </select>
-    <button id="pick-date" type="button" aria-label="Choose a specific date" title="Choose a date">📅</button>
-    <input type="date" id="date-picker" aria-label="Choose a date">
+    <label id="pick-date" title="Choose a date">
+      <span aria-hidden="true">📅</span>
+      <input type="date" id="date-picker" aria-label="Choose a date">
+    </label>
     <span class="chip-with-icon">
       <span class="chip-icon" aria-hidden="true">🕐</span>
       <select id="time-filter" aria-label="Time of day">
@@ -1368,10 +1402,23 @@ function restoreFilters() {
   try {
     const state = JSON.parse(localStorage.getItem(FILTER_KEY) || '{}');
     for (const id of FILTER_IDS) {
-      if (state[id] != null) document.getElementById(id).value = state[id];
+      const el = document.getElementById(id);
+      // A value the dropdown no longer offers would leave the select
+      // blank, which reads as "This month" / no limit without saying so.
+      const offered = [...el.options].some(o => o.value === state[id] && !o.hidden);
+      if (state[id] != null && offered) el.value = state[id];
     }
-    typeFilter = state.typeFilter || '';
-    if (state.pickedDate) document.getElementById('date-picker').value = state.pickedDate;
+    // Filters are a morning convenience, but a picked day is a one-off.
+    // Yesterday's pick restored today emptied the list and hid the
+    // weather — the app looked broken. A pick only survives while it is
+    // still today or later; otherwise the default range comes back.
+    const picker = document.getElementById('date-picker');
+    const pickStillAhead = state.pickedDate && state.pickedDate >= localDateKey();
+    if (pickStillAhead) picker.value = state.pickedDate;
+    const dateSelect = document.getElementById('date-filter');
+    if (dateSelect.value === 'pick' && !pickStillAhead) dateSelect.value = defaultFor('date-filter');
+    const knownTypes = [...document.querySelectorAll('#type-carousel button')].map(b => b.dataset.type);
+    typeFilter = knownTypes.includes(state.typeFilter) ? state.typeFilter : '';
     mode = state.mode === 'activities' ? 'activities' : 'events';
   } catch {}
 }
@@ -1749,6 +1796,7 @@ function renderFeed() {
   } else {
     pickedOption.textContent = 'Pick a date…';
   }
+  document.getElementById('choose-option').hidden = !picking;
 
   // Only cost and distance mean anything for places. Places are not
   // dated and carry no opening hours, so the day, the time of day and
@@ -1826,6 +1874,15 @@ function renderFeed() {
 
 }
 
+// Best effort: a browser that refuses still leaves the 📅 chip, which
+// opens on a direct tap. Touch browsers open the native picker from the
+// tap alone, and asking again there can make it flash shut.
+function openCalendar(picker, { fromTapOnInput = false } = {}) {
+  if (typeof picker.showPicker !== 'function') return;
+  if (fromTapOnInput && !matchMedia('(pointer: fine)').matches) return;
+  try { picker.showPicker(); } catch {}
+}
+
 async function loadFeed(weather) {
   weatherSummary = weather;
   const meta = document.getElementById('meta');
@@ -1880,12 +1937,18 @@ async function loadFeed(weather) {
         // Picking "Pick a date…" straight from the dropdown (rather than
         // via the 📅 button) still needs to open the native calendar —
         // otherwise the option sets the filter with no way to act on it.
-        if (id === 'date-filter' && document.getElementById('date-filter').value === 'pick') {
+        // Once a date is picked its option reads "Dec 5", and choosing
+        // it again fires no change — so "Another date…" is the way back
+        // into the calendar from here. Where the browser refuses to open
+        // it, the 📅 chip is lit and is a direct tap.
+        const dateSelect = document.getElementById('date-filter');
+        const wantsCalendar = id === 'date-filter' && (dateSelect.value === 'choose'
+          || (dateSelect.value === 'pick' && !document.getElementById('date-picker').value));
+        if (id === 'date-filter' && dateSelect.value === 'choose') dateSelect.value = 'pick';
+        if (wantsCalendar) {
           const picker = document.getElementById('date-picker');
           if (!picker.value) picker.value = localDateKey();
-          if (typeof picker.showPicker === 'function') {
-            try { picker.showPicker(); } catch {}
-          }
+          openCalendar(picker);
         }
         saveFilters();
         renderFeed();
@@ -1917,24 +1980,21 @@ async function loadFeed(weather) {
 
     const picker = document.getElementById('date-picker');
 
-    document.getElementById('pick-date').addEventListener('click', () => {
-      if (!picker.value) picker.value = localDateKey();
+    // A past day has nothing left on it; don't offer one.
+    picker.min = localDateKey();
+
+    // Touch browsers open the calendar on a tap of the input itself.
+    // Desktop Chrome only does so from its small calendar icon, so a
+    // click anywhere on the chip asks for it explicitly.
+    picker.addEventListener('click', () => openCalendar(picker, { fromTapOnInput: true }));
+
+    picker.addEventListener('change', () => {
+      if (!picker.value) return; // cleared in the picker: keep the last filter
       document.getElementById('date-filter').value = 'pick';
       if (happeningNow) {
         happeningNow = false;
         document.getElementById('happening-now').setAttribute('aria-pressed', 'false');
       }
-      saveFilters();
-      renderFeed();
-      // Open the native calendar straight away where it is supported;
-      // the date is already applied either way.
-      if (typeof picker.showPicker === 'function') {
-        try { picker.showPicker(); } catch {}
-      }
-    });
-
-    picker.addEventListener('change', () => {
-      document.getElementById('date-filter').value = 'pick';
       saveFilters();
       renderFeed();
     });
@@ -2102,7 +2162,14 @@ function clearSkeletons() {
 
 paintSkeletonRows();
 initMenu();
-loadWeather().then(loadFeed);
+// The date helpers arrive from a module script, which runs after this
+// one. Modules always finish before DOMContentLoaded, so starting there
+// means the data can never land before the code that draws it.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => loadWeather().then(loadFeed));
+} else {
+  loadWeather().then(loadFeed);
+}
 </script>
 </body>
 </html>
