@@ -1402,10 +1402,23 @@ function restoreFilters() {
   try {
     const state = JSON.parse(localStorage.getItem(FILTER_KEY) || '{}');
     for (const id of FILTER_IDS) {
-      if (state[id] != null) document.getElementById(id).value = state[id];
+      const el = document.getElementById(id);
+      // A value the dropdown no longer offers would leave the select
+      // blank, which reads as "This month" / no limit without saying so.
+      const offered = [...el.options].some(o => o.value === state[id] && !o.hidden);
+      if (state[id] != null && offered) el.value = state[id];
     }
-    typeFilter = state.typeFilter || '';
-    if (state.pickedDate) document.getElementById('date-picker').value = state.pickedDate;
+    // Filters are a morning convenience, but a picked day is a one-off.
+    // Yesterday's pick restored today emptied the list and hid the
+    // weather — the app looked broken. A pick only survives while it is
+    // still today or later; otherwise the default range comes back.
+    const picker = document.getElementById('date-picker');
+    const pickStillAhead = state.pickedDate && state.pickedDate >= localDateKey();
+    if (pickStillAhead) picker.value = state.pickedDate;
+    const dateSelect = document.getElementById('date-filter');
+    if (dateSelect.value === 'pick' && !pickStillAhead) dateSelect.value = defaultFor('date-filter');
+    const knownTypes = [...document.querySelectorAll('#type-carousel button')].map(b => b.dataset.type);
+    typeFilter = knownTypes.includes(state.typeFilter) ? state.typeFilter : '';
     mode = state.mode === 'activities' ? 'activities' : 'events';
   } catch {}
 }
@@ -1967,6 +1980,9 @@ async function loadFeed(weather) {
 
     const picker = document.getElementById('date-picker');
 
+    // A past day has nothing left on it; don't offer one.
+    picker.min = localDateKey();
+
     // Touch browsers open the calendar on a tap of the input itself.
     // Desktop Chrome only does so from its small calendar icon, so a
     // click anywhere on the chip asks for it explicitly.
@@ -2146,7 +2162,14 @@ function clearSkeletons() {
 
 paintSkeletonRows();
 initMenu();
-loadWeather().then(loadFeed);
+// The date helpers arrive from a module script, which runs after this
+// one. Modules always finish before DOMContentLoaded, so starting there
+// means the data can never land before the code that draws it.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => loadWeather().then(loadFeed));
+} else {
+  loadWeather().then(loadFeed);
+}
 </script>
 </body>
 </html>
