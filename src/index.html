@@ -321,6 +321,19 @@
     margin: 2px 0 0;
     padding-right: 1rem;
   }
+  .row-note {
+    margin: 3px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--free);
+  }
+  /* Today is the one worth a stronger cue. */
+  .row-note.free-today {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--free) 22%, transparent);
+  }
   .description {
     margin: 2px 0 0;
     font-size: 15px;
@@ -790,8 +803,10 @@
 <script type="module">
   // Pure and unit-tested (scripts/test-forecast.mjs); exposed as a
   // global so the plain script below can call it like everything else.
-  import { hoursForDate } from './lib/forecast.js';
-  window.hoursForDate = hoursForDate;
+  import { hoursForDate, nextFirstThursday, isFirstThursday } from './lib/forecast.js';
+  // Every import needs exposing, not just the first one — the plain
+  // script below shares no scope with this module.
+  Object.assign(window, { hoursForDate, nextFirstThursday, isFirstThursday });
 </script>
 <script>
 // date_text is a free-text string like "September 1, 2026",
@@ -1510,7 +1525,7 @@ function mapsUrl(query) {
     : `https://maps.google.com/?q=${q}`;
 }
 
-function row({ href, name, kind, kindClass, free, facts, description, emoji }) {
+function row({ href, name, kind, kindClass, free, facts, description, emoji, note, noteClass }) {
   const li = document.createElement('li');
 
   // The whole cell is the tap target, not just the title — bigger
@@ -1561,6 +1576,13 @@ function row({ href, name, kind, kindClass, free, facts, description, emoji }) {
     desc.className = 'description';
     desc.textContent = description;
     link.appendChild(desc);
+  }
+
+  if (note) {
+    const el = document.createElement('div');
+    el.className = `row-note${noteClass ? ' ' + noteClass : ''}`;
+    el.textContent = note;
+    link.appendChild(el);
   }
 
   li.appendChild(link);
@@ -1657,10 +1679,24 @@ function todayHoursText(place) {
   return `${formatClock(today[0])}\u2013${formatClock(today[1])}`;
 }
 
+function firstThursdayNote(place, now = new Date()) {
+  const win = place.free_first_thursday;
+  if (!win) return null;
+
+  const next = nextFirstThursday(now);
+  const today = isFirstThursday(now, now);
+  const when = today
+    ? 'today'
+    : next.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+
+  return `Free ${when} ${formatClock(win.start)}\u2013${formatClock(win.end)}`;
+}
+
 function placeRow(p) {
   // No FREE badge here: nearly everything in the fallback is free, so
   // the badge is noise rather than signal.
   const state = openState(p);
+  const freeNote = firstThursdayNote(p);
 
   return row({
     href: mapsUrl(p.maps_query),
@@ -1674,6 +1710,8 @@ function placeRow(p) {
       todayHoursText(p),
     ].filter(Boolean).join(' \u00b7 '),
     description: p.description,
+    note: freeNote,
+    noteClass: freeNote && freeNote.startsWith('Free today') ? 'free-today' : null,
   });
 }
 
