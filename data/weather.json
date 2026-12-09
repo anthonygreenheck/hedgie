@@ -1,49 +1,38 @@
 {
-  "generated_at": "2026-12-08T03:18:17.776Z",
+  "generated_at": "2026-12-09T00:30:27.406Z",
   "source": "Open-Meteo forecast for Seattle, WA (47.6062, -122.3321)",
   "source_url": "https://open-meteo.com/en/docs?latitude=47.6062&longitude=-122.3321",
   "status": "ok",
   "items": [
     {
-      "date": "2026-12-07",
-      "temp_f": 47.6,
-      "condition": "Light drizzle",
-      "icon": "🌦️",
-      "high_f": 48.6,
-      "low_f": 41.4,
-      "precipitation_probability_max": 28,
-      "aqi": 40,
-      "aqi_category": "Good"
-    },
-    {
       "date": "2026-12-08",
-      "temp_f": null,
-      "condition": "Slight rain",
-      "icon": "🌧️",
-      "high_f": 54.9,
-      "low_f": 46.5,
-      "precipitation_probability_max": 71,
-      "aqi": null,
-      "aqi_category": null
+      "temp_f": 48.6,
+      "condition": "Dense drizzle",
+      "icon": "🌦️",
+      "high_f": 55,
+      "low_f": 46,
+      "precipitation_probability_max": 91,
+      "aqi": 30,
+      "aqi_category": "Good"
     },
     {
       "date": "2026-12-09",
       "temp_f": null,
       "condition": "Moderate drizzle",
       "icon": "🌦️",
-      "high_f": 52.6,
-      "low_f": 46.9,
-      "precipitation_probability_max": 85,
+      "high_f": 52.8,
+      "low_f": 46.4,
+      "precipitation_probability_max": 93,
       "aqi": null,
       "aqi_category": null
     },
     {
       "date": "2026-12-10",
       "temp_f": null,
-      "condition": "Slight rain showers",
+      "condition": "Moderate rain showers",
       "icon": "🌧️",
-      "high_f": 55.7,
-      "low_f": 42.7,
+      "high_f": 55,
+      "low_f": 42.2,
       "precipitation_probability_max": 96,
       "aqi": null,
       "aqi_category": null
@@ -51,541 +40,552 @@
     {
       "date": "2026-12-11",
       "temp_f": null,
-      "condition": "Light drizzle",
+      "condition": "Moderate drizzle",
       "icon": "🌦️",
-      "high_f": 46.1,
-      "low_f": 38.9,
-      "precipitation_probability_max": 24,
+      "high_f": 45.4,
+      "low_f": 38.5,
+      "precipitation_probability_max": 31,
       "aqi": null,
       "aqi_category": null
     },
     {
       "date": "2026-12-12",
       "temp_f": null,
-      "condition": "Light drizzle",
+      "condition": "Moderate drizzle",
       "icon": "🌦️",
-      "high_f": 41.9,
-      "low_f": 37.1,
-      "precipitation_probability_max": 63,
+      "high_f": 42.4,
+      "low_f": 36.8,
+      "precipitation_probability_max": 67,
       "aqi": null,
       "aqi_category": null
     },
     {
       "date": "2026-12-13",
       "temp_f": null,
-      "condition": "Light drizzle",
+      "condition": "Slight rain",
+      "icon": "🌧️",
+      "high_f": 43,
+      "low_f": 38.4,
+      "precipitation_probability_max": 67,
+      "aqi": null,
+      "aqi_category": null
+    },
+    {
+      "date": "2026-12-14",
+      "temp_f": null,
+      "condition": "Moderate drizzle",
       "icon": "🌦️",
-      "high_f": 44.7,
-      "low_f": 41.9,
-      "precipitation_probability_max": 63,
+      "high_f": 42.8,
+      "low_f": 38.9,
+      "precipitation_probability_max": 61,
       "aqi": null,
       "aqi_category": null
     }
   ],
   "hourly": [
     {
-      "time": "2026-12-07T00:00",
-      "temp_f": 42.3,
-      "icon": "🌤️",
-      "condition": "Mainly clear",
-      "precipitation_probability": 6
-    },
-    {
-      "time": "2026-12-07T01:00",
-      "temp_f": 41.7,
+      "time": "2026-12-08T00:00",
+      "temp_f": 48.7,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 9
+      "precipitation_probability": 39
     },
     {
-      "time": "2026-12-07T02:00",
-      "temp_f": 42.4,
+      "time": "2026-12-08T01:00",
+      "temp_f": 49.1,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 41
+    },
+    {
+      "time": "2026-12-08T02:00",
+      "temp_f": 48.9,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 46
+    },
+    {
+      "time": "2026-12-08T03:00",
+      "temp_f": 49.5,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 51
+    },
+    {
+      "time": "2026-12-08T04:00",
+      "temp_f": 48.5,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 51
+    },
+    {
+      "time": "2026-12-08T05:00",
+      "temp_f": 49.4,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 57
+    },
+    {
+      "time": "2026-12-08T06:00",
+      "temp_f": 49.5,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 46
+    },
+    {
+      "time": "2026-12-08T07:00",
+      "temp_f": 50.4,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 37
+    },
+    {
+      "time": "2026-12-08T08:00",
+      "temp_f": 50.5,
+      "icon": "🌦️",
+      "condition": "Moderate drizzle",
+      "precipitation_probability": 42
+    },
+    {
+      "time": "2026-12-08T09:00",
+      "temp_f": 50.1,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 80
+    },
+    {
+      "time": "2026-12-08T10:00",
+      "temp_f": 50.3,
+      "icon": "🌦️",
+      "condition": "Dense drizzle",
+      "precipitation_probability": 91
+    },
+    {
+      "time": "2026-12-08T11:00",
+      "temp_f": 51.1,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 80
+    },
+    {
+      "time": "2026-12-08T12:00",
+      "temp_f": 53.4,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 47
+    },
+    {
+      "time": "2026-12-08T13:00",
+      "temp_f": 54.9,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 28
+    },
+    {
+      "time": "2026-12-08T14:00",
+      "temp_f": 52.8,
+      "icon": "⛅",
+      "condition": "Partly cloudy",
+      "precipitation_probability": 15
+    },
+    {
+      "time": "2026-12-08T15:00",
+      "temp_f": 51,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 11
+    },
+    {
+      "time": "2026-12-08T16:00",
+      "temp_f": 49.5,
       "icon": "☁️",
       "condition": "Overcast",
       "precipitation_probability": 7
     },
     {
-      "time": "2026-12-07T03:00",
-      "temp_f": 43.6,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 8
-    },
-    {
-      "time": "2026-12-07T04:00",
-      "temp_f": 44.2,
+      "time": "2026-12-08T17:00",
+      "temp_f": 48.2,
       "icon": "☁️",
       "condition": "Overcast",
       "precipitation_probability": 6
     },
     {
-      "time": "2026-12-07T05:00",
-      "temp_f": 44.5,
+      "time": "2026-12-08T18:00",
+      "temp_f": 47.8,
       "icon": "☁️",
       "condition": "Overcast",
       "precipitation_probability": 5
     },
     {
-      "time": "2026-12-07T06:00",
-      "temp_f": 44.4,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 6
-    },
-    {
-      "time": "2026-12-07T07:00",
-      "temp_f": 44.1,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 3
-    },
-    {
-      "time": "2026-12-07T08:00",
-      "temp_f": 44.6,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 3
-    },
-    {
-      "time": "2026-12-07T09:00",
-      "temp_f": 45,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 2
-    },
-    {
-      "time": "2026-12-07T10:00",
-      "temp_f": 45.9,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 2
-    },
-    {
-      "time": "2026-12-07T11:00",
+      "time": "2026-12-08T19:00",
       "temp_f": 46.8,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 2
+      "precipitation_probability": 5
     },
     {
-      "time": "2026-12-07T12:00",
-      "temp_f": 47.3,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 4
-    },
-    {
-      "time": "2026-12-07T13:00",
-      "temp_f": 47.7,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 10
-    },
-    {
-      "time": "2026-12-07T14:00",
-      "temp_f": 48,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 12
-    },
-    {
-      "time": "2026-12-07T15:00",
-      "temp_f": 48.1,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 18
-    },
-    {
-      "time": "2026-12-07T16:00",
-      "temp_f": 48.4,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 26
-    },
-    {
-      "time": "2026-12-07T17:00",
-      "temp_f": 48.4,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 19
-    },
-    {
-      "time": "2026-12-07T18:00",
-      "temp_f": 48,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 27
-    },
-    {
-      "time": "2026-12-07T19:00",
-      "temp_f": 47.6,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 24
-    },
-    {
-      "time": "2026-12-07T20:00",
-      "temp_f": 47.5,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 24
-    },
-    {
-      "time": "2026-12-07T21:00",
-      "temp_f": 47.7,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 28
-    },
-    {
-      "time": "2026-12-07T22:00",
-      "temp_f": 48.3,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 27
-    },
-    {
-      "time": "2026-12-07T23:00",
-      "temp_f": 48.1,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 26
-    },
-    {
-      "time": "2026-12-08T00:00",
-      "temp_f": 48,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 31
-    },
-    {
-      "time": "2026-12-08T01:00",
-      "temp_f": 48,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 44
-    },
-    {
-      "time": "2026-12-08T02:00",
-      "temp_f": 48.6,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 40
-    },
-    {
-      "time": "2026-12-08T03:00",
-      "temp_f": 48.8,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 42
-    },
-    {
-      "time": "2026-12-08T04:00",
-      "temp_f": 48.9,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 47
-    },
-    {
-      "time": "2026-12-08T05:00",
-      "temp_f": 48.8,
-      "icon": "🌦️",
-      "condition": "Moderate drizzle",
-      "precipitation_probability": 56
-    },
-    {
-      "time": "2026-12-08T06:00",
-      "temp_f": 48.8,
-      "icon": "🌦️",
-      "condition": "Moderate drizzle",
-      "precipitation_probability": 52
-    },
-    {
-      "time": "2026-12-08T07:00",
-      "temp_f": 48.9,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 58
-    },
-    {
-      "time": "2026-12-08T08:00",
-      "temp_f": 49.1,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 63
-    },
-    {
-      "time": "2026-12-08T09:00",
-      "temp_f": 49.8,
-      "icon": "🌧️",
-      "condition": "Slight rain",
-      "precipitation_probability": 62
-    },
-    {
-      "time": "2026-12-08T10:00",
-      "temp_f": 51.4,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 64
-    },
-    {
-      "time": "2026-12-08T11:00",
-      "temp_f": 52.8,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 71
-    },
-    {
-      "time": "2026-12-08T12:00",
-      "temp_f": 54.9,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 67
-    },
-    {
-      "time": "2026-12-08T13:00",
-      "temp_f": 52.9,
-      "icon": "⛅",
-      "condition": "Partly cloudy",
-      "precipitation_probability": 48
-    },
-    {
-      "time": "2026-12-08T14:00",
-      "temp_f": 52.3,
-      "icon": "⛅",
-      "condition": "Partly cloudy",
-      "precipitation_probability": 27
-    },
-    {
-      "time": "2026-12-08T15:00",
-      "temp_f": 50.4,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 27
-    },
-    {
-      "time": "2026-12-08T16:00",
-      "temp_f": 49.8,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 19
-    },
-    {
-      "time": "2026-12-08T17:00",
-      "temp_f": 49.5,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 12
-    },
-    {
-      "time": "2026-12-08T18:00",
-      "temp_f": 48.6,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 10
-    },
-    {
-      "time": "2026-12-08T19:00",
-      "temp_f": 47.6,
+      "time": "2026-12-08T20:00",
+      "temp_f": 46.2,
       "icon": "☁️",
       "condition": "Overcast",
       "precipitation_probability": 6
     },
     {
-      "time": "2026-12-08T20:00",
-      "temp_f": 46.9,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 11
-    },
-    {
       "time": "2026-12-08T21:00",
-      "temp_f": 46.6,
+      "temp_f": 46.7,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 11
+      "precipitation_probability": 6
     },
     {
       "time": "2026-12-08T22:00",
-      "temp_f": 46.5,
+      "temp_f": 46.8,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 10
+    },
+    {
+      "time": "2026-12-08T23:00",
+      "temp_f": 47.3,
       "icon": "☁️",
       "condition": "Overcast",
       "precipitation_probability": 15
     },
     {
-      "time": "2026-12-08T23:00",
-      "temp_f": 47,
+      "time": "2026-12-09T00:00",
+      "temp_f": 46.8,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 21
-    },
-    {
-      "time": "2026-12-09T00:00",
-      "temp_f": 47.3,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 23
+      "precipitation_probability": 15
     },
     {
       "time": "2026-12-09T01:00",
-      "temp_f": 47.2,
+      "temp_f": 47,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 18
+    },
+    {
+      "time": "2026-12-09T02:00",
+      "temp_f": 46.7,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 16
+    },
+    {
+      "time": "2026-12-09T03:00",
+      "temp_f": 46.8,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 16
+    },
+    {
+      "time": "2026-12-09T04:00",
+      "temp_f": 46.6,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 23
+    },
+    {
+      "time": "2026-12-09T05:00",
+      "temp_f": 47.1,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 29
+    },
+    {
+      "time": "2026-12-09T06:00",
+      "temp_f": 47.7,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 35
+    },
+    {
+      "time": "2026-12-09T07:00",
+      "temp_f": 48.4,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 54
+    },
+    {
+      "time": "2026-12-09T08:00",
+      "temp_f": 48.8,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 66
+    },
+    {
+      "time": "2026-12-09T09:00",
+      "temp_f": 49.3,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 70
+    },
+    {
+      "time": "2026-12-09T10:00",
+      "temp_f": 50.4,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 74
+    },
+    {
+      "time": "2026-12-09T11:00",
+      "temp_f": 51,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 93
+    },
+    {
+      "time": "2026-12-09T12:00",
+      "temp_f": 51.3,
+      "icon": "🌦️",
+      "condition": "Moderate drizzle",
+      "precipitation_probability": 71
+    },
+    {
+      "time": "2026-12-09T13:00",
+      "temp_f": 52.2,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 70
+    },
+    {
+      "time": "2026-12-09T14:00",
+      "temp_f": 52.8,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 47
+    },
+    {
+      "time": "2026-12-09T15:00",
+      "temp_f": 52.3,
       "icon": "☁️",
       "condition": "Overcast",
       "precipitation_probability": 45
     },
     {
-      "time": "2026-12-09T02:00",
-      "temp_f": 47.4,
+      "time": "2026-12-09T16:00",
+      "temp_f": 52.1,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 28
+      "precipitation_probability": 59
     },
     {
-      "time": "2026-12-09T03:00",
-      "temp_f": 47.4,
+      "time": "2026-12-09T17:00",
+      "temp_f": 51.8,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 18
+      "precipitation_probability": 48
     },
     {
-      "time": "2026-12-09T04:00",
-      "temp_f": 47.6,
+      "time": "2026-12-09T18:00",
+      "temp_f": 51.1,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 37
+    },
+    {
+      "time": "2026-12-09T19:00",
+      "temp_f": 51,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 17
+    },
+    {
+      "time": "2026-12-09T20:00",
+      "temp_f": 50.7,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 16
+    },
+    {
+      "time": "2026-12-09T21:00",
+      "temp_f": 50.2,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 9
+    },
+    {
+      "time": "2026-12-09T22:00",
+      "temp_f": 50.5,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 7
+    },
+    {
+      "time": "2026-12-09T23:00",
+      "temp_f": 50.3,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 9
+    },
+    {
+      "time": "2026-12-10T00:00",
+      "temp_f": 50.4,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 10
+    },
+    {
+      "time": "2026-12-10T01:00",
+      "temp_f": 50.4,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 10
+    },
+    {
+      "time": "2026-12-10T02:00",
+      "temp_f": 50.3,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 14
+    },
+    {
+      "time": "2026-12-10T03:00",
+      "temp_f": 50.1,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 12
+    },
+    {
+      "time": "2026-12-10T04:00",
+      "temp_f": 50.2,
       "icon": "☁️",
       "condition": "Overcast",
       "precipitation_probability": 21
     },
     {
-      "time": "2026-12-09T05:00",
-      "temp_f": 47.6,
+      "time": "2026-12-10T05:00",
+      "temp_f": 50.1,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 24
+      "precipitation_probability": 71
     },
     {
-      "time": "2026-12-09T06:00",
-      "temp_f": 46.9,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 34
-    },
-    {
-      "time": "2026-12-09T07:00",
-      "temp_f": 47.4,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 75
-    },
-    {
-      "time": "2026-12-09T08:00",
-      "temp_f": 47.5,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 75
-    },
-    {
-      "time": "2026-12-09T09:00",
-      "temp_f": 48,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 75
-    },
-    {
-      "time": "2026-12-09T10:00",
-      "temp_f": 48.8,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 75
-    },
-    {
-      "time": "2026-12-09T11:00",
-      "temp_f": 50,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 85
-    },
-    {
-      "time": "2026-12-09T12:00",
-      "temp_f": 51.5,
-      "icon": "🌦️",
-      "condition": "Moderate drizzle",
-      "precipitation_probability": 85
-    },
-    {
-      "time": "2026-12-09T13:00",
-      "temp_f": 51.8,
-      "icon": "🌦️",
-      "condition": "Moderate drizzle",
-      "precipitation_probability": 85
-    },
-    {
-      "time": "2026-12-09T14:00",
-      "temp_f": 51.6,
-      "icon": "🌦️",
-      "condition": "Moderate drizzle",
-      "precipitation_probability": 85
-    },
-    {
-      "time": "2026-12-09T15:00",
-      "temp_f": 51.7,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 85
-    },
-    {
-      "time": "2026-12-09T16:00",
-      "temp_f": 51.3,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 85
-    },
-    {
-      "time": "2026-12-09T17:00",
+      "time": "2026-12-10T06:00",
       "temp_f": 50.5,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 76
-    },
-    {
-      "time": "2026-12-09T18:00",
-      "temp_f": 51.5,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 76
+      "precipitation_probability": 71
     },
     {
-      "time": "2026-12-09T19:00",
-      "temp_f": 52.5,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 76
+      "time": "2026-12-10T07:00",
+      "temp_f": 50.1,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 71
     },
     {
-      "time": "2026-12-09T20:00",
+      "time": "2026-12-10T08:00",
+      "temp_f": 50.6,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 71
+    },
+    {
+      "time": "2026-12-10T09:00",
       "temp_f": 52.3,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 76
+      "icon": "🌧️",
+      "condition": "Slight rain",
+      "precipitation_probability": 71
     },
     {
-      "time": "2026-12-09T21:00",
-      "temp_f": 52.1,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 76
+      "time": "2026-12-10T10:00",
+      "temp_f": 53.7,
+      "icon": "🌧️",
+      "condition": "Slight rain",
+      "precipitation_probability": 71
     },
     {
-      "time": "2026-12-09T22:00",
-      "temp_f": 51.4,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 76
+      "time": "2026-12-10T11:00",
+      "temp_f": 55,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 96
     },
     {
-      "time": "2026-12-09T23:00",
-      "temp_f": 51.1,
+      "time": "2026-12-10T12:00",
+      "temp_f": 54.5,
+      "icon": "🌦️",
+      "condition": "Moderate drizzle",
+      "precipitation_probability": 96
+    },
+    {
+      "time": "2026-12-10T13:00",
+      "temp_f": 51.8,
+      "icon": "🌧️",
+      "condition": "Moderate rain showers",
+      "precipitation_probability": 96
+    },
+    {
+      "time": "2026-12-10T14:00",
+      "temp_f": 47.3,
+      "icon": "🌦️",
+      "condition": "Moderate drizzle",
+      "precipitation_probability": 96
+    },
+    {
+      "time": "2026-12-10T15:00",
+      "temp_f": 46.1,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 96
+    },
+    {
+      "time": "2026-12-10T16:00",
+      "temp_f": 46,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 46
+      "precipitation_probability": 96
+    },
+    {
+      "time": "2026-12-10T17:00",
+      "temp_f": 45.2,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 37
+    },
+    {
+      "time": "2026-12-10T18:00",
+      "temp_f": 45,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 37
+    },
+    {
+      "time": "2026-12-10T19:00",
+      "temp_f": 44.6,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 37
+    },
+    {
+      "time": "2026-12-10T20:00",
+      "temp_f": 44.2,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 37
+    },
+    {
+      "time": "2026-12-10T21:00",
+      "temp_f": 43.6,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 37
+    },
+    {
+      "time": "2026-12-10T22:00",
+      "temp_f": 43.1,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 37
+    },
+    {
+      "time": "2026-12-10T23:00",
+      "temp_f": 42.5,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 31
     }
   ]
 }
