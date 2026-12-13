@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T06:14:16.404Z",
+  "generated_at": "2026-12-13T04:57:37.151Z",
   "source": "events12.com/seattle (https://www.events12.com/seattle/)",
   "status": "ok",
   "sources": [
@@ -7,8 +7,8 @@
       "id": "events12",
       "label": "events12.com/seattle (https://www.events12.com/seattle/)",
       "status": "ok",
-      "fetched": 154,
-      "contributed": 153
+      "fetched": 151,
+      "contributed": 151
     }
   ],
   "items": [
@@ -469,18 +469,6 @@
       "source": "events12"
     },
     {
-      "name": "Hip Nutcracker",
-      "is_free": false,
-      "date_text": "December 12, 2026 (3 p.m.)",
-      "neighborhood": "Belltown",
-      "distance_from_downtown": "0.2 miles W",
-      "address": "The Moore Theatre, 1932 2nd Ave, Seattle, WA 98101",
-      "source_url": "https://www.stgpresents.org/events/hip-hop-nutcracker-featuring-kurtis-blow/",
-      "category": "dance",
-      "description": null,
-      "source": "events12"
-    },
-    {
       "name": "Adult science night",
       "is_free": false,
       "date_text": "December 12, 2026 (7 to 11 p.m.)",
@@ -507,11 +495,11 @@
     {
       "name": "Jazzy party",
       "is_free": false,
-      "date_text": "December 12, 2026 (3 & 7:30 p.m.)",
+      "date_text": "December 12, 2026 (7:30 p.m.)",
       "neighborhood": "Wallingford",
       "distance_from_downtown": "4.7 miles N",
       "address": "Good Shepherd Center, 4649 Sunnyside Ave N, Seattle, WA 98103",
-      "source_url": "https://www.bluestreetvoices.com/events",
+      "source_url": "https://www.bluestreetvoices.com/event-details/cool-yule-evening-show-7-30",
       "category": "party, bar events",
       "description": null,
       "source": "events12"
@@ -541,25 +529,13 @@
       "source": "events12"
     },
     {
-      "name": "Roller derby (south)",
+      "name": "Roller derby",
       "is_free": false,
       "date_text": "December 12, 2026 (5:45 p.m.)",
       "neighborhood": "White Center",
       "distance_from_downtown": "7.8 miles S",
       "address": "Southgate Roller Rink, 9646 17th Ave SW, Seattle, WA 98106",
       "source_url": "https://ratcityrollerderby.com/events/season-21-home-team-bout-2-throttle-rockets-v-grave-danger-december-12-2026/",
-      "category": "spectator sport",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Roller derby (north)",
-      "is_free": false,
-      "date_text": "December 12, 2026 (5 p.m.)",
-      "neighborhood": "Lynnwood",
-      "distance_from_downtown": "16 miles N",
-      "address": "Seaview Hall, 200th St SW, Lynnwood, WA 98036",
-      "source_url": "https://www.facebook.com/events/1840424263772007",
       "category": "spectator sport",
       "description": null,
       "source": "events12"
@@ -579,7 +555,7 @@
     {
       "name": "Wine walk",
       "is_free": false,
-      "date_text": "December 12, 2026 (4 to 7 p.m.)",
+      "date_text": "December 12, 2026 (SALES ENDED)",
       "neighborhood": "Bothell",
       "distance_from_downtown": "20 miles NE",
       "address": "Bothell Kenmore Chamber of Commerce, 10031 Main St, Bothell, WA 98011",
@@ -595,7 +571,7 @@
       "neighborhood": "Federal Way",
       "distance_from_downtown": "25 miles S",
       "address": "Pacific Bonsai Museum, 2515 S 336th St, Federal Way, WA 98003",
-      "source_url": "https://pacificbonsaimuseum.org/events/a-bonsai-solstice-2026-2/?occurrence=2026-12-12",
+      "source_url": "https://pacificbonsaimuseum.org/events/a-bonsai-solstice-2026-2/",
       "category": "parade, lights",
       "description": null,
       "source": "events12"
@@ -697,18 +673,6 @@
       "source": "events12"
     },
     {
-      "name": "Dirt-bike racing",
-      "is_free": false,
-      "date_text": "December 12 & 19, 2026 (3:30 p.m.)",
-      "neighborhood": "Monroe",
-      "distance_from_downtown": "33 miles NE",
-      "address": "Evergreen Speedway, 14405 179th Ave SE, Monroe, WA 98272",
-      "source_url": "https://whrmotorsports.com/arenacross-ax/",
-      "category": "spectator sport",
-      "description": null,
-      "source": "events12"
-    },
-    {
       "name": "Handel’s Messiah",
       "is_free": false,
       "date_text": "December 12 - 20, 2026",
@@ -716,18 +680,6 @@
       "distance_from_downtown": null,
       "address": null,
       "source_url": "https://harmoniaseattle.org/concerts/2026-12-12",
-      "category": "music",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Holiday concerts",
-      "is_free": false,
-      "date_text": "December 12 - 21, 2026",
-      "neighborhood": "multiple locations",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.facebook.com/events/2033811233965098/2033811243965097/",
       "category": "music",
       "description": null,
       "source": "events12"
@@ -745,30 +697,6 @@
       "source": "events12"
     },
     {
-      "name": "Christmas ships",
-      "is_free": false,
-      "date_text": "December 12 - 23, 2026",
-      "neighborhood": "multiple locations",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.argosycruises.com/cruises/christmas-ship-festival/",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Christmas improv",
-      "is_free": false,
-      "date_text": "December 12 - 23, 2026",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0.4 miles SW",
-      "address": "Unexpected Productions Improv, 1428 Post Alley, Seattle, WA 98101",
-      "source_url": "https://www.eventbrite.com/e/an-improvised-christmas-carol-tickets-1984491097293",
-      "category": "play, musical, show",
-      "description": null,
-      "source": "events12"
-    },
-    {
       "name": "Holiday fair (south)",
       "is_free": false,
       "date_text": "December 12 - 23, 2026 (4:30 to 9:30 p.m.)",
@@ -777,42 +705,6 @@
       "address": "Washington State Fair Events Center, 110 9th Ave SW, Puyallup, WA 98371",
       "source_url": "https://www.thefair.com/holiday-magic/",
       "category": "festival, art fair",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Family Christmas experience",
-      "is_free": false,
-      "date_text": "December 12 - 24, 2026",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0 miles",
-      "address": "Westlake Center, 400 Pine St, Seattle, WA 98101",
-      "source_url": "https://litimmersive.com/",
-      "category": "other",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Bellevue street show",
-      "is_free": true,
-      "date_text": "December 12 - 24, 2026 (7 p.m.)",
-      "neighborhood": "Bellevue",
-      "distance_from_downtown": "10 miles E",
-      "address": "NE 7th St & Bellevue Way NE, Bellevue, WA 98004",
-      "source_url": "https://bellevuecollection.com/snowflakelane/",
-      "category": "play, musical, show",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Bavarian Christmas",
-      "is_free": true,
-      "date_text": "December 12 - 24, 2026",
-      "neighborhood": "Leavenworth",
-      "distance_from_downtown": "117 miles E",
-      "address": "Front Street Park, 820 Front St, Leavenworth, WA 98826",
-      "source_url": "https://leavenworth.org/christmastown",
-      "category": "parade, lights",
       "description": null,
       "source": "events12"
     },
@@ -865,25 +757,13 @@
       "source": "events12"
     },
     {
-      "name": "Winter at Seattle Center",
-      "is_free": true,
-      "date_text": "December 12 - 27, 2026",
-      "neighborhood": "Lower Queen Anne",
-      "distance_from_downtown": "0.8 miles NW",
-      "address": "Seattle Center, 305 Harrison St, Seattle, WA 98109",
-      "source_url": "https://www.seattlecenter.com/events/featured-events/winterfest",
-      "category": "festival, art fair",
-      "description": null,
-      "source": "events12"
-    },
-    {
       "name": "Nutcracker ballet",
       "is_free": false,
       "date_text": "December 12 - 27, 2026",
-      "neighborhood": "Seattle Center",
-      "distance_from_downtown": "1.2 miles NW",
-      "address": "McCaw Hall, 321 Mercer St, Seattle, WA 98109",
-      "source_url": "https://www.pnb.org/nutcracker/",
+      "neighborhood": "multiple locations",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://www.evergreencityballet.org/the-nutcracker",
       "category": "dance",
       "description": null,
       "source": "events12"
@@ -897,18 +777,6 @@
       "address": "The Lights of Christmas, 20800 Marine Dr, Stanwood, WA 98292",
       "source_url": "https://www.thelightsofchristmas.com/event/",
       "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Santa & reindeer",
-      "is_free": false,
-      "date_text": "December 12 - 30, 2026",
-      "neighborhood": "Issaquah",
-      "distance_from_downtown": "14 miles SE",
-      "address": "Cougar Mountain Zoo, 19525 SE 54th St, Issaquah, WA 98027",
-      "source_url": "https://www.cougarmountainzoo.org/issaquah-reindeer-festival-offseason/",
-      "category": "festival, art fair",
       "description": null,
       "source": "events12"
     },
@@ -961,18 +829,6 @@
       "source": "events12"
     },
     {
-      "name": "Christmas trees in Auburn",
-      "is_free": true,
-      "date_text": "December 12, 2026 - Jan. 3, 2027 (12 to 4 p.m.)",
-      "neighborhood": "Auburn",
-      "distance_from_downtown": "29 miles S",
-      "address": "White River Valley Museum, 918 H St SE, Auburn, WA 98002",
-      "source_url": "https://www.wrvmuseum.org/tree-registration",
-      "category": "festival, art fair",
-      "description": null,
-      "source": "events12"
-    },
-    {
       "name": "Lights at Tacoma zoo",
       "is_free": false,
       "date_text": "December 12, 2026 - Jan. 3, 2027 (4:30 to 10 p.m.)",
@@ -1021,18 +877,6 @@
       "source": "events12"
     },
     {
-      "name": "Glowing art",
-      "is_free": true,
-      "date_text": "December 12, 2026 - Feb. 27, 2027",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0.1 miles SE",
-      "address": "Coliseum, 500 Pike St, Seattle, WA 98101",
-      "source_url": "https://conruartfoundation.org/coliseum-of-art/let-there-be-light",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
       "name": "Hockey",
       "is_free": false,
       "date_text": "December 12, 2026 - April 3, 2027",
@@ -1041,18 +885,6 @@
       "address": "Climate Pledge Arena, 334 1st Ave N, Seattle, WA 98109",
       "source_url": "https://www.nhl.com/kraken/schedule/2026-12-01",
       "category": "spectator sport",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Free things to do",
-      "is_free": true,
-      "date_text": "December 12, 2026 - Dec. 31, 2027",
-      "neighborhood": null,
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.seattlespheres.com/visit-spheres",
-      "category": "other",
       "description": null,
       "source": "events12"
     },
@@ -1081,6 +913,18 @@
       "source": "events12"
     },
     {
+      "name": "Holiday concerts",
+      "is_free": false,
+      "date_text": "December 13 - 21, 2026",
+      "neighborhood": "multiple locations",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://www.facebook.com/events/2033811233965098/2033811243965097/",
+      "category": "music",
+      "description": null,
+      "source": "events12"
+    },
+    {
       "name": "Holiday chorus",
       "is_free": false,
       "date_text": "December 13 - 22, 2026",
@@ -1089,6 +933,54 @@
       "address": "Benaroya Hall, 200 University St, Seattle, WA 98101",
       "source_url": "https://www.seattlemenschorus.org/2026/09/03/prance-and-be-merry/",
       "category": "music",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Christmas improv",
+      "is_free": false,
+      "date_text": "December 13 - 23, 2026",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.4 miles SW",
+      "address": "Unexpected Productions Improv, 1428 Post Alley, Seattle, WA 98101",
+      "source_url": "https://www.eventbrite.com/e/an-improvised-christmas-carol-tickets-1984491097293",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Family Christmas experience",
+      "is_free": false,
+      "date_text": "December 13 - 24, 2026",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0 miles",
+      "address": "Westlake Center, 400 Pine St, Seattle, WA 98101",
+      "source_url": "https://litimmersive.com/",
+      "category": "other",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Bellevue street show",
+      "is_free": true,
+      "date_text": "December 13 - 24, 2026 (7 p.m.)",
+      "neighborhood": "Bellevue",
+      "distance_from_downtown": "10 miles E",
+      "address": "NE 7th St & Bellevue Way NE, Bellevue, WA 98004",
+      "source_url": "https://bellevuecollection.com/snowflakelane/",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Bavarian Christmas",
+      "is_free": true,
+      "date_text": "December 13 - 24, 2026",
+      "neighborhood": "Leavenworth",
+      "distance_from_downtown": "117 miles E",
+      "address": "Front Street Park, 820 Front St, Leavenworth, WA 98826",
+      "source_url": "https://leavenworth.org/christmastown",
+      "category": "parade, lights",
       "description": null,
       "source": "events12"
     },
@@ -1129,6 +1021,30 @@
       "source": "events12"
     },
     {
+      "name": "Winter at Seattle Center",
+      "is_free": true,
+      "date_text": "December 13 - 27, 2026",
+      "neighborhood": "Lower Queen Anne",
+      "distance_from_downtown": "0.8 miles NW",
+      "address": "Seattle Center, 305 Harrison St, Seattle, WA 98109",
+      "source_url": "https://www.seattlecenter.com/events/featured-events/winterfest",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Nutcracker ballet",
+      "is_free": false,
+      "date_text": "December 13 - 27, 2026",
+      "neighborhood": "Seattle Center",
+      "distance_from_downtown": "1.2 miles NW",
+      "address": "McCaw Hall, 321 Mercer St, Seattle, WA 98109",
+      "source_url": "https://www.pnb.org/nutcracker/",
+      "category": "dance",
+      "description": null,
+      "source": "events12"
+    },
+    {
       "name": "Weekend brunch cruise",
       "is_free": false,
       "date_text": "December 13 - 27, 2026 (11 a.m. to 1 p.m.)",
@@ -1153,6 +1069,42 @@
       "source": "events12"
     },
     {
+      "name": "Santa & reindeer",
+      "is_free": false,
+      "date_text": "December 13 - 30, 2026",
+      "neighborhood": "Issaquah",
+      "distance_from_downtown": "14 miles SE",
+      "address": "Cougar Mountain Zoo, 19525 SE 54th St, Issaquah, WA 98027",
+      "source_url": "https://www.cougarmountainzoo.org/issaquah-reindeer-festival-offseason/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Christmas trees in Auburn",
+      "is_free": true,
+      "date_text": "December 13, 2026 - Jan. 3, 2027 (12 to 4 p.m.)",
+      "neighborhood": "Auburn",
+      "distance_from_downtown": "29 miles S",
+      "address": "White River Valley Museum, 918 H St SE, Auburn, WA 98002",
+      "source_url": "https://www.wrvmuseum.org/tree-registration",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Glowing art",
+      "is_free": true,
+      "date_text": "December 13, 2026 - Feb. 27, 2027",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.1 miles SE",
+      "address": "Coliseum, 500 Pike St, Seattle, WA 98101",
+      "source_url": "https://conruartfoundation.org/coliseum-of-art/let-there-be-light",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
       "name": "Huskies basketball",
       "is_free": false,
       "date_text": "December 13, 2026 - March 6, 2027",
@@ -1165,6 +1117,30 @@
       "source": "events12"
     },
     {
+      "name": "Free things to do",
+      "is_free": true,
+      "date_text": "December 13, 2026 - Dec. 31, 2027",
+      "neighborhood": null,
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://www.seattlespheres.com/visit-spheres",
+      "category": "other",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Vinyl records party",
+      "is_free": true,
+      "date_text": "December 14, 2026 (5 to 9 p.m.)",
+      "neighborhood": "University District",
+      "distance_from_downtown": "4.2 miles N",
+      "address": "The Mountaineering Club, 4507 Brooklyn Ave NE, Seattle, WA 98105",
+      "source_url": "https://resy.com/cities/seattle-wa/venues/the-mountaineering-club/events/vinyl-head-nights-2026-12-14-6",
+      "category": "party, bar events",
+      "description": null,
+      "source": "events12"
+    },
+    {
       "name": "Civic event",
       "is_free": false,
       "date_text": "December 16, 2026 (7:30 p.m.)",
@@ -1173,6 +1149,30 @@
       "address": "Town Hall Seattle, 1119 8th Ave, Seattle, WA 98101",
       "source_url": "https://townhallseattle.org/event/year-in-review-2026/",
       "category": "conference, expo",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Holiday laser show",
+      "is_free": false,
+      "date_text": "December 16, 2026",
+      "neighborhood": "Seattle Center",
+      "distance_from_downtown": "1 mile NW",
+      "address": "Pacific Science Center, 200 2nd Ave N, Seattle, WA 98109",
+      "source_url": "https://pacificsciencecenter.org/events/laser-winter-wonderland/",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Christmas ships",
+      "is_free": false,
+      "date_text": "December 16 - 23, 2026",
+      "neighborhood": "multiple locations",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://www.argosycruises.com/cruises/christmas-ship-festival/",
+      "category": "parade, lights",
       "description": null,
       "source": "events12"
     },
@@ -1285,18 +1285,6 @@
       "source": "events12"
     },
     {
-      "name": "Architectural tour",
-      "is_free": false,
-      "date_text": "December 19, 2026 (10 a.m. to 12 p.m.)",
-      "neighborhood": "Seattle area",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://seattlearchitecture.org/tours/",
-      "category": "run/walk, bike, swim",
-      "description": null,
-      "source": "events12"
-    },
-    {
       "name": "Beer festival",
       "is_free": false,
       "date_text": "December 19, 2026 (5 to 8 p.m.)",
@@ -1341,6 +1329,18 @@
       "address": "Magnuson Park, 7400 Sand Point Way NE, Seattle, WA 98115",
       "source_url": "https://magnusonseries.com/",
       "category": "run/walk, bike, swim",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Dirt-bike racing",
+      "is_free": false,
+      "date_text": "December 19, 2026 (3:30 p.m.)",
+      "neighborhood": "Monroe",
+      "distance_from_downtown": "33 miles NE",
+      "address": "Evergreen Speedway, 14405 179th Ave SE, Monroe, WA 98272",
+      "source_url": "https://whrmotorsports.com/arenacross-ax/",
+      "category": "spectator sport",
       "description": null,
       "source": "events12"
     },
@@ -1441,18 +1441,6 @@
       "source": "events12"
     },
     {
-      "name": "Christmas dinner",
-      "is_free": false,
-      "date_text": "December 24 - 25, 2026",
-      "neighborhood": "multiple locations",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://seattle.eater.com/maps/where-to-get-christmas-meals-in-seattle",
-      "category": "food, beverage",
-      "description": null,
-      "source": "events12"
-    },
-    {
       "name": "Movie: Fiddler on the Roof",
       "is_free": false,
       "date_text": "December 25, 2026 (noon)",
@@ -1509,18 +1497,6 @@
       "address": null,
       "source_url": "https://www.argosycruises.com/cruises/new-years-eve-cruises/",
       "category": "party, bar events",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "New Year’s Eve restaurants",
-      "is_free": false,
-      "date_text": "December 31, 2026",
-      "neighborhood": "multiple locations",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.opentable.com/events/new-years-eve?m=2",
-      "category": "food, beverage",
       "description": null,
       "source": "events12"
     },
