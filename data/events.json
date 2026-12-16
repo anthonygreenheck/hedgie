@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T06:11:27.257Z",
+  "generated_at": "2026-12-16T21:27:25.226Z",
   "source": "events12.com/seattle (https://www.events12.com/seattle/)",
   "status": "ok",
   "sources": [
@@ -7,8 +7,8 @@
       "id": "events12",
       "label": "events12.com/seattle (https://www.events12.com/seattle/)",
       "status": "ok",
-      "fetched": 150,
-      "contributed": 149
+      "fetched": 151,
+      "contributed": 150
     }
   ],
   "items": [
@@ -685,126 +685,6 @@
       "source": "events12"
     },
     {
-      "name": "Christmas improv",
-      "is_free": false,
-      "date_text": "December 15 - 23, 2026",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0.4 miles SW",
-      "address": "Unexpected Productions Improv, 1428 Post Alley, Seattle, WA 98101",
-      "source_url": "https://www.eventbrite.com/e/an-improvised-christmas-carol-tickets-1984491097293",
-      "category": "play, musical, show",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "German Christmas market",
-      "is_free": false,
-      "date_text": "December 15 - 26, 2026",
-      "neighborhood": "Seattle Center",
-      "distance_from_downtown": "1.1 miles NW",
-      "address": "Seattle Christmas Market, 305 Harrison St, Seattle, WA 98109",
-      "source_url": "https://seattlechristmasmarket.com/",
-      "category": "festival, art fair",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Live theater",
-      "is_free": false,
-      "date_text": "December 15 - 27, 2026",
-      "neighborhood": null,
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://taproottheatre.org/2026/little-women/",
-      "category": "play, musical, show",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Gingerbread Village",
-      "is_free": true,
-      "date_text": "December 15, 2026 - Jan. 1, 2027",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0.2 miles SE",
-      "address": "Sheraton Grand Seattle, 1400 6th Ave, Seattle, WA 98101",
-      "source_url": "https://www.breakthrought1d.org/greaternorthwest/events/gingerbread-village-november-19-january-1/",
-      "category": "festival, art fair",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Lights in Shoreline",
-      "is_free": true,
-      "date_text": "December 15, 2026 - Jan. 2, 2027",
-      "neighborhood": "Shoreline",
-      "distance_from_downtown": "11 miles N",
-      "address": "Park at Town Center, 17550 Aurora Ave N, Shoreline, WA 98133",
-      "source_url": "https://www.destinationshoreline.com/shorelights",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Lights in Bellevue garden",
-      "is_free": false,
-      "date_text": "December 15, 2026 - Jan. 3, 2027",
-      "neighborhood": "Bellevue",
-      "distance_from_downtown": "11 miles E",
-      "address": "Bellevue Botanical Garden, 12001 Main St, Bellevue, WA 98005",
-      "source_url": "https://bellevuebotanical.org/garden-dlights/",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Lights at Tacoma zoo",
-      "is_free": false,
-      "date_text": "December 15, 2026 - Jan. 3, 2027 (4:30 to 10 p.m.)",
-      "neighborhood": "Tacoma",
-      "distance_from_downtown": "40 miles SW",
-      "address": "Point Defiance Zoo, 5400 N Pearl St, Tacoma, WA 98407",
-      "source_url": "https://www.pdza.org/event/zoolights/",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Drive through lights (south)",
-      "is_free": false,
-      "date_text": "December 15, 2026 - Jan. 3, 2027 (5:30 to 9 p.m.)",
-      "neighborhood": "Spanaway",
-      "distance_from_downtown": "43 miles S",
-      "address": "Spanaway Park, 14905 Bresemann Blvd S, Spanaway, WA 98387",
-      "source_url": "https://www.piercecountywa.gov/1253/Fantasy-Lights",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Casino lights",
-      "is_free": true,
-      "date_text": "December 15, 2026 - Jan. 10, 2027 (4 to 10 p.m.)",
-      "neighborhood": "Tulalip",
-      "distance_from_downtown": "36 miles N",
-      "address": "Tulalip Amphitheater, 10400 34th Ave NE, Tulalip, WA 98271",
-      "source_url": "https://www.quilcedavillage.com/TulalipLightsAndIce",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Lights at Seattle zoo",
-      "is_free": false,
-      "date_text": "December 15, 2026 - Jan. 17, 2027 (4 to 9 p.m.)",
-      "neighborhood": "Phinney Ridge",
-      "distance_from_downtown": "4.1 miles N",
-      "address": "Woodland Park Zoo, 5500 Phinney Ave N, Seattle, WA 98103",
-      "source_url": "https://zoo.org/wildlanterns/",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
       "name": "Civic event",
       "is_free": false,
       "date_text": "December 16, 2026 (SOLD OUT)",
@@ -865,14 +745,14 @@
       "source": "events12"
     },
     {
-      "name": "Holiday concerts",
+      "name": "Christmas improv",
       "is_free": false,
       "date_text": "December 16 - 23, 2026",
-      "neighborhood": "multiple locations",
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.facebook.com/events/2033811233965098/2033811243965097/",
-      "category": "music",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.4 miles SW",
+      "address": "Unexpected Productions Improv, 1428 Post Alley, Seattle, WA 98101",
+      "source_url": "https://www.eventbrite.com/e/an-improvised-christmas-carol-tickets-1984491097293",
+      "category": "play, musical, show",
       "description": null,
       "source": "events12"
     },
@@ -884,6 +764,30 @@
       "distance_from_downtown": "10 miles E",
       "address": "NE 7th St & Bellevue Way NE, Bellevue, WA 98004",
       "source_url": "https://bellevuecollection.com/snowflakelane/",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "German Christmas market",
+      "is_free": false,
+      "date_text": "December 16 - 26, 2026",
+      "neighborhood": "Seattle Center",
+      "distance_from_downtown": "1.1 miles NW",
+      "address": "Seattle Christmas Market, 305 Harrison St, Seattle, WA 98109",
+      "source_url": "https://seattlechristmasmarket.com/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Live theater",
+      "is_free": false,
+      "date_text": "December 16 - 27, 2026",
+      "neighborhood": null,
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://villagetheatre.org/mainstage/comefromaway/",
       "category": "play, musical, show",
       "description": null,
       "source": "events12"
@@ -949,6 +853,30 @@
       "source": "events12"
     },
     {
+      "name": "Gingerbread Village",
+      "is_free": true,
+      "date_text": "December 16, 2026 - Jan. 1, 2027",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.2 miles SE",
+      "address": "Sheraton Grand Seattle, 1400 6th Ave, Seattle, WA 98101",
+      "source_url": "https://www.breakthrought1d.org/greaternorthwest/events/gingerbread-village-november-19-january-1/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Lights in Shoreline",
+      "is_free": true,
+      "date_text": "December 16, 2026 - Jan. 2, 2027",
+      "neighborhood": "Shoreline",
+      "distance_from_downtown": "11 miles N",
+      "address": "Park at Town Center, 17550 Aurora Ave N, Shoreline, WA 98133",
+      "source_url": "https://www.destinationshoreline.com/shorelights",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
       "name": "Fun holiday plays",
       "is_free": false,
       "date_text": "December 16, 2026 - Jan. 3, 2027",
@@ -957,6 +885,18 @@
       "address": null,
       "source_url": "https://www.seattlerep.org/plays/202627-season/peter-pan-goes-wrong",
       "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Lights in Bellevue garden",
+      "is_free": false,
+      "date_text": "December 16, 2026 - Jan. 3, 2027",
+      "neighborhood": "Bellevue",
+      "distance_from_downtown": "11 miles E",
+      "address": "Bellevue Botanical Garden, 12001 Main St, Bellevue, WA 98005",
+      "source_url": "https://bellevuebotanical.org/garden-dlights/",
+      "category": "parade, lights",
       "description": null,
       "source": "events12"
     },
@@ -973,6 +913,54 @@
       "source": "events12"
     },
     {
+      "name": "Lights at Tacoma zoo",
+      "is_free": false,
+      "date_text": "December 16, 2026 - Jan. 3, 2027 (4:30 to 10 p.m.)",
+      "neighborhood": "Tacoma",
+      "distance_from_downtown": "40 miles SW",
+      "address": "Point Defiance Zoo, 5400 N Pearl St, Tacoma, WA 98407",
+      "source_url": "https://www.pdza.org/event/zoolights/",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Drive through lights (south)",
+      "is_free": false,
+      "date_text": "December 16, 2026 - Jan. 3, 2027 (5:30 to 9 p.m.)",
+      "neighborhood": "Spanaway",
+      "distance_from_downtown": "43 miles S",
+      "address": "Spanaway Park, 14905 Bresemann Blvd S, Spanaway, WA 98387",
+      "source_url": "https://www.piercecountywa.gov/1253/Fantasy-Lights",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Casino lights",
+      "is_free": true,
+      "date_text": "December 16, 2026 - Jan. 10, 2027 (4 to 10 p.m.)",
+      "neighborhood": "Tulalip",
+      "distance_from_downtown": "36 miles N",
+      "address": "Tulalip Amphitheater, 10400 34th Ave NE, Tulalip, WA 98271",
+      "source_url": "https://www.quilcedavillage.com/TulalipLightsAndIce",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Lights at Seattle zoo",
+      "is_free": false,
+      "date_text": "December 16, 2026 - Jan. 17, 2027 (4 to 9 p.m.)",
+      "neighborhood": "Phinney Ridge",
+      "distance_from_downtown": "4.1 miles N",
+      "address": "Woodland Park Zoo, 5500 Phinney Ave N, Seattle, WA 98103",
+      "source_url": "https://zoo.org/wildlanterns/",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
       "name": "Glowing art",
       "is_free": true,
       "date_text": "December 16, 2026 - Feb. 27, 2027",
@@ -981,6 +969,18 @@
       "address": "Coliseum, 500 Pike St, Seattle, WA 98101",
       "source_url": "https://conruartfoundation.org/coliseum-of-art/let-there-be-light",
       "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Immersive experience",
+      "is_free": false,
+      "date_text": "December 16, 2026 - March 21, 2027",
+      "neighborhood": "Bellevue",
+      "distance_from_downtown": "11 miles E",
+      "address": "Spirit Halloween, 103 110th Ave NE, Bellevue, WA 98004",
+      "source_url": "https://fever.pxf.io/raXe2y",
+      "category": "other",
       "description": null,
       "source": "events12"
     },
@@ -1029,6 +1029,18 @@
       "address": null,
       "source_url": "https://www.fosswaterwayseaport.org/education-pages/free-3rd-thursday",
       "category": "other",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Holiday concerts",
+      "is_free": false,
+      "date_text": "December 17 - 23, 2026",
+      "neighborhood": "multiple locations",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://www.facebook.com/events/2033811233965098/2033811243965097/",
+      "category": "music",
       "description": null,
       "source": "events12"
     },
@@ -1189,18 +1201,6 @@
       "source": "events12"
     },
     {
-      "name": "Lights in the arboretum",
-      "is_free": false,
-      "date_text": "December 19, 2026 (7:30 p.m.)",
-      "neighborhood": "Montlake",
-      "distance_from_downtown": "4.4 miles NE",
-      "address": "Graham Visitors Center, 2300 Arboretum Dr E, Seattle, WA 98112",
-      "source_url": "https://arboretumfoundation.org/events/winter-solstice-walk/",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
       "name": "Holiday sing-along",
       "is_free": false,
       "date_text": "December 19, 2026 (5 & 8 p.m.)",
@@ -1345,18 +1345,6 @@
       "source": "events12"
     },
     {
-      "name": "Christmas sing along",
-      "is_free": false,
-      "date_text": "December 22 - 23, 2026 (7 p.m.)",
-      "neighborhood": "Central District",
-      "distance_from_downtown": "1.9 miles E",
-      "address": "Central Cinema, 1411 21st Ave, Seattle, WA 98122",
-      "source_url": "https://www.facebook.com/events/1137974402274469",
-      "category": "music",
-      "description": null,
-      "source": "events12"
-    },
-    {
       "name": "Beauty and The Beast",
       "is_free": false,
       "date_text": "December 22, 2026 - Jan. 3, 2027",
@@ -1377,6 +1365,18 @@
       "address": "Climate Pledge Arena, 334 1st Ave N, Seattle, WA 98109",
       "source_url": "https://www.nhl.com/kraken/schedule/2026-12-01",
       "category": "spectator sport",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Christmas sing along",
+      "is_free": false,
+      "date_text": "December 23, 2026 (7 p.m.)",
+      "neighborhood": "Central District",
+      "distance_from_downtown": "1.9 miles E",
+      "address": "Central Cinema, 1411 21st Ave, Seattle, WA 98122",
+      "source_url": "https://www.facebook.com/events/1137974402274469",
+      "category": "music",
       "description": null,
       "source": "events12"
     },
@@ -1645,6 +1645,18 @@
       "source": "events12"
     },
     {
+      "name": "Latin party",
+      "is_free": false,
+      "date_text": "December 31, 2026 (8 p.m.)",
+      "neighborhood": "SoDo",
+      "distance_from_downtown": "2.6 miles S",
+      "address": "Club Sur, 2901 1st Ave S, Seattle, WA 98134",
+      "source_url": "https://seattleclubsur.com/e/a-o-nuevo-en-el-sur-a-new-year-s-gala-2006095975064/",
+      "category": "party, bar events",
+      "description": null,
+      "source": "events12"
+    },
+    {
       "name": "Improvised comedy (early show)",
       "is_free": false,
       "date_text": "December 31, 2026 (7 p.m.)",
@@ -1687,7 +1699,7 @@
       "neighborhood": "Columbia City",
       "distance_from_downtown": "4.9 miles SE",
       "address": "The Royal Room, 5000 Rainier Ave S, Seattle, WA 98118",
-      "source_url": "https://theroyalroomseattle.com/event/new-years-eve-with-justified/",
+      "source_url": "https://www.strangertickets.com/events/189483460/new-years-eve-with-justified",
       "category": "party, bar events",
       "description": null,
       "source": "events12"
