@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T19:18:33.212Z",
+  "generated_at": "2026-12-25T19:06:41.277Z",
   "source": "events12.com/seattle (https://www.events12.com/seattle/)",
   "status": "ok",
   "sources": [
@@ -7,8 +7,8 @@
       "id": "events12",
       "label": "events12.com/seattle (https://www.events12.com/seattle/)",
       "status": "ok",
-      "fetched": 144,
-      "contributed": 144
+      "fetched": 145,
+      "contributed": 145
     }
   ],
   "items": [
@@ -877,6 +877,18 @@
       "source": "events12"
     },
     {
+      "name": "Bellevue street show",
+      "is_free": true,
+      "date_text": "December 22 - 24, 2026 (7 p.m.)",
+      "neighborhood": "Bellevue",
+      "distance_from_downtown": "10 miles E",
+      "address": "NE 7th St & Bellevue Way NE, Bellevue, WA 98004",
+      "source_url": "https://bellevuecollection.com/snowflakelane/",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
       "name": "Christmas ships",
       "is_free": false,
       "date_text": "December 23, 2026",
@@ -913,18 +925,6 @@
       "source": "events12"
     },
     {
-      "name": "Bellevue street show",
-      "is_free": true,
-      "date_text": "December 24, 2026 (7 p.m.)",
-      "neighborhood": "Bellevue",
-      "distance_from_downtown": "10 miles E",
-      "address": "NE 7th St & Bellevue Way NE, Bellevue, WA 98004",
-      "source_url": "https://bellevuecollection.com/snowflakelane/",
-      "category": "play, musical, show",
-      "description": null,
-      "source": "events12"
-    },
-    {
       "name": "Bavarian Christmas",
       "is_free": true,
       "date_text": "December 24, 2026",
@@ -937,193 +937,13 @@
       "source": "events12"
     },
     {
-      "name": "Christmas dinner",
+      "name": "Open on Christmas Day",
       "is_free": false,
-      "date_text": "December 24 - 25, 2026",
+      "date_text": "December 25, 2026",
       "neighborhood": "multiple locations",
       "distance_from_downtown": null,
       "address": null,
-      "source_url": "https://fabulouswashington.com/food-drink/holiday-dining-in-washington-2026/",
-      "category": "food, beverage",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Gospel Nativity",
-      "is_free": false,
-      "date_text": "December 24 & 26, 2026",
-      "neighborhood": "First Hill",
-      "distance_from_downtown": "0.5 miles SE",
-      "address": "Town Hall Seattle, 1119 8th Ave, Seattle, WA 98101",
-      "source_url": "https://www.intiman.org/black-nativity-2/",
-      "category": "play, musical, show",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "German Christmas market",
-      "is_free": false,
-      "date_text": "December 24 & 26, 2026",
-      "neighborhood": "Seattle Center",
-      "distance_from_downtown": "1.1 miles NW",
-      "address": "Seattle Christmas Market, 305 Harrison St, Seattle, WA 98109",
-      "source_url": "https://seattlechristmasmarket.com/",
-      "category": "festival, art fair",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "The Wizard of Oz",
-      "is_free": false,
-      "date_text": "December 24 - 27, 2026",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0.2 miles SE",
-      "address": "The 5th Avenue Theatre, 1308 5th Ave, Seattle, WA 98101",
-      "source_url": "https://www.5thavenue.org/shows/2026-27/the-wizard-of-oz/",
-      "category": "play, musical, show",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Cabaret Nutcracker",
-      "is_free": false,
-      "date_text": "December 24 - 27, 2026",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0.3 miles S",
-      "address": "The Triple Door, 216 Union St, Seattle, WA 98101",
-      "source_url": "https://tickets.thetripledoor.net/eventperformances.asp?evt=606",
-      "category": "play, musical, show",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Nutcracker ballet",
-      "is_free": false,
-      "date_text": "December 24 - 27, 2026",
-      "neighborhood": "Seattle Center",
-      "distance_from_downtown": "1.2 miles NW",
-      "address": "McCaw Hall, 321 Mercer St, Seattle, WA 98109",
-      "source_url": "https://www.pnb.org/nutcracker/",
-      "category": "dance",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Live theater",
-      "is_free": false,
-      "date_text": "December 24 - 30, 2026",
-      "neighborhood": null,
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.5thavenue.org/shows/2026-27/the-wizard-of-oz/",
-      "category": "play, musical, show",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Gingerbread Village",
-      "is_free": true,
-      "date_text": "December 24, 2026 - Jan. 1, 2027",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0.2 miles SE",
-      "address": "Sheraton Grand Seattle, 1400 6th Ave, Seattle, WA 98101",
-      "source_url": "https://www.breakthrought1d.org/greaternorthwest/2026/10/09/sheraton-grand-seattle-gingerbread-village/",
-      "category": "festival, art fair",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Lights in Shoreline",
-      "is_free": true,
-      "date_text": "December 24, 2026 - Jan. 2, 2027",
-      "neighborhood": "Shoreline",
-      "distance_from_downtown": "11 miles N",
-      "address": "Park at Town Center, 17550 Aurora Ave N, Shoreline, WA 98133",
-      "source_url": "https://www.destinationshoreline.com/shorelights",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Beauty and The Beast",
-      "is_free": false,
-      "date_text": "December 24, 2026 - Jan. 3, 2027",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0.3 miles NE",
-      "address": "Paramount Theatre, 911 Pine St, Seattle, WA 98101",
-      "source_url": "https://www.stgpresents.org/events/beauty-and-the-beast/",
-      "category": "play, musical, show",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Lights in Bellevue garden",
-      "is_free": false,
-      "date_text": "December 24, 2026 - Jan. 3, 2027",
-      "neighborhood": "Bellevue",
-      "distance_from_downtown": "11 miles E",
-      "address": "Bellevue Botanical Garden, 12001 Main St, Bellevue, WA 98005",
-      "source_url": "https://bellevuebotanical.org/garden-dlights/",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Lights in Renton",
-      "is_free": true,
-      "date_text": "December 24, 2026 - Jan. 3, 2027 (4 to 9 p.m.)",
-      "neighborhood": "Renton",
-      "distance_from_downtown": "15 miles SE",
-      "address": "Gene Coulon Park, 1201 Lake Washington Blvd N, Renton, WA 98056",
-      "source_url": "https://www.rentonwa.gov/Government/Departments-and-Offices/Parks-and-Recreation/Events-calendar/Events-Calendar/Clam-Lights",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Drive through lights (south)",
-      "is_free": false,
-      "date_text": "December 24, 2026 - Jan. 3, 2027 (5:30 to 9 p.m.)",
-      "neighborhood": "Spanaway",
-      "distance_from_downtown": "43 miles S",
-      "address": "Spanaway Park, 14905 Bresemann Blvd S, Spanaway, WA 98387",
-      "source_url": "https://www.piercecountywa.gov/1253/Fantasy-Lights",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Casino lights",
-      "is_free": true,
-      "date_text": "December 24, 2026 - Jan. 10, 2027 (4 to 10 p.m.)",
-      "neighborhood": "Tulalip",
-      "distance_from_downtown": "36 miles N",
-      "address": "Tulalip Amphitheater, 10400 34th Ave NE, Tulalip, WA 98271",
-      "source_url": "https://www.quilcedavillage.com/TulalipLightsAndIce",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Immersive experience",
-      "is_free": false,
-      "date_text": "December 24, 2026 - March 21, 2027",
-      "neighborhood": "Bellevue",
-      "distance_from_downtown": "11 miles E",
-      "address": "Spirit Halloween, 103 110th Ave NE, Bellevue, WA 98004",
-      "source_url": "https://fever.pxf.io/raXe2y",
-      "category": "other",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Free things to do",
-      "is_free": true,
-      "date_text": "December 24, 2026 - Dec. 31, 2027",
-      "neighborhood": null,
-      "distance_from_downtown": null,
-      "address": null,
-      "source_url": "https://www.seattlespheres.com/visit-spheres",
+      "source_url": "https://bellevuebotanical.org/admission-hours-directions-parking/",
       "category": "other",
       "description": null,
       "source": "events12"
@@ -1141,6 +961,18 @@
       "source": "events12"
     },
     {
+      "name": "Christmas dinner",
+      "is_free": false,
+      "date_text": "December 25, 2026",
+      "neighborhood": "multiple locations",
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://fabulouswashington.com/food-drink/holiday-dining-in-washington-2026/",
+      "category": "food, beverage",
+      "description": null,
+      "source": "events12"
+    },
+    {
       "name": "Movie: Fiddler on the Roof",
       "is_free": false,
       "date_text": "December 25, 2026 (SOLD OUT)",
@@ -1149,6 +981,114 @@
       "address": "SIFF Cinema Uptown, 511 Queen Anne Ave N, Seattle, WA 98109",
       "source_url": "https://www.siff.net/programs-and-events/holiday-favorites/fiddler-on-the-roof",
       "category": "film",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Gingerbread Village",
+      "is_free": true,
+      "date_text": "December 25, 2026 - Jan. 1, 2027",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.2 miles SE",
+      "address": "Sheraton Grand Seattle, 1400 6th Ave, Seattle, WA 98101",
+      "source_url": "https://www.breakthrought1d.org/greaternorthwest/2026/10/09/sheraton-grand-seattle-gingerbread-village/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Lights in Shoreline",
+      "is_free": true,
+      "date_text": "December 25, 2026 - Jan. 2, 2027",
+      "neighborhood": "Shoreline",
+      "distance_from_downtown": "11 miles N",
+      "address": "Park at Town Center, 17550 Aurora Ave N, Shoreline, WA 98133",
+      "source_url": "https://www.destinationshoreline.com/shorelights",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Lights in Renton",
+      "is_free": true,
+      "date_text": "December 25, 2026 - Jan. 3, 2027 (4 to 9 p.m.)",
+      "neighborhood": "Renton",
+      "distance_from_downtown": "15 miles SE",
+      "address": "Gene Coulon Park, 1201 Lake Washington Blvd N, Renton, WA 98056",
+      "source_url": "https://www.rentonwa.gov/Government/Departments-and-Offices/Parks-and-Recreation/Events-calendar/Events-Calendar/Clam-Lights",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Drive through lights (south)",
+      "is_free": false,
+      "date_text": "December 25, 2026 - Jan. 3, 2027 (5:30 to 9 p.m.)",
+      "neighborhood": "Spanaway",
+      "distance_from_downtown": "43 miles S",
+      "address": "Spanaway Park, 14905 Bresemann Blvd S, Spanaway, WA 98387",
+      "source_url": "https://www.piercecountywa.gov/1253/Fantasy-Lights",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Casino lights",
+      "is_free": true,
+      "date_text": "December 25, 2026 - Jan. 10, 2027 (4 to 10 p.m.)",
+      "neighborhood": "Tulalip",
+      "distance_from_downtown": "36 miles N",
+      "address": "Tulalip Amphitheater, 10400 34th Ave NE, Tulalip, WA 98271",
+      "source_url": "https://www.quilcedavillage.com/TulalipLightsAndIce",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Gospel Nativity",
+      "is_free": false,
+      "date_text": "December 26, 2026 (2 p.m.)",
+      "neighborhood": "First Hill",
+      "distance_from_downtown": "0.5 miles SE",
+      "address": "Town Hall Seattle, 1119 8th Ave, Seattle, WA 98101",
+      "source_url": "https://www.intiman.org/black-nativity-2/",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "German Christmas market",
+      "is_free": false,
+      "date_text": "December 26, 2026",
+      "neighborhood": "Seattle Center",
+      "distance_from_downtown": "1.1 miles NW",
+      "address": "Seattle Christmas Market, 305 Harrison St, Seattle, WA 98109",
+      "source_url": "https://seattlechristmasmarket.com/",
+      "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "The Wizard of Oz",
+      "is_free": false,
+      "date_text": "December 26 - 27, 2026",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.2 miles SE",
+      "address": "The 5th Avenue Theatre, 1308 5th Ave, Seattle, WA 98101",
+      "source_url": "https://www.5thavenue.org/shows/2026-27/the-wizard-of-oz/",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Cabaret Nutcracker",
+      "is_free": false,
+      "date_text": "December 26 - 27, 2026",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.3 miles S",
+      "address": "The Triple Door, 216 Union St, Seattle, WA 98101",
+      "source_url": "https://tickets.thetripledoor.net/eventperformances.asp?evt=606",
+      "category": "play, musical, show",
       "description": null,
       "source": "events12"
     },
@@ -1177,6 +1117,18 @@
       "source": "events12"
     },
     {
+      "name": "Nutcracker ballet",
+      "is_free": false,
+      "date_text": "December 26 - 27, 2026",
+      "neighborhood": "Seattle Center",
+      "distance_from_downtown": "1.2 miles NW",
+      "address": "McCaw Hall, 321 Mercer St, Seattle, WA 98109",
+      "source_url": "https://www.pnb.org/nutcracker/",
+      "category": "dance",
+      "description": null,
+      "source": "events12"
+    },
+    {
       "name": "Christmas lights (north)",
       "is_free": false,
       "date_text": "December 26 - 28, 2026",
@@ -1185,6 +1137,18 @@
       "address": "The Lights of Christmas, 20800 Marine Dr, Stanwood, WA 98292",
       "source_url": "https://www.thelightsofchristmas.com/event/",
       "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Live theater",
+      "is_free": false,
+      "date_text": "December 26 - 30, 2026",
+      "neighborhood": null,
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://villagetheatre.org/mainstage/comefromaway/",
+      "category": "play, musical, show",
       "description": null,
       "source": "events12"
     },
@@ -1233,6 +1197,42 @@
       "address": null,
       "source_url": "https://www.sct.org/onstage/productions/chicka-chicka-boom-boom-holiday-2026/",
       "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Beauty and The Beast",
+      "is_free": false,
+      "date_text": "December 26, 2026 - Jan. 3, 2027",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.3 miles NE",
+      "address": "Paramount Theatre, 911 Pine St, Seattle, WA 98101",
+      "source_url": "https://www.stgpresents.org/events/beauty-and-the-beast/",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Holiday cabaret",
+      "is_free": false,
+      "date_text": "December 26, 2026 - Jan. 3, 2027",
+      "neighborhood": "Downtown",
+      "distance_from_downtown": "0.3 miles SW",
+      "address": "Can Can Culinary Cabaret, 95 Pine St, Seattle, WA 98101",
+      "source_url": "https://www.cancanseattle.com/wonderland-2026",
+      "category": "play, musical, show",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Lights in Bellevue garden",
+      "is_free": false,
+      "date_text": "December 26, 2026 - Jan. 3, 2027",
+      "neighborhood": "Bellevue",
+      "distance_from_downtown": "11 miles E",
+      "address": "Bellevue Botanical Garden, 12001 Main St, Bellevue, WA 98005",
+      "source_url": "https://bellevuebotanical.org/garden-dlights/",
+      "category": "parade, lights",
       "description": null,
       "source": "events12"
     },
@@ -1297,6 +1297,30 @@
       "source": "events12"
     },
     {
+      "name": "Immersive experience",
+      "is_free": false,
+      "date_text": "December 26, 2026 - March 21, 2027",
+      "neighborhood": "Bellevue",
+      "distance_from_downtown": "11 miles E",
+      "address": "Spirit Halloween, 103 110th Ave NE, Bellevue, WA 98004",
+      "source_url": "https://fever.pxf.io/raXe2y",
+      "category": "other",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Free things to do",
+      "is_free": true,
+      "date_text": "December 26, 2026 - Dec. 31, 2027",
+      "neighborhood": null,
+      "distance_from_downtown": null,
+      "address": null,
+      "source_url": "https://www.seattlespheres.com/visit-spheres",
+      "category": "other",
+      "description": null,
+      "source": "events12"
+    },
+    {
       "name": "Jazz show",
       "is_free": false,
       "date_text": "December 27, 2026 (7:30 p.m.)",
@@ -1341,18 +1365,6 @@
       "address": "Langston Hughes Performing Arts Institute, 104 17th Ave S, Seattle, WA 98144",
       "source_url": "https://www.lexscopefilms.com/event-details/scope-screenings-s5-e6-december-29-2026",
       "category": "film",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Holiday cabaret",
-      "is_free": false,
-      "date_text": "December 29, 2026 - Jan. 3, 2027",
-      "neighborhood": "Downtown",
-      "distance_from_downtown": "0.3 miles SW",
-      "address": "Can Can Culinary Cabaret, 95 Pine St, Seattle, WA 98101",
-      "source_url": "https://www.cancanseattle.com/wonderland-2026",
-      "category": "play, musical, show",
       "description": null,
       "source": "events12"
     },
