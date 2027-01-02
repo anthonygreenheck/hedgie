@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T20:36:55.559Z",
+  "generated_at": "2027-01-02T18:47:44.193Z",
   "source": "events12.com/seattle (https://www.events12.com/seattle/)",
   "status": "ok",
   "sources": [
@@ -97,90 +97,6 @@
       "source": "events12"
     },
     {
-      "name": "Lights in Shoreline",
-      "is_free": true,
-      "date_text": "January 1 - 2, 2027",
-      "neighborhood": "Shoreline",
-      "distance_from_downtown": "11 miles N",
-      "address": "Park at Town Center, 17550 Aurora Ave N, Shoreline, WA 98133",
-      "source_url": "https://www.destinationshoreline.com/shorelights",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Lights in Bellevue garden",
-      "is_free": false,
-      "date_text": "January 1 - 3, 2027 (4:30 to 9 p.m.)",
-      "neighborhood": "Bellevue",
-      "distance_from_downtown": "11 miles E",
-      "address": "Bellevue Botanical Garden, 12001 Main St, Bellevue, WA 98005",
-      "source_url": "https://bellevuebotanical.org/garden-dlights/",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Lights in Renton",
-      "is_free": true,
-      "date_text": "January 1 - 3, 2027 (4 to 9 p.m.)",
-      "neighborhood": "Renton",
-      "distance_from_downtown": "15 miles SE",
-      "address": "Gene Coulon Park, 1201 Lake Washington Blvd N, Renton, WA 98056",
-      "source_url": "https://www.rentonwa.gov/Government/Departments-and-Offices/Parks-and-Recreation/Events-calendar/Events-Calendar/Clam-Lights",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Lights at Tacoma zoo",
-      "is_free": false,
-      "date_text": "January 1 - 3, 2027 (4:30 to 10 p.m.)",
-      "neighborhood": "Tacoma",
-      "distance_from_downtown": "40 miles SW",
-      "address": "Point Defiance Zoo, 5400 N Pearl St, Tacoma, WA 98407",
-      "source_url": "https://www.pdza.org/event/zoolights/",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Drive through lights (south)",
-      "is_free": false,
-      "date_text": "January 1 - 3, 2027 (5:30 to 9 p.m.)",
-      "neighborhood": "Spanaway",
-      "distance_from_downtown": "43 miles S",
-      "address": "Spanaway Park, 14905 Bresemann Blvd S, Spanaway, WA 98387",
-      "source_url": "https://www.piercecountywa.gov/1253/Fantasy-Lights",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Casino lights",
-      "is_free": true,
-      "date_text": "January 1 - 10, 2027 (4 to 10 p.m.)",
-      "neighborhood": "Tulalip",
-      "distance_from_downtown": "36 miles N",
-      "address": "Tulalip Amphitheater, 10400 34th Ave NE, Tulalip, WA 98271",
-      "source_url": "https://www.quilcedavillage.com/TulalipLightsAndIce",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
-      "name": "Lights at Seattle zoo",
-      "is_free": false,
-      "date_text": "January 1 - 17, 2027 (4 to 9 p.m.)",
-      "neighborhood": "Phinney Ridge",
-      "distance_from_downtown": "4.1 miles N",
-      "address": "Woodland Park Zoo, 5500 Phinney Ave N, Seattle, WA 98103",
-      "source_url": "https://zoo.org/wildlanterns/",
-      "category": "parade, lights",
-      "description": null,
-      "source": "events12"
-    },
-    {
       "name": "Zoo lights for adults",
       "is_free": false,
       "date_text": "January 2, 2027",
@@ -189,6 +105,18 @@
       "address": "Woodland Park Zoo, 5500 Phinney Ave N, Seattle, WA 98103",
       "source_url": "https://tickets.zoo.org/events/019843c7-af07-bcec-a003-532e9eefc0e6",
       "category": "party, bar events",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Lights in Shoreline",
+      "is_free": true,
+      "date_text": "January 2, 2027",
+      "neighborhood": "Shoreline",
+      "distance_from_downtown": "11 miles N",
+      "address": "Park at Town Center, 17550 Aurora Ave N, Shoreline, WA 98133",
+      "source_url": "https://www.destinationshoreline.com/shorelights",
+      "category": "parade, lights",
       "description": null,
       "source": "events12"
     },
@@ -205,6 +133,30 @@
       "source": "events12"
     },
     {
+      "name": "Lights in Bellevue garden",
+      "is_free": false,
+      "date_text": "January 2 - 3, 2027 (4:30 to 9 p.m.)",
+      "neighborhood": "Bellevue",
+      "distance_from_downtown": "11 miles E",
+      "address": "Bellevue Botanical Garden, 12001 Main St, Bellevue, WA 98005",
+      "source_url": "https://bellevuebotanical.org/garden-dlights/",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Lights in Renton",
+      "is_free": true,
+      "date_text": "January 2 - 3, 2027 (4 to 9 p.m.)",
+      "neighborhood": "Renton",
+      "distance_from_downtown": "15 miles SE",
+      "address": "Gene Coulon Park, 1201 Lake Washington Blvd N, Renton, WA 98056",
+      "source_url": "https://www.rentonwa.gov/Government/Departments-and-Offices/Parks-and-Recreation/Events-calendar/Events-Calendar/Clam-Lights",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
       "name": "Christmas trees in Auburn",
       "is_free": true,
       "date_text": "January 2 - 3, 2027 (12 to 4 p.m.)",
@@ -213,6 +165,42 @@
       "address": "White River Valley Museum, 918 H St SE, Auburn, WA 98002",
       "source_url": "https://www.wrvmuseum.org/exhibits-entry/festical-of-trees-feature-flix",
       "category": "festival, art fair",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Lights at Tacoma zoo",
+      "is_free": false,
+      "date_text": "January 2 - 3, 2027 (4:30 to 10 p.m.)",
+      "neighborhood": "Tacoma",
+      "distance_from_downtown": "40 miles SW",
+      "address": "Point Defiance Zoo, 5400 N Pearl St, Tacoma, WA 98407",
+      "source_url": "https://www.pdza.org/event/zoolights/",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Drive through lights (south)",
+      "is_free": false,
+      "date_text": "January 2 - 3, 2027 (5:30 to 9 p.m.)",
+      "neighborhood": "Spanaway",
+      "distance_from_downtown": "43 miles S",
+      "address": "Spanaway Park, 14905 Bresemann Blvd S, Spanaway, WA 98387",
+      "source_url": "https://www.piercecountywa.gov/1253/Fantasy-Lights",
+      "category": "parade, lights",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Casino lights",
+      "is_free": true,
+      "date_text": "January 2 - 10, 2027 (4 to 10 p.m.)",
+      "neighborhood": "Tulalip",
+      "distance_from_downtown": "36 miles N",
+      "address": "Tulalip Amphitheater, 10400 34th Ave NE, Tulalip, WA 98271",
+      "source_url": "https://www.quilcedavillage.com/TulalipLightsAndIce",
+      "category": "parade, lights",
       "description": null,
       "source": "events12"
     },
@@ -285,6 +273,18 @@
       "address": "Seattle First Baptist, 1111 Harvard Ave, Seattle, WA 98122",
       "source_url": "https://www.facebook.com/events/1080846637692130",
       "category": "music",
+      "description": null,
+      "source": "events12"
+    },
+    {
+      "name": "Lights at Seattle zoo",
+      "is_free": false,
+      "date_text": "January 3 - 17, 2027 (4 to 9 p.m.)",
+      "neighborhood": "Phinney Ridge",
+      "distance_from_downtown": "4.1 miles N",
+      "address": "Woodland Park Zoo, 5500 Phinney Ave N, Seattle, WA 98103",
+      "source_url": "https://zoo.org/wildlanterns/",
+      "category": "parade, lights",
       "description": null,
       "source": "events12"
     },
@@ -795,7 +795,7 @@
     {
       "name": "Lunar New Year events",
       "is_free": true,
-      "date_text": "January 23 & Feb. 7, 2027",
+      "date_text": "January 23 - Feb. 7, 2027",
       "neighborhood": "Seattle",
       "distance_from_downtown": null,
       "address": null,
