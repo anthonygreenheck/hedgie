@@ -1,61 +1,50 @@
 {
-  "generated_at": "2027-01-01T21:07:16.855Z",
+  "generated_at": "2027-01-02T19:12:21.207Z",
   "source": "Open-Meteo forecast for Seattle, WA (47.6062, -122.3321)",
   "source_url": "https://open-meteo.com/en/docs?latitude=47.6062&longitude=-122.3321",
   "status": "ok",
   "items": [
     {
-      "date": "2027-01-01",
-      "temp_f": 47.3,
-      "condition": "Overcast",
-      "icon": "☁️",
-      "high_f": 47.4,
-      "low_f": 36.3,
-      "precipitation_probability_max": 6,
-      "aqi": 66,
-      "aqi_category": "Moderate"
-    },
-    {
       "date": "2027-01-02",
-      "temp_f": null,
-      "condition": "Slight rain",
-      "icon": "🌧️",
-      "high_f": 44.2,
-      "low_f": 35.1,
-      "precipitation_probability_max": 29,
-      "aqi": null,
-      "aqi_category": null
+      "temp_f": 39.7,
+      "condition": "Light drizzle",
+      "icon": "🌦️",
+      "high_f": 42.3,
+      "low_f": 33.1,
+      "precipitation_probability_max": 37,
+      "aqi": 64,
+      "aqi_category": "Moderate"
     },
     {
       "date": "2027-01-03",
       "temp_f": null,
-      "condition": "Slight snow fall",
-      "icon": "🌨️",
-      "high_f": 42.4,
-      "low_f": 37.7,
-      "precipitation_probability_max": 100,
+      "condition": "Slight rain",
+      "icon": "🌧️",
+      "high_f": 42.5,
+      "low_f": 34.9,
+      "precipitation_probability_max": 82,
       "aqi": null,
       "aqi_category": null
     },
     {
       "date": "2027-01-04",
       "temp_f": null,
-      "condition": "Slight snow fall",
-      "icon": "🌨️",
-      "high_f": 40.2,
-      "low_f": 36.4,
-      "precipitation_probability_max": 94,
+      "condition": "Moderate rain",
+      "icon": "🌧️",
+      "high_f": 42.4,
+      "low_f": 34.9,
+      "precipitation_probability_max": 96,
       "aqi": null,
       "aqi_category": null
     },
     {
       "date": "2027-01-05",
       "temp_f": null,
-      "condition": "Moderate rain",
+      "condition": "Moderate rain showers",
       "icon": "🌧️",
-      "high_f": 49.9,
-      "low_f": 39.2,
-      "precipitation_probability_max": 100,
+      "high_f": 49.3,
+      "low_f": 40.3,
+      "precipitation_probability_max": 99,
       "aqi": null,
       "aqi_category": null
     },
@@ -64,528 +53,539 @@
       "temp_f": null,
       "condition": "Moderate rain showers",
       "icon": "🌧️",
-      "high_f": 50.2,
-      "low_f": 41.8,
-      "precipitation_probability_max": 91,
+      "high_f": 49.6,
+      "low_f": 39,
+      "precipitation_probability_max": 84,
       "aqi": null,
       "aqi_category": null
     },
     {
       "date": "2027-01-07",
       "temp_f": null,
+      "condition": "Slight rain",
+      "icon": "🌧️",
+      "high_f": 48.1,
+      "low_f": 38.6,
+      "precipitation_probability_max": 92,
+      "aqi": null,
+      "aqi_category": null
+    },
+    {
+      "date": "2027-01-08",
+      "temp_f": null,
       "condition": "Moderate rain",
       "icon": "🌧️",
-      "high_f": 48.5,
-      "low_f": 40.2,
-      "precipitation_probability_max": 88,
+      "high_f": 49.6,
+      "low_f": 42.2,
+      "precipitation_probability_max": 66,
       "aqi": null,
       "aqi_category": null
     }
   ],
   "hourly": [
     {
-      "time": "2027-01-01T00:00",
-      "temp_f": 37.5,
-      "icon": "🌤️",
-      "condition": "Mainly clear",
-      "precipitation_probability": 1
-    },
-    {
-      "time": "2027-01-01T01:00",
-      "temp_f": 37,
-      "icon": "☀️",
-      "condition": "Clear sky",
-      "precipitation_probability": 2
-    },
-    {
-      "time": "2027-01-01T02:00",
-      "temp_f": 36.4,
-      "icon": "☀️",
-      "condition": "Clear sky",
-      "precipitation_probability": 3
-    },
-    {
-      "time": "2027-01-01T03:00",
-      "temp_f": 37.6,
-      "icon": "⛅",
-      "condition": "Partly cloudy",
-      "precipitation_probability": 3
-    },
-    {
-      "time": "2027-01-01T04:00",
-      "temp_f": 38.4,
-      "icon": "☀️",
-      "condition": "Clear sky",
-      "precipitation_probability": 3
-    },
-    {
-      "time": "2027-01-01T05:00",
-      "temp_f": 37.7,
-      "icon": "☀️",
-      "condition": "Clear sky",
-      "precipitation_probability": 2
-    },
-    {
-      "time": "2027-01-01T06:00",
-      "temp_f": 37.2,
-      "icon": "☀️",
-      "condition": "Clear sky",
-      "precipitation_probability": 2
-    },
-    {
-      "time": "2027-01-01T07:00",
-      "temp_f": 37.6,
-      "icon": "⛅",
-      "condition": "Partly cloudy",
-      "precipitation_probability": 4
-    },
-    {
-      "time": "2027-01-01T08:00",
-      "temp_f": 37.7,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 6
-    },
-    {
-      "time": "2027-01-01T09:00",
-      "temp_f": 38.5,
-      "icon": "☀️",
-      "condition": "Clear sky",
-      "precipitation_probability": 3
-    },
-    {
-      "time": "2027-01-01T10:00",
-      "temp_f": 42.2,
-      "icon": "⛅",
-      "condition": "Partly cloudy",
-      "precipitation_probability": 1
-    },
-    {
-      "time": "2027-01-01T11:00",
-      "temp_f": 44.1,
-      "icon": "☀️",
-      "condition": "Clear sky",
-      "precipitation_probability": 1
-    },
-    {
-      "time": "2027-01-01T12:00",
-      "temp_f": 46.4,
-      "icon": "☀️",
-      "condition": "Clear sky",
-      "precipitation_probability": 1
-    },
-    {
-      "time": "2027-01-01T13:00",
-      "temp_f": 47.3,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 1
-    },
-    {
-      "time": "2027-01-01T14:00",
-      "temp_f": 47.2,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 2
-    },
-    {
-      "time": "2027-01-01T15:00",
-      "temp_f": 46.6,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 2
-    },
-    {
-      "time": "2027-01-01T16:00",
-      "temp_f": 44.6,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 3
-    },
-    {
-      "time": "2027-01-01T17:00",
-      "temp_f": 42.3,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 3
-    },
-    {
-      "time": "2027-01-01T18:00",
-      "temp_f": 41,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 3
-    },
-    {
-      "time": "2027-01-01T19:00",
-      "temp_f": 40.3,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 3
-    },
-    {
-      "time": "2027-01-01T20:00",
-      "temp_f": 40,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 3
-    },
-    {
-      "time": "2027-01-01T21:00",
-      "temp_f": 39.6,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 3
-    },
-    {
-      "time": "2027-01-01T22:00",
-      "temp_f": 38.8,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 3
-    },
-    {
-      "time": "2027-01-01T23:00",
-      "temp_f": 38.1,
-      "icon": "⛅",
-      "condition": "Partly cloudy",
-      "precipitation_probability": 3
-    },
-    {
       "time": "2027-01-02T00:00",
-      "temp_f": 37.3,
+      "temp_f": 35.5,
       "icon": "☀️",
       "condition": "Clear sky",
       "precipitation_probability": 3
     },
     {
       "time": "2027-01-02T01:00",
-      "temp_f": 36.5,
+      "temp_f": 35.4,
+      "icon": "☀️",
+      "condition": "Clear sky",
+      "precipitation_probability": 3
+    },
+    {
+      "time": "2027-01-02T02:00",
+      "temp_f": 34.2,
       "icon": "⛅",
       "condition": "Partly cloudy",
       "precipitation_probability": 3
     },
     {
-      "time": "2027-01-02T02:00",
-      "temp_f": 35.2,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 4
-    },
-    {
       "time": "2027-01-02T03:00",
-      "temp_f": 35.4,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 5
+      "temp_f": 33.3,
+      "icon": "☀️",
+      "condition": "Clear sky",
+      "precipitation_probability": 4
     },
     {
       "time": "2027-01-02T04:00",
-      "temp_f": 36,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 6
-    },
-    {
-      "time": "2027-01-02T05:00",
-      "temp_f": 37.2,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 5
-    },
-    {
-      "time": "2027-01-02T06:00",
-      "temp_f": 35.8,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 8
-    },
-    {
-      "time": "2027-01-02T07:00",
-      "temp_f": 36.9,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 8
-    },
-    {
-      "time": "2027-01-02T08:00",
-      "temp_f": 36.9,
+      "temp_f": 33.4,
       "icon": "☁️",
       "condition": "Overcast",
       "precipitation_probability": 4
     },
     {
-      "time": "2027-01-02T09:00",
-      "temp_f": 37.3,
-      "icon": "☁️",
-      "condition": "Overcast",
+      "time": "2027-01-02T05:00",
+      "temp_f": 35.1,
+      "icon": "🌫️",
+      "condition": "Fog",
       "precipitation_probability": 2
     },
     {
-      "time": "2027-01-02T10:00",
-      "temp_f": 38.5,
-      "icon": "🌤️",
-      "condition": "Mainly clear",
+      "time": "2027-01-02T06:00",
+      "temp_f": 35,
+      "icon": "🌫️",
+      "condition": "Fog",
+      "precipitation_probability": 3
+    },
+    {
+      "time": "2027-01-02T07:00",
+      "temp_f": 35.3,
+      "icon": "🌫️",
+      "condition": "Fog",
+      "precipitation_probability": 4
+    },
+    {
+      "time": "2027-01-02T08:00",
+      "temp_f": 35.8,
+      "icon": "🌫️",
+      "condition": "Fog",
+      "precipitation_probability": 2
+    },
+    {
+      "time": "2027-01-02T09:00",
+      "temp_f": 36.9,
+      "icon": "☁️",
+      "condition": "Overcast",
       "precipitation_probability": 1
+    },
+    {
+      "time": "2027-01-02T10:00",
+      "temp_f": 38.6,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 0
     },
     {
       "time": "2027-01-02T11:00",
-      "temp_f": 40.2,
-      "icon": "🌤️",
-      "condition": "Mainly clear",
-      "precipitation_probability": 1
+      "temp_f": 39.7,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 0
     },
     {
       "time": "2027-01-02T12:00",
-      "temp_f": 42,
-      "icon": "🌤️",
-      "condition": "Mainly clear",
-      "precipitation_probability": 1
+      "temp_f": 40.9,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 0
     },
     {
       "time": "2027-01-02T13:00",
-      "temp_f": 43.5,
-      "icon": "🌤️",
-      "condition": "Mainly clear",
+      "temp_f": 40.9,
+      "icon": "☁️",
+      "condition": "Overcast",
       "precipitation_probability": 1
     },
     {
       "time": "2027-01-02T14:00",
-      "temp_f": 44.2,
+      "temp_f": 41.8,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 1
+    },
+    {
+      "time": "2027-01-02T15:00",
+      "temp_f": 42.2,
       "icon": "⛅",
       "condition": "Partly cloudy",
       "precipitation_probability": 1
     },
     {
-      "time": "2027-01-02T15:00",
-      "temp_f": 43.7,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 1
-    },
-    {
       "time": "2027-01-02T16:00",
-      "temp_f": 42.3,
+      "temp_f": 40.6,
       "icon": "☁️",
       "condition": "Overcast",
       "precipitation_probability": 1
     },
     {
       "time": "2027-01-02T17:00",
-      "temp_f": 40.2,
+      "temp_f": 38.4,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 2
+      "precipitation_probability": 1
     },
     {
       "time": "2027-01-02T18:00",
-      "temp_f": 39.8,
+      "temp_f": 37.2,
+      "icon": "⛅",
+      "condition": "Partly cloudy",
+      "precipitation_probability": 1
+    },
+    {
+      "time": "2027-01-02T19:00",
+      "temp_f": 37,
       "icon": "☁️",
       "condition": "Overcast",
       "precipitation_probability": 3
     },
     {
-      "time": "2027-01-02T19:00",
-      "temp_f": 39.4,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 4
-    },
-    {
       "time": "2027-01-02T20:00",
-      "temp_f": 38.9,
+      "temp_f": 37.1,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 5
+      "precipitation_probability": 3
     },
     {
       "time": "2027-01-02T21:00",
-      "temp_f": 39,
+      "temp_f": 37,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 9
+      "precipitation_probability": 7
     },
     {
       "time": "2027-01-02T22:00",
-      "temp_f": 39.2,
-      "icon": "🌦️",
-      "condition": "Dense drizzle",
-      "precipitation_probability": 15
+      "temp_f": 37.7,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 17
     },
     {
       "time": "2027-01-02T23:00",
-      "temp_f": 37.1,
-      "icon": "🌧️",
-      "condition": "Slight rain",
-      "precipitation_probability": 29
+      "temp_f": 38.8,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 37
     },
     {
       "time": "2027-01-03T00:00",
-      "temp_f": 37.7,
+      "temp_f": 36.9,
       "icon": "🌦️",
-      "condition": "Dense drizzle",
-      "precipitation_probability": 71
+      "condition": "Moderate drizzle",
+      "precipitation_probability": 58
     },
     {
       "time": "2027-01-03T01:00",
-      "temp_f": 39.6,
+      "temp_f": 37.5,
       "icon": "🌧️",
       "condition": "Slight rain",
-      "precipitation_probability": 100
+      "precipitation_probability": 82
     },
     {
       "time": "2027-01-03T02:00",
-      "temp_f": 40.5,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 95
+      "temp_f": 38.9,
+      "icon": "🌧️",
+      "condition": "Slight rain",
+      "precipitation_probability": 73
     },
     {
       "time": "2027-01-03T03:00",
-      "temp_f": 41.6,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 23
+      "temp_f": 40,
+      "icon": "🌧️",
+      "condition": "Slight rain",
+      "precipitation_probability": 43
     },
     {
       "time": "2027-01-03T04:00",
-      "temp_f": 42.1,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 75
+      "temp_f": 42.3,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 30
     },
     {
       "time": "2027-01-03T05:00",
-      "temp_f": 41.4,
+      "temp_f": 42.3,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 47
+      "precipitation_probability": 37
     },
     {
       "time": "2027-01-03T06:00",
-      "temp_f": 41.3,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 100
-    },
-    {
-      "time": "2027-01-03T07:00",
-      "temp_f": 41.1,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 100
-    },
-    {
-      "time": "2027-01-03T08:00",
-      "temp_f": 39.8,
+      "temp_f": 41.6,
       "icon": "☁️",
       "condition": "Overcast",
       "precipitation_probability": 36
     },
     {
-      "time": "2027-01-03T09:00",
-      "temp_f": 38.5,
+      "time": "2027-01-03T07:00",
+      "temp_f": 41.5,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 42
+    },
+    {
+      "time": "2027-01-03T08:00",
+      "temp_f": 41.3,
       "icon": "🌦️",
-      "condition": "Dense drizzle",
-      "precipitation_probability": 47
+      "condition": "Light drizzle",
+      "precipitation_probability": 40
+    },
+    {
+      "time": "2027-01-03T09:00",
+      "temp_f": 40.5,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 55
     },
     {
       "time": "2027-01-03T10:00",
-      "temp_f": 39.2,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 64
+      "temp_f": 41.1,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 25
     },
     {
       "time": "2027-01-03T11:00",
-      "temp_f": 40.1,
+      "temp_f": 40.6,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 28
+    },
+    {
+      "time": "2027-01-03T12:00",
+      "temp_f": 40.6,
+      "icon": "🌦️",
+      "condition": "Moderate drizzle",
+      "precipitation_probability": 30
+    },
+    {
+      "time": "2027-01-03T13:00",
+      "temp_f": 40.7,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 29
+    },
+    {
+      "time": "2027-01-03T14:00",
+      "temp_f": 40.8,
+      "icon": "🌦️",
+      "condition": "Moderate drizzle",
+      "precipitation_probability": 31
+    },
+    {
+      "time": "2027-01-03T15:00",
+      "temp_f": 40.8,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 55
+    },
+    {
+      "time": "2027-01-03T16:00",
+      "temp_f": 40.4,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 63
+    },
+    {
+      "time": "2027-01-03T17:00",
+      "temp_f": 39.3,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 52
+    },
+    {
+      "time": "2027-01-03T18:00",
+      "temp_f": 38.2,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 48
+    },
+    {
+      "time": "2027-01-03T19:00",
+      "temp_f": 38.7,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 61
+    },
+    {
+      "time": "2027-01-03T20:00",
+      "temp_f": 38.3,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 39
+    },
+    {
+      "time": "2027-01-03T21:00",
+      "temp_f": 37,
+      "icon": "⛅",
+      "condition": "Partly cloudy",
+      "precipitation_probability": 19
+    },
+    {
+      "time": "2027-01-03T22:00",
+      "temp_f": 36,
+      "icon": "🌤️",
+      "condition": "Mainly clear",
+      "precipitation_probability": 18
+    },
+    {
+      "time": "2027-01-03T23:00",
+      "temp_f": 35.1,
+      "icon": "☀️",
+      "condition": "Clear sky",
+      "precipitation_probability": 28
+    },
+    {
+      "time": "2027-01-04T00:00",
+      "temp_f": 34.9,
+      "icon": "☀️",
+      "condition": "Clear sky",
+      "precipitation_probability": 0
+    },
+    {
+      "time": "2027-01-04T01:00",
+      "temp_f": 35.7,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 2
+    },
+    {
+      "time": "2027-01-04T02:00",
+      "temp_f": 36.7,
       "icon": "☁️",
       "condition": "Overcast",
       "precipitation_probability": 0
     },
     {
-      "time": "2027-01-03T12:00",
-      "temp_f": 42.4,
+      "time": "2027-01-04T03:00",
+      "temp_f": 36.3,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 67
+      "precipitation_probability": 0
     },
     {
-      "time": "2027-01-03T13:00",
-      "temp_f": 40.4,
-      "icon": "🌨️",
-      "condition": "Slight snow fall",
-      "precipitation_probability": 67
+      "time": "2027-01-04T04:00",
+      "temp_f": 36.3,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 0
     },
     {
-      "time": "2027-01-03T14:00",
-      "temp_f": 40.9,
+      "time": "2027-01-04T05:00",
+      "temp_f": 36.1,
+      "icon": "🌤️",
+      "condition": "Mainly clear",
+      "precipitation_probability": 0
+    },
+    {
+      "time": "2027-01-04T06:00",
+      "temp_f": 35.8,
+      "icon": "☀️",
+      "condition": "Clear sky",
+      "precipitation_probability": 0
+    },
+    {
+      "time": "2027-01-04T07:00",
+      "temp_f": 35.9,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 0
+    },
+    {
+      "time": "2027-01-04T08:00",
+      "temp_f": 35.7,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 71
+    },
+    {
+      "time": "2027-01-04T09:00",
+      "temp_f": 36.7,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 0
+    },
+    {
+      "time": "2027-01-04T10:00",
+      "temp_f": 38,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 47
+    },
+    {
+      "time": "2027-01-04T11:00",
+      "temp_f": 39.3,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 96
+    },
+    {
+      "time": "2027-01-04T12:00",
+      "temp_f": 38.8,
+      "icon": "🌦️",
+      "condition": "Light drizzle",
+      "precipitation_probability": 96
+    },
+    {
+      "time": "2027-01-04T13:00",
+      "temp_f": 38.3,
+      "icon": "🌧️",
+      "condition": "Slight rain",
+      "precipitation_probability": 96
+    },
+    {
+      "time": "2027-01-04T14:00",
+      "temp_f": 38.5,
+      "icon": "🌧️",
+      "condition": "Slight rain",
+      "precipitation_probability": 96
+    },
+    {
+      "time": "2027-01-04T15:00",
+      "temp_f": 37.3,
       "icon": "🌧️",
       "condition": "Moderate rain",
-      "precipitation_probability": 67
+      "precipitation_probability": 96
     },
     {
-      "time": "2027-01-03T15:00",
-      "temp_f": 40.6,
+      "time": "2027-01-04T16:00",
+      "temp_f": 38.9,
+      "icon": "🌦️",
+      "condition": "Moderate drizzle",
+      "precipitation_probability": 96
+    },
+    {
+      "time": "2027-01-04T17:00",
+      "temp_f": 39.4,
       "icon": "🌦️",
       "condition": "Light drizzle",
-      "precipitation_probability": 67
+      "precipitation_probability": 70
     },
     {
-      "time": "2027-01-03T16:00",
+      "time": "2027-01-04T18:00",
+      "temp_f": 41,
+      "icon": "☁️",
+      "condition": "Overcast",
+      "precipitation_probability": 70
+    },
+    {
+      "time": "2027-01-04T19:00",
       "temp_f": 42.4,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 67
+      "precipitation_probability": 70
     },
     {
-      "time": "2027-01-03T17:00",
-      "temp_f": 41.4,
+      "time": "2027-01-04T20:00",
+      "temp_f": 42,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 27
+      "precipitation_probability": 70
     },
     {
-      "time": "2027-01-03T18:00",
-      "temp_f": 41.1,
+      "time": "2027-01-04T21:00",
+      "temp_f": 41.7,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 27
+      "precipitation_probability": 70
     },
     {
-      "time": "2027-01-03T19:00",
-      "temp_f": 41.4,
-      "icon": "🌦️",
-      "condition": "Light drizzle",
-      "precipitation_probability": 27
-    },
-    {
-      "time": "2027-01-03T20:00",
-      "temp_f": 41.1,
+      "time": "2027-01-04T22:00",
+      "temp_f": 40.7,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 27
+      "precipitation_probability": 70
     },
     {
-      "time": "2027-01-03T21:00",
-      "temp_f": 40.4,
+      "time": "2027-01-04T23:00",
+      "temp_f": 40.6,
       "icon": "☁️",
       "condition": "Overcast",
-      "precipitation_probability": 27
-    },
-    {
-      "time": "2027-01-03T22:00",
-      "temp_f": 39.4,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 27
-    },
-    {
-      "time": "2027-01-03T23:00",
-      "temp_f": 39.4,
-      "icon": "☁️",
-      "condition": "Overcast",
-      "precipitation_probability": 11
+      "precipitation_probability": 71
     }
   ]
 }
